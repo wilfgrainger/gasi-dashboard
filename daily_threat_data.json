@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T00:56:25.915617+00:00",
+  "generated_at": "2026-11-29T12:47:35.971786+00:00",
   "threat_score": {
-    "score": 6.0,
+    "score": 6.5,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
@@ -13,8 +13,8 @@
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 4,
-        "score": 2.0,
+        "value": 7,
+        "score": 2.5,
         "max": 3
       },
       {
@@ -238,17 +238,10 @@
     ]
   },
   "nvd": {
-    "total": 76,
-    "critical_count": 4,
-    "high_count": 23,
+    "total": 94,
+    "critical_count": 7,
+    "high_count": 32,
     "cves": [
-      {
-        "cve_id": "CVE-2026-138005",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was detected in TRENDnet TEW-751DR 1.03B01. Affected by this vulnerability is the function gena.php::GENA_notify_init of the file htdocs/upnpinc/gena.php of the component UPnP Event Ha",
-        "published": "2026-11-28T10:17:00.010"
-      },
       {
         "cve_id": "CVE-2026-138082",
         "severity": "CRITICAL",
@@ -271,60 +264,39 @@
         "published": "2026-11-28T23:16:57.900"
       },
       {
-        "cve_id": "CVE-2026-138119",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Kestra before 1.3.36 contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to execute JavaScript by injecting HTML into the executions page sort parameter. Atta",
-        "published": "2026-11-28T02:17:33.497"
+        "cve_id": "CVE-2026-138165",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead t",
+        "published": "2026-11-29T05:18:07.430"
       },
       {
-        "cve_id": "CVE-2026-138154",
-        "severity": "HIGH",
-        "base_score": 8.6,
-        "description": "POSTAL 2 before build 26810491 contains a sandbox escape vulnerability that allows malicious Steam Workshop mods to execute code by calling ConsoleCommand with a start file URI. Attackers can ship a b",
-        "published": "2026-11-28T03:17:06.863"
+        "cve_id": "CVE-2026-138102",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the ar",
+        "published": "2026-11-29T02:18:08.273"
       },
       {
-        "cve_id": "CVE-2026-138117",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "HyperSpy from 1.2.0 before 2.6.0 contains a code execution vulnerability that allows attackers to run Python code by embedding malicious expression strings evaluated with sympy.sympify(). Attackers ca",
-        "published": "2026-11-28T02:17:33.150"
+        "cve_id": "CVE-2026-138199",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argu",
+        "published": "2026-11-29T06:17:52.367"
       },
       {
-        "cve_id": "CVE-2026-138118",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted stored-model data in .hspy or .zspy file",
-        "published": "2026-11-28T02:17:33.327"
+        "cve_id": "CVE-2026-138201",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argu",
+        "published": "2026-11-29T07:17:59.133"
       },
       {
-        "cve_id": "CVE-2026-138160",
+        "cve_id": "CVE-2026-138346",
         "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in ReadBackupTextLen() that allows attackers to overwrite stack memory via crafted backup files. Attackers can supply overlong ",
-        "published": "2026-11-28T03:17:07.910"
-      },
-      {
-        "cve_id": "CVE-2026-138161",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Gammu before 1.45.2 contains a buffer overflow vulnerability in LoadBackup() that allows attackers to corrupt memory by supplying an overlong MD5 value in a crafted backup file. Attackers can overwrit",
-        "published": "2026-11-28T03:17:08.073"
-      },
-      {
-        "cve_id": "CVE-2026-138163",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Gammu before 1.45.2 contains a heap-based buffer overflow in ReadWAPSettingsEntry() that allows attackers to corrupt heap memory via crafted backup files with excess WAP or MMS settings entries. Attac",
-        "published": "2026-11-28T03:17:08.383"
-      },
-      {
-        "cve_id": "CVE-2026-138159",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "edbrowse through 3.8.19 contains an integer overflow in stringAndBytes() that allows malicious servers to write past a heap buffer by sending response bodies larger than 2 GB. When a user browses to a",
-        "published": "2026-11-28T03:17:07.753"
+        "base_score": 8.7,
+        "description": "In Y Soft SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4, under specific conditions, an attacker who already has access to a workstation running the PC Client, and who has specific kn",
+        "published": "2026-11-29T07:18:00.653"
       },
       {
         "cve_id": "CVE-2026-138294",
@@ -332,6 +304,13 @@
         "base_score": 7.5,
         "description": "GPAC before 26.07.0 contains a path traversal vulnerability in the httpout filter that allows unauthenticated remote attackers to read files outside the rdirs root by sending unnormalized request path",
         "published": "2026-11-28T17:16:44.200"
+      },
+      {
+        "cve_id": "CVE-2026-138099",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "A vulnerability was identified in Tenda AC10U 1.18.6. Affected by this vulnerability is the function readUsb of the component ATE Service. Such manipulation leads to out-of-bounds write. The attack ca",
+        "published": "2026-11-29T01:16:58.043"
       },
       {
         "cve_id": "CVE-2026-138079",
@@ -381,6 +360,27 @@
         "base_score": 7.3,
         "description": "A security flaw has been discovered in uvwt agentdock up to 1.1.1. This impacts the function runtimeAPIHandler of the file internal/httpx/runtime_api.go of the component Runtime Management API. Perfor",
         "published": "2026-11-28T18:17:27.610"
+      },
+      {
+        "cve_id": "CVE-2026-138078",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A weakness has been identified in 0x2E fusion up to 1.3.0. Affected is an unknown function of the file backend/internal/handler/fever.go of the component Fever API. Executing a manipulation can lead t",
+        "published": "2026-11-28T20:17:50.337"
+      },
+      {
+        "cve_id": "CVE-2026-138080",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was detected in TencentCloud Octop up to 1.0.3b7. Affected by this issue is the function _enforce_wizard_token_phase of the file src/octop/api/routers/setup.py of the component Setup W",
+        "published": "2026-11-28T20:17:50.740"
+      },
+      {
+        "cve_id": "CVE-2026-138083",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was found in 2227324689 gpmall up to c5dd5bacb052e2d4afda5ed1f7f07c17428192d5. This issue affects the function creatJwtToken/freeJwt of the file user-service/user-provider/src/main/jav",
+        "published": "2026-11-28T21:17:06.773"
       }
     ]
   },
