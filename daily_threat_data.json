@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-11-28T16:29:21.418186+00:00",
+  "generated_at": "2026-11-29T00:56:25.915617+00:00",
   "threat_score": {
-    "score": 6.5,
+    "score": 6.0,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 44,
+        "value": 42,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 5,
-        "score": 2.5,
+        "value": 4,
+        "score": 2.0,
         "max": 3
       },
       {
@@ -33,7 +33,7 @@
   },
   "cisa_kev": {
     "total_catalog_count": 1808,
-    "recent_30d_count": 44,
+    "recent_30d_count": 42,
     "recent": [
       {
         "cve_id": "CVE-2026-120705",
@@ -238,17 +238,10 @@
     ]
   },
   "nvd": {
-    "total": 89,
-    "critical_count": 5,
-    "high_count": 33,
+    "total": 76,
+    "critical_count": 4,
+    "high_count": 23,
     "cves": [
-      {
-        "cve_id": "CVE-2026-138004",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A security vulnerability has been detected in TRENDnet TEW-751DR and TEW-733GR 1.03B01. Affected is the function soapcgi_main of the file /soap.cgi of the component UPnP Igd Control Endpoint. Such man",
-        "published": "2026-11-27T23:16:36.390"
-      },
       {
         "cve_id": "CVE-2026-138005",
         "severity": "CRITICAL",
@@ -257,25 +250,25 @@
         "published": "2026-11-28T10:17:00.010"
       },
       {
-        "cve_id": "CVE-2026-136115",
+        "cve_id": "CVE-2026-138082",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Incorrect Privilege Assignment vulnerability in expresstechsoftware MemberPress Discord Addon expresstechsoftwares-memberpress-discord-add-on allows Privilege Escalation.This issue affects MemberPress",
-        "published": "2026-11-27T19:16:59.730"
+        "base_score": 10.0,
+        "description": "A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Such manipulation l",
+        "published": "2026-11-28T21:17:06.570"
       },
       {
-        "cve_id": "CVE-2026-136113",
+        "cve_id": "CVE-2026-138090",
         "severity": "CRITICAL",
-        "base_score": 9.3,
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Hello Clever Pty Hello Clever Gateway for WooCommerce cleverpay-gateway allows SQL Injection.This ",
-        "published": "2026-11-27T19:16:59.340"
+        "base_score": 10.0,
+        "description": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lea",
+        "published": "2026-11-28T23:16:57.713"
       },
       {
-        "cve_id": "CVE-2026-138003",
+        "cve_id": "CVE-2026-138091",
         "severity": "CRITICAL",
-        "base_score": 9.0,
-        "description": "A weakness has been identified in TRENDnet TEW-751DR 1.03B01. This impacts the function FUN_0040ed90 of the file wfadev.cgi of the component UPnP/WFA. This manipulation of the argument SOAPAction caus",
-        "published": "2026-11-27T22:17:54.837"
+        "base_score": 10.0,
+        "description": "A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. T",
+        "published": "2026-11-28T23:16:57.900"
       },
       {
         "cve_id": "CVE-2026-138119",
@@ -290,41 +283,6 @@
         "base_score": 8.6,
         "description": "POSTAL 2 before build 26810491 contains a sandbox escape vulnerability that allows malicious Steam Workshop mods to execute code by calling ConsoleCommand with a start file URI. Attackers can ship a b",
         "published": "2026-11-28T03:17:06.863"
-      },
-      {
-        "cve_id": "CVE-2026-137994",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Leo through 6.8.10 contains an insecure deserialization vulnerability that allows attackers to execute code by embedding pickled data in unknown XML attributes of .leo outlines. Attackers can place a ",
-        "published": "2026-11-27T17:17:58.530"
-      },
-      {
-        "cve_id": "CVE-2026-137997",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "HCIPy through 0.7.1 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted .pkl files to read_field, read_grid or read_mode_basis. Because hcipy/",
-        "published": "2026-11-27T17:17:59.007"
-      },
-      {
-        "cve_id": "CVE-2026-137998",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Detoxify 0.5.3 through 0.5.4 contains an insecure deserialization vulnerability in load_checkpoint that allows attackers to execute code by supplying a crafted checkpoint file. Attackers can embed a p",
-        "published": "2026-11-27T17:17:59.160"
-      },
-      {
-        "cve_id": "CVE-2026-137999",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "JSONSchema2PoPo2 through 3.0.3 contains a code injection vulnerability that allows attackers to inject Python code by supplying JSON Schema default or format values that are written unescaped. Attacke",
-        "published": "2026-11-27T17:17:59.310"
-      },
-      {
-        "cve_id": "CVE-2026-137941",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "A flaw was found in GIMP. The Levels configuration setter does not validate the channel enum before using it to index fixed-size per-channel arrays. A crafted XCF file with a non-destructive Levels fi",
-        "published": "2026-11-27T21:17:14.603"
       },
       {
         "cve_id": "CVE-2026-138117",
@@ -362,25 +320,67 @@
         "published": "2026-11-28T03:17:08.383"
       },
       {
-        "cve_id": "CVE-2026-132876",
-        "severity": "HIGH",
-        "base_score": 7.7,
-        "description": "Dreamweaver Desktop is affected by a Dependency on Vulnerable Third-Party Component vulnerability that could result in arbitrary code execution in the context of the current user. An attacker could ex",
-        "published": "2026-11-27T18:16:46.217"
-      },
-      {
-        "cve_id": "CVE-2026-137992",
+        "cve_id": "CVE-2026-138159",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers ",
-        "published": "2026-11-27T17:17:58.203"
+        "description": "edbrowse through 3.8.19 contains an integer overflow in stringAndBytes() that allows malicious servers to write past a heap buffer by sending response bodies larger than 2 GB. When a user browses to a",
+        "published": "2026-11-28T03:17:07.753"
       },
       {
-        "cve_id": "CVE-2026-134129",
+        "cve_id": "CVE-2026-138294",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "smalot/pdfparser before 2.14.0 contains an inefficient algorithmic complexity vulnerability that allows remote attackers to cause a denial of service by submitting a crafted PDF with deeply nested unb",
-        "published": "2026-11-27T19:16:59.050"
+        "description": "GPAC before 26.07.0 contains a path traversal vulnerability in the httpout filter that allows unauthenticated remote attackers to read files outside the rdirs root by sending unnormalized request path",
+        "published": "2026-11-28T17:16:44.200"
+      },
+      {
+        "cve_id": "CVE-2026-138079",
+        "severity": "HIGH",
+        "base_score": 7.4,
+        "description": "A security vulnerability has been detected in TencentCloud Octop up to 1.0.3b7. Affected by this vulnerability is the function _workspace_io_path of the file src/octop/api/routers/workspace.py of the ",
+        "published": "2026-11-28T20:17:50.537"
+      },
+      {
+        "cve_id": "CVE-2026-138050",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A weakness has been identified in OpenAirInterface oai-cn5g-udr up to 2.2.2. This vulnerability affects unknown code of the file src/udr_app/database/mysql_db.cpp of the component Nudr_DR. Executing a",
+        "published": "2026-11-28T14:17:49.773"
+      },
+      {
+        "cve_id": "CVE-2026-138055",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was found in Cloud-CV EvalAI up to 30128ca50ab24a0c65e556d78199309e8ecc3eae. This affects an unknown function of the file settings/common.py of the component JWT Authentication. Perfor",
+        "published": "2026-11-28T16:16:47.713"
+      },
+      {
+        "cve_id": "CVE-2026-138056",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was determined in SonicJs-Org SonicJS up to 3.0.1. This impacts the function AuthManager.verifyToken of the file packages/core/src/middleware/auth.ts. Executing a manipulation can lead",
+        "published": "2026-11-28T16:16:47.910"
+      },
+      {
+        "cve_id": "CVE-2026-138074",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was found in go-dev-frame sponge up to 1.16.1. The affected element is an unknown function of the file pkg/jwt/option.go of the component JWT. The manipulation results in use of hard-c",
+        "published": "2026-11-28T17:16:43.657"
+      },
+      {
+        "cve_id": "CVE-2026-138075",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A vulnerability was determined in shopizer-ecommerce shopizer up to 3.2.5. The impacted element is an unknown function of the file sm-core/src/main/resources/authentication.properties. This manipulati",
+        "published": "2026-11-28T17:16:43.857"
+      },
+      {
+        "cve_id": "CVE-2026-138077",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A security flaw has been discovered in uvwt agentdock up to 1.1.1. This impacts the function runtimeAPIHandler of the file internal/httpx/runtime_api.go of the component Runtime Management API. Perfor",
+        "published": "2026-11-28T18:17:27.610"
       }
     ]
   },
