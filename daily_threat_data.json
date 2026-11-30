@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-11-30T05:11:42.669971+00:00",
+  "generated_at": "2026-11-30T20:38:34.305223+00:00",
   "threat_score": {
-    "score": 7.0,
+    "score": 6.5,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 42,
+        "value": 44,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 17,
-        "score": 3.0,
+        "value": 8,
+        "score": 2.5,
         "max": 3
       },
       {
@@ -32,9 +32,29 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1808,
-    "recent_30d_count": 42,
+    "total_catalog_count": 1810,
+    "recent_30d_count": 44,
     "recent": [
+      {
+        "cve_id": "CVE-2026-125160",
+        "vendor": "TYPO3",
+        "product": "TYPO3 CMS",
+        "name": "TYPO3 CMS Information Disclosure Vulnerability",
+        "date_added": "2026-11-30",
+        "due_date": "2026-12-14",
+        "description": "TYPO3 CMS contains a generation of error message containing sensitive information vulnerability that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the p",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-61500",
+        "vendor": "Rejetto",
+        "product": "HTTP File Server (HFS)",
+        "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+        "date_added": "2026-11-30",
+        "due_date": "2026-12-03",
+        "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signin",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-120705",
         "vendor": "OSGeo",
@@ -214,152 +234,69 @@
         "due_date": "2026-11-26",
         "description": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-129448",
-        "vendor": "Apache",
-        "product": "Roller",
-        "name": "Apache Roller Deserialization of Untrusted Data Vulnerability",
-        "date_added": "2026-11-20",
-        "due_date": "2026-11-23",
-        "description": "Apache Roller contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via the XML-RPC endpoint, which accepts and deserializ",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-123890",
-        "vendor": "Broadcom",
-        "product": "VMware vCenter",
-        "name": "VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-        "date_added": "2026-11-20",
-        "due_date": "2026-11-23",
-        "description": "Broadcom VMware vCenter contains an authentication bypass using an alternate path or channel vulnerability in the VMware Directory Service that allows an unauthenticated attacker with network access t",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 327,
-    "critical_count": 17,
-    "high_count": 25,
+    "total": 1768,
+    "critical_count": 8,
+    "high_count": 9,
     "cves": [
       {
-        "cve_id": "CVE-2026-138165",
+        "cve_id": "CVE-2026-138355",
         "severity": "CRITICAL",
         "base_score": 10.0,
-        "description": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead t",
-        "published": "2026-11-29T05:18:07.430"
+        "description": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument ",
+        "published": "2026-11-30T01:17:04.677"
       },
       {
-        "cve_id": "CVE-2026-138223",
+        "cve_id": "CVE-2026-138361",
         "severity": "CRITICAL",
         "base_score": 10.0,
-        "description": "A security vulnerability has been detected in David-Crty Databasement up to 1.7.12. This impacts the function toast of the file app/Traits/Toast.php of the component Toast Notification Helper. The man",
-        "published": "2026-11-29T13:17:04.543"
+        "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API",
+        "published": "2026-11-30T03:17:28.590"
       },
       {
-        "cve_id": "CVE-2026-138225",
+        "cve_id": "CVE-2026-138362",
         "severity": "CRITICAL",
         "base_score": 10.0,
-        "description": "A flaw has been found in D-Link R95 1.04B04Beta. Affected by this vulnerability is the function SetQoSHostInfo of the file /bin/ssi of the component DHMAPI SOAP Interface. This manipulation of the arg",
-        "published": "2026-11-29T13:17:05.857"
+        "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be la",
+        "published": "2026-11-30T03:17:28.790"
       },
       {
-        "cve_id": "CVE-2026-138226",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability has been found in D-Link R95 1.04B04Beta. Affected by this issue is the function SetSecureDNSSettings of the file /bin/ssi of the component DHMAPI SOAP interface. Such manipulation of ",
-        "published": "2026-11-29T13:17:06.057"
-      },
-      {
-        "cve_id": "CVE-2026-138227",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was found in D-Link R95 1.04B04Beta. This affects the function SetTimeSettings of the file /bin/ssi of the component DHMAPI. Performing a manipulation of the argument TZLocation result",
-        "published": "2026-11-29T14:17:01.897"
-      },
-      {
-        "cve_id": "CVE-2026-138274",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A weakness has been identified in Tenda W12 3.0.0.7. The affected element is the function loginCheck of the file /bin/httpd of the component Web Management Interface. This manipulation causes improper",
-        "published": "2026-11-29T14:17:02.080"
-      },
-      {
-        "cve_id": "CVE-2026-138278",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A flaw has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. This impacts the function hexString2bin of the file liblubus.so of the component routerd. Executing a manipulation of the argument key_i",
-        "published": "2026-11-29T15:16:56.913"
-      },
-      {
-        "cve_id": "CVE-2026-138279",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. Affected is an unknown function of the file /www/cgi-bin/telnet. The manipulation of the argument x leads to os command injecti",
-        "published": "2026-11-29T15:16:58.010"
-      },
-      {
-        "cve_id": "CVE-2026-138280",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was found in Tenda FH1201 1.2.0.19(946). Affected by this vulnerability is the function authSecurityHandler of the file /login.asp. The manipulation results in improper authentication.",
-        "published": "2026-11-29T15:16:58.200"
-      },
-      {
-        "cve_id": "CVE-2026-138286",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was detected in ComputerUseAgent AutoCua up to 0.1.9. The affected element is the function _is_owner_chat of the file AutoCua/mac/remote_connection/telegram/service.py of the component",
-        "published": "2026-11-29T17:17:27.180"
-      },
-      {
-        "cve_id": "CVE-2026-138287",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A flaw has been found in D-Link DSL-2640B 3.0.6.0.41. The impacted element is the function cgiPortMapQrySwitch of the file portmapcfg.cmd of the component Endpoint. This manipulation of the argument p",
-        "published": "2026-11-29T17:17:28.297"
-      },
-      {
-        "cve_id": "CVE-2026-138288",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability has been found in D-Link DSL-2640B 3.0.6.0.41. This affects the function cgiWanCfg of the file /wancfg.cmd. Such manipulation of the argument ifname leads to os command injection. The ",
-        "published": "2026-11-29T17:17:28.480"
-      },
-      {
-        "cve_id": "CVE-2026-138290",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was determined in D-Link DSL-2640B 3.0.6.0.41. Affected is the function scoutflt/scinflt of the component IP Filter. Executing a manipulation of the argument srcAddr can lead to os com",
-        "published": "2026-11-29T18:17:07.420"
-      },
-      {
-        "cve_id": "CVE-2026-138199",
+        "cve_id": "CVE-2026-138445",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argu",
-        "published": "2026-11-29T06:17:52.367"
+        "description": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Atta",
+        "published": "2026-11-29T23:17:01.870"
       },
       {
-        "cve_id": "CVE-2026-138201",
+        "cve_id": "CVE-2026-138354",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argu",
-        "published": "2026-11-29T07:17:59.133"
+        "description": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation o",
+        "published": "2026-11-30T01:17:04.463"
       },
       {
-        "cve_id": "CVE-2026-138289",
+        "cve_id": "CVE-2026-138357",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "A vulnerability was found in D-Link DSL-2640B 3.0.6.0.41. This impacts the function SecCfgMngr::setDmzHost of the component DMZ Host Handler. Performing a manipulation of the argument address results ",
-        "published": "2026-11-29T17:17:28.667"
+        "description": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Imp",
+        "published": "2026-11-30T02:17:48.933"
       },
       {
-        "cve_id": "CVE-2017-20292",
+        "cve_id": "CVE-2026-138358",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Cerio DT-300N CenOS 3.0 firmware through 1.1.12 contains an undocumented operator web account with hard-coded default password 1234 that allows unauthenticated attackers to log in. Attackers can authe",
-        "published": "2026-11-29T16:17:51.280"
+        "base_score": 9.9,
+        "description": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the",
+        "published": "2026-11-30T02:17:49.133"
+      },
+      {
+        "cve_id": "CVE-2026-138356",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument ht",
+        "published": "2026-11-30T02:17:48.737"
       },
       {
         "cve_id": "CVE-2026-104378",
@@ -376,11 +313,74 @@
         "published": "2026-11-29T21:17:02.033"
       },
       {
-        "cve_id": "CVE-2026-138346",
+        "cve_id": "CVE-2026-138444",
         "severity": "HIGH",
-        "base_score": 8.7,
-        "description": "In Y Soft SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4, under specific conditions, an attacker who already has access to a workstation running the PC Client, and who has specific kn",
-        "published": "2026-11-29T07:18:00.653"
+        "base_score": 7.8,
+        "description": "CHGNet through 0.4.2 contains an insecure deserialization vulnerability that allows attackers to execute code because CHGNet.from_file() calls torch.load() with weights_only=False. Attackers can suppl",
+        "published": "2026-11-29T23:17:01.717"
+      },
+      {
+        "cve_id": "CVE-2026-104376",
+        "severity": "HIGH",
+        "base_score": 7.7,
+        "description": "The kernel object core framework (kernel/obj_core.c) linked every participating kernel object (semaphores, mutexes, message queues, stacks, pipes, events, and so on) into a per-type singly linked list",
+        "published": "2026-11-29T21:17:01.013"
+      },
+      {
+        "cve_id": "CVE-2026-138311",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "A weakness has been identified in RT-Thread 5.3.0. This impacts the function get_rx_value64_of of the file components/dfs/dfs_v1/filesystems/9pfs/dfs_9pfs.c of the component 9PFS Filesystem Driver. Th",
+        "published": "2026-11-29T21:17:02.387"
+      },
+      {
+        "cve_id": "CVE-2026-138331",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A security flaw has been discovered in GopeedLab Gopeed up to 2.0.0-beta.3. The affected element is the function DoProxy of the file pkg/rest/api.go of the component Web Proxy Endpoint. Performing a m",
+        "published": "2026-11-29T23:17:01.123"
+      },
+      {
+        "cve_id": "CVE-2026-138332",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A weakness has been identified in xlang-ai OpenAgents up to ff2e46440699af1324eb25655b622c4a131265bb. The impacted element is the function run_program_local of the file real_agents/data_agent/evaluati",
+        "published": "2026-11-29T23:17:01.340"
+      },
+      {
+        "cve_id": "CVE-2026-138335",
+        "severity": "HIGH",
+        "base_score": 7.3,
+        "description": "A flaw has been found in cshum imagor up to 1.9.12. Affected is the function Path of the file storage/filestorage/filestorage.go. This manipulation causes path traversal. The attack is possible to be ",
+        "published": "2026-11-30T00:18:00.197"
+      },
+      {
+        "cve_id": "CVE-2026-105415",
+        "severity": "HIGH",
+        "base_score": 7.0,
+        "description": "The Espressif MCPWM PWM driver (drivers/pwm/pwm_mc_esp32.c) indexed its per-channel configuration array config->channel_config[] with the caller-supplied channel_idx in mcpwm_esp32_set_cycles() withou",
+        "published": "2026-11-29T21:17:01.883"
+      },
+      {
+        "cve_id": "CVE-2026-104929",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "The STM32WBA HCI driver (drivers/bluetooth/hci/hci_stm32wba.c) receives every HCI event and ACL/ISO packet from the ST link-layer library through BLECB_Indication(). Returning 1 from this callback, to",
+        "published": "2026-11-29T21:17:01.597"
+      },
+      {
+        "cve_id": "CVE-2026-95821",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "The SOCKS5 client in subsys/net/lib/socks/socks.c passes the addresses of two of socks5_tcp_connect()'s own stack variables, method_rsp and cmd_rsp, to net_context_recv() as the user data for the nego",
+        "published": "2026-11-29T21:17:02.987"
+      },
+      {
+        "cve_id": "CVE-2026-138336",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "A vulnerability has been found in xxyopen/201206030 novel up to 3.5.0. Affected by this vulnerability is the function uploadImage of the file src/main/java/io/github/xxyopen/novel/service/impl/Resourc",
+        "published": "2026-11-30T00:18:00.397"
       }
     ]
   },
