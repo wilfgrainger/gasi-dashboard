@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-02T13:23:03.914640+00:00",
+  "generated_at": "2026-12-03T17:38:53.146857+00:00",
   "threat_score": {
-    "score": 5.5,
-    "level": "ELEVATED",
-    "level_color": "elevated",
+    "score": 6.5,
+    "level": "HIGH",
+    "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 44,
+        "value": 43,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 1,
-        "score": 1.5,
+        "value": 7,
+        "score": 2.5,
         "max": 3
       },
       {
@@ -33,7 +33,7 @@
   },
   "cisa_kev": {
     "total_catalog_count": 1810,
-    "recent_30d_count": 44,
+    "recent_30d_count": 43,
     "recent": [
       {
         "cve_id": "CVE-2026-125160",
@@ -238,149 +238,149 @@
     ]
   },
   "nvd": {
-    "total": 732,
-    "critical_count": 1,
-    "high_count": 19,
+    "total": 1246,
+    "critical_count": 7,
+    "high_count": 23,
     "cves": [
       {
-        "cve_id": "CVE-2026-140348",
+        "cve_id": "CVE-2026-141353",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "NASA Trick Simulation Environment prior to version 25.1.0 enables the  \"variable server\" function by default with no authentication or IP allowlisting. A remote, unauthenticated attacker who can secur",
+        "published": "2026-12-02T21:18:08.280"
+      },
+      {
+        "cve_id": "CVE-2026-142487",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Joinly 0.3.2 before 0.5.4 contains an unsafe reflection vulnerability in the MCP server that allows unauthenticated network clients to execute code via the joinly-settings HTTP header. Attackers can s",
+        "published": "2026-12-02T18:19:00.413"
+      },
+      {
+        "cve_id": "CVE-2026-142489",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Weborf before 1.8 contains a CRLF injection vulnerability in auth_check_request() in auth.c that allows unauthenticated remote attackers to bypass the external authentication provider. Attackers can e",
+        "published": "2026-12-02T18:19:00.740"
+      },
+      {
+        "cve_id": "CVE-2026-76812",
+        "severity": "CRITICAL",
+        "base_score": 9.3,
+        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.110, on the project's shipped HTTP deployment, an unauthenticated remote attacker can make the server issue requests",
+        "published": "2026-12-02T18:19:05.223"
+      },
+      {
+        "cve_id": "CVE-2026-18543",
+        "severity": "CRITICAL",
+        "base_score": 9.3,
+        "description": "GoAnywhere MFT contains a stored cross-site scripting (XSS) vulnerability in the Recent Web User Logins dashboard gadget. An unauthenticated attacker can supply crafted input that is stored and later ",
+        "published": "2026-12-02T19:18:05.880"
+      },
+      {
+        "cve_id": "CVE-2026-142488",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "PraisonAI before 0.3.155 contains an authentication bypass vulnerability that allows unauthenticated attackers to access protected handlers by requesting unprefixed routes. AuthEnforcementMiddleware o",
-        "published": "2026-12-01T15:17:56.163"
+        "description": "Weborf before 1.8 contains a missing authentication and path traversal vulnerability in the WebDAV copy_move() function that allows unauthenticated remote attackers to write files outside the share. A",
+        "published": "2026-12-02T18:19:00.570"
       },
       {
-        "cve_id": "CVE-2026-141281",
+        "cve_id": "CVE-2026-138114",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "Improper authentication in the login feature in Devolutions Server 2026.3.15.0 and earlier allows an unauthenticated attacker to log in as a domain user via an invalid password.",
+        "published": "2026-12-02T21:18:06.900"
+      },
+      {
+        "cve_id": "CVE-2026-136612",
         "severity": "HIGH",
-        "base_score": 8.5,
-        "description": "When publishing to WordPress, Postiz sends the post to the site's REST API with the user name and application password stored for the channel, at a path built from the post type chosen in the editor. ",
-        "published": "2026-12-01T15:18:09.600"
+        "base_score": 8.8,
+        "description": "A flaw was found in Kiali. The /api/tracing/check endpoint accepts a caller-supplied tracing configuration, including the destination URL, and sends Kiali's own ServiceAccount token to that destinatio",
+        "published": "2026-12-02T21:18:05.610"
       },
       {
-        "cve_id": "CVE-2026-140365",
+        "cve_id": "CVE-2026-142456",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "ARTEX 0.4.0 before 0.5.1 lacks rate limiting, lockout, or backoff on POST /api/auth/login and accepts 8-character admin passwords. Remote unauthenticated attackers can make unlimited password guesses ",
-        "published": "2026-12-01T15:17:59.417"
+        "base_score": 8.2,
+        "description": "A flaw was found in netty-codec-haproxy. When processing PROXY v2 header messages containing nested Secure Sockets Layer (SSL) Type-Length-Value (TLV) entries, the encoder incorrectly calculates messa",
+        "published": "2026-12-02T19:18:05.180"
       },
       {
-        "cve_id": "CVE-2026-140406",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Ghost from 1.0.0-alpha.8 before 6.76.0 contains a brute-force protection bypass that lets unauthenticated attackers exceed configured attempt limits via concurrent requests. Attackers can make excess ",
-        "published": "2026-12-01T15:18:06.610"
-      },
-      {
-        "cve_id": "CVE-2026-140407",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "ZITADEL 4.0.0 before 4.20.3 contains an authentication bypass vulnerability in the hosted Login V1 UI that allows authenticated attackers to obtain OIDC tokens for other users. Attackers who sign in w",
-        "published": "2026-12-01T15:18:06.770"
-      },
-      {
-        "cve_id": "CVE-2026-140422",
+        "cve_id": "CVE-2026-5431",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "ARTEX 0.4.0 before 0.5.0 contains an authentication bypass vulnerability that allows unauthenticated remote attackers to claim the admin account by calling the first-run /api/auth/init endpoint withou",
-        "published": "2026-12-01T15:18:09.283"
+        "description": "The Honeywell Experion PKS contains\u00a0an improper path sanitation. An\nattacker could potentially exploit this vulnerability by manipulating writable configuration files, leading to remote code execution",
+        "published": "2026-12-02T19:18:06.213"
       },
       {
-        "cve_id": "CVE-2026-141283",
+        "cve_id": "CVE-2026-5432",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "When a person signs up with a social provider, Postiz redeems the authorization code with its own client credentials and hands the browser a provider token, which the sign-up form sends back to comple",
-        "published": "2026-12-01T15:18:09.740"
+        "description": "The Honeywell Experion PKS contains\u00a0an out-of-bounds read. An\nattacker could potentially exploit this vulnerability by manipulating the data input, leading to system crash.\u00a0\n\n\n\n\nHoneywell recommends u",
+        "published": "2026-12-02T19:18:06.420"
       },
       {
-        "cve_id": "CVE-2026-100961",
+        "cve_id": "CVE-2026-137601",
+        "severity": "HIGH",
+        "base_score": 8.1,
+        "description": "Improper authentication in the external identity provider (Microsoft Entra ID) sign-in flow in Devolutions Server 2026.3.15.0 and earlier allows an authenticated low-privileged user to access another ",
+        "published": "2026-12-02T21:18:05.773"
+      },
+      {
+        "cve_id": "CVE-2026-142490",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "NVIDIA NVTabular contains a vulnerability where a remote attacker could cause deserialization of untrusted data. A successful exploit of this vulnerability might lead to code execution, escalation of ",
-        "published": "2026-12-01T14:18:04.360"
+        "description": "Bagpipes through 1.4.1 contains an eval injection vulnerability in bagpipes/fitting/fit.py and posterior.py that allows attackers to execute Python code by supplying a crafted posterior HDF5 file. Att",
+        "published": "2026-12-02T18:19:00.893"
       },
       {
-        "cve_id": "CVE-2026-88911",
+        "cve_id": "CVE-2026-142491",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "A maliciously crafted F3D file containing a malformed Softimage PIC decal texture, when opened in the Autodesk Fusion desktop application, can trigger a Heap-Based Overflow vulnerability. A malicious ",
-        "published": "2026-12-01T14:18:23.107"
+        "description": "eole through 0.6.8 contains an eval injection vulnerability in pydantic configuration validators that allows attackers to execute Python code by supplying a crafted model directory. Attackers can dist",
+        "published": "2026-12-02T18:19:01.047"
       },
       {
-        "cve_id": "CVE-2026-88913",
+        "cve_id": "CVE-2026-142492",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "A maliciously crafted F3D file, when opened in the Autodesk Fusion desktop application and processed during B-rep geometry restoration, can trigger a Heap-Based Overflow vulnerability. A malicious act",
-        "published": "2026-12-01T14:18:23.260"
+        "description": "FCEUX through 2.8.0 contains a heap buffer overflow vulnerability in ApplyIPS() in src/file.cpp that allows attackers to write out of bounds by supplying a crafted IPS patch file with a zero-length RL",
+        "published": "2026-12-02T18:19:01.193"
       },
       {
-        "cve_id": "CVE-2026-140388",
+        "cve_id": "CVE-2026-141517",
         "severity": "HIGH",
-        "base_score": 7.7,
-        "description": "phpMyFAQ before 4.1.12 contains a stored cross-site scripting vulnerability that allows delegated admins with the CONFIGURATION_EDIT right to inject scripts via the layout.customCss setting. Attackers",
-        "published": "2026-12-01T15:18:03.617"
+        "base_score": 7.8,
+        "description": "Improper resolution of path equivalence in the private state protection of Strands Box before 0.2.0 on macOS might allow a local actor who controls a sandboxed workload to run code as the invoking use",
+        "published": "2026-12-02T20:20:39.690"
       },
       {
-        "cve_id": "CVE-2026-140389",
+        "cve_id": "CVE-2026-140049",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "Binalyze AIR for Windows creates three log files (AIR.Log.txt, AIR.Process.Log.txt, TACTICAL-Legacy.Log.txt) with a NULL discretionary access control list. A local attacker can read, write, inject fal",
+        "published": "2026-12-02T21:18:07.933"
+      },
+      {
+        "cve_id": "CVE-2026-76811",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "phpMyFAQ 4.1.11 does not invalidate a user's previously issued pmf-remember-me cookie when the password is changed via self-service change, administrator change, or forgot-password reset. Attackers ho",
-        "published": "2026-12-01T15:18:03.780"
+        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.110, the sparql_query tool does not use the proper request path. querySparqlEndpoint uses the global fetch() and gua",
+        "published": "2026-12-02T18:19:05.047"
       },
       {
-        "cve_id": "CVE-2026-140395",
+        "cve_id": "CVE-2026-76813",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "Hugo from 0.56.0 before 0.170.0 contains a path traversal vulnerability that allows malicious themes or modules to read arbitrary build host files by supplying '..' segments in _vendor/modules.txt imp",
-        "published": "2026-12-01T15:18:04.800"
+        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.111, makeCkanRequest fetches upstream responses into memory with no size limit and then decompresses them synchronou",
+        "published": "2026-12-02T18:19:05.380"
       },
       {
-        "cve_id": "CVE-2026-140385",
+        "cve_id": "CVE-2026-142440",
         "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "phpMyFAQ from 4.1.7 before 4.1.12 contains an authentication bypass vulnerability that allows attackers holding a prior valid WebAuthn assertion to replay it by matching only an unsigned challenge fie",
-        "published": "2026-12-01T15:18:03.123"
-      },
-      {
-        "cve_id": "CVE-2026-140409",
-        "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "ZITADEL from 4.0.0 before 4.20.3 contains a missing authentication vulnerability in Login V2 that allows unauthenticated attackers to invoke internal server functions running with the Login V2 service",
-        "published": "2026-12-01T15:18:07.103"
-      },
-      {
-        "cve_id": "CVE-2026-140412",
-        "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "ZITADEL 4.0.0 before 4.20.3 completes OIDC and SAML authorization requests without requiring a login client holding session.link to verify the session, allowing completion with unauthenticated session",
-        "published": "2026-12-01T15:18:07.587"
-      },
-      {
-        "cve_id": "CVE-2026-140587",
-        "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "A vulnerability was detected in SourceCodester Drug Recommendation System 1.0. The impacted element is an unknown function of the file Admin/add_user.php of the component User Management. Performing a",
-        "published": "2026-12-01T14:18:22.070"
-      },
-      {
-        "cve_id": "CVE-2026-135490",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "XenForo before 2.3.14 contains a stored SQL injection vulnerability in the trending-content weights option that allows administrators with only the option permission to execute arbitrary SQL. The weig",
-        "published": "2026-12-01T15:17:50.113"
-      },
-      {
-        "cve_id": "CVE-2026-140383",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "phpMyFAQ from 4.2.0-alpha before 4.2.0-RC.2 contains an authentication bypass vulnerability in PasswordResetTokenService that signs reset tokens using the stored password hash as HMAC key. Attackers w",
-        "published": "2026-12-01T15:18:02.770"
-      },
-      {
-        "cve_id": "CVE-2026-140413",
-        "severity": "HIGH",
-        "base_score": 7.1,
-        "description": "ZITADEL from 4.0.0 before 4.20.3 contains an authentication bypass vulnerability that allows attackers with a known user password to sign in despite organization policies disabling local authenticatio",
-        "published": "2026-12-01T15:18:07.750"
+        "base_score": 7.5,
+        "description": "A flaw was found in netty-codec-dns. A remote attacker could exploit this vulnerability by sending specially crafted Domain Name System (DNS) messages with oversized record counts to an affected syste",
+        "published": "2026-12-02T19:18:02.657"
       }
     ]
   },
