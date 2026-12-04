@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T17:38:53.146857+00:00",
+  "generated_at": "2026-12-04T10:02:35.683684+00:00",
   "threat_score": {
-    "score": 6.5,
-    "level": "HIGH",
-    "level_color": "high",
+    "score": 5.0,
+    "level": "ELEVATED",
+    "level_color": "elevated",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
@@ -13,8 +13,8 @@
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 7,
-        "score": 2.5,
+        "value": 0,
+        "score": 1.0,
         "max": 3
       },
       {
@@ -32,9 +32,19 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1810,
+    "total_catalog_count": 1811,
     "recent_30d_count": 43,
     "recent": [
+      {
+        "cve_id": "CVE-2026-87887",
+        "vendor": "Acronis",
+        "product": "Acronis Backup",
+        "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+        "date_added": "2026-12-03",
+        "due_date": "2026-12-17",
+        "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-125160",
         "vendor": "TYPO3",
@@ -224,163 +234,153 @@
         "due_date": "2026-11-26",
         "description": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resultin",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-134624",
-        "vendor": "N-able",
-        "product": "MailAssure",
-        "name": "N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability",
-        "date_added": "2026-11-23",
-        "due_date": "2026-11-26",
-        "description": "N-able MailAssure (SpamExperts) contains a server-side request forgery vulnerability in the LDAP synchronization connection check that allows an authenticated API user to connect to arbitrary internal",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 1246,
-    "critical_count": 7,
-    "high_count": 23,
+    "total": 1040,
+    "critical_count": 0,
+    "high_count": 14,
     "cves": [
       {
-        "cve_id": "CVE-2026-141353",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "NASA Trick Simulation Environment prior to version 25.1.0 enables the  \"variable server\" function by default with no authentication or IP allowlisting. A remote, unauthenticated attacker who can secur",
-        "published": "2026-12-02T21:18:08.280"
-      },
-      {
-        "cve_id": "CVE-2026-142487",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Joinly 0.3.2 before 0.5.4 contains an unsafe reflection vulnerability in the MCP server that allows unauthenticated network clients to execute code via the joinly-settings HTTP header. Attackers can s",
-        "published": "2026-12-02T18:19:00.413"
-      },
-      {
-        "cve_id": "CVE-2026-142489",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Weborf before 1.8 contains a CRLF injection vulnerability in auth_check_request() in auth.c that allows unauthenticated remote attackers to bypass the external authentication provider. Attackers can e",
-        "published": "2026-12-02T18:19:00.740"
-      },
-      {
-        "cve_id": "CVE-2026-76812",
-        "severity": "CRITICAL",
-        "base_score": 9.3,
-        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.110, on the project's shipped HTTP deployment, an unauthenticated remote attacker can make the server issue requests",
-        "published": "2026-12-02T18:19:05.223"
-      },
-      {
-        "cve_id": "CVE-2026-18543",
-        "severity": "CRITICAL",
-        "base_score": 9.3,
-        "description": "GoAnywhere MFT contains a stored cross-site scripting (XSS) vulnerability in the Recent Web User Logins dashboard gadget. An unauthenticated attacker can supply crafted input that is stored and later ",
-        "published": "2026-12-02T19:18:05.880"
-      },
-      {
-        "cve_id": "CVE-2026-142488",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "Weborf before 1.8 contains a missing authentication and path traversal vulnerability in the WebDAV copy_move() function that allows unauthenticated remote attackers to write files outside the share. A",
-        "published": "2026-12-02T18:19:00.570"
-      },
-      {
-        "cve_id": "CVE-2026-138114",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "Improper authentication in the login feature in Devolutions Server 2026.3.15.0 and earlier allows an unauthenticated attacker to log in as a domain user via an invalid password.",
-        "published": "2026-12-02T21:18:06.900"
-      },
-      {
-        "cve_id": "CVE-2026-136612",
+        "cve_id": "CVE-2026-142957",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "A flaw was found in Kiali. The /api/tracing/check endpoint accepts a caller-supplied tracing configuration, including the destination URL, and sends Kiali's own ServiceAccount token to that destinatio",
-        "published": "2026-12-02T21:18:05.610"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: temperature: hid-sensor-temperature: Use per-instance callbacks\n\nhid-sensor-temperature keeps a single static struct\nhid_senso",
+        "published": "2026-12-03T10:17:17.163"
       },
       {
-        "cve_id": "CVE-2026-142456",
+        "cve_id": "CVE-2026-142961",
         "severity": "HIGH",
-        "base_score": 8.2,
-        "description": "A flaw was found in netty-codec-haproxy. When processing PROXY v2 header messages containing nested Secure Sockets Layer (SSL) Type-Length-Value (TLV) entries, the encoder incorrectly calculates messa",
-        "published": "2026-12-02T19:18:05.180"
+        "base_score": 8.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: humidity: hid-sensor-humidity: Use per-instance callbacks\n\nhid-sensor-humidity keeps a single static struct\nhid_sensor_hub_cal",
+        "published": "2026-12-03T10:17:18.647"
       },
       {
-        "cve_id": "CVE-2026-5431",
+        "cve_id": "CVE-2026-143041",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "The Honeywell Experion PKS contains\u00a0an improper path sanitation. An\nattacker could potentially exploit this vulnerability by manipulating writable configuration files, leading to remote code execution",
-        "published": "2026-12-02T19:18:06.213"
+        "base_score": 8.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: hold the inode across cifs_oplock_break()\n\ncifs_oplock_break() drops the handle reference in the middle of the\nhandler",
+        "published": "2026-12-03T10:17:32.377"
       },
       {
-        "cve_id": "CVE-2026-5432",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "The Honeywell Experion PKS contains\u00a0an out-of-bounds read. An\nattacker could potentially exploit this vulnerability by manipulating the data input, leading to system crash.\u00a0\n\n\n\n\nHoneywell recommends u",
-        "published": "2026-12-02T19:18:06.420"
-      },
-      {
-        "cve_id": "CVE-2026-137601",
+        "cve_id": "CVE-2026-143042",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "Improper authentication in the external identity provider (Microsoft Entra ID) sign-in flow in Devolutions Server 2026.3.15.0 and earlier allows an authenticated low-privileged user to access another ",
-        "published": "2026-12-02T21:18:05.773"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: hold server ref while queueing reconnect work\n\nWhen query_server_interfaces() returns -EOPNOTSUPP on a secondary\nchann",
+        "published": "2026-12-03T10:17:32.543"
       },
       {
-        "cve_id": "CVE-2026-142490",
+        "cve_id": "CVE-2026-142967",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "Bagpipes through 1.4.1 contains an eval injection vulnerability in bagpipes/fitting/fit.py and posterior.py that allows attackers to execute Python code by supplying a crafted posterior HDF5 file. Att",
-        "published": "2026-12-02T18:19:00.893"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: io_edgeport: fix potential close() use-after-free\n\nAdd the missing open check on write() and locking when updating the",
+        "published": "2026-12-03T10:17:19.630"
       },
       {
-        "cve_id": "CVE-2026-142491",
+        "cve_id": "CVE-2026-142992",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "eole through 0.6.8 contains an eval injection vulnerability in pydantic configuration validators that allows attackers to execute Python code by supplying a crafted model directory. Attackers can dist",
-        "published": "2026-12-02T18:19:01.047"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: oti6858: fix the teardown order in close\n\nThe driver passes a baton around: the completion handler of the\ninterrupt ur",
+        "published": "2026-12-03T10:17:24.000"
       },
       {
-        "cve_id": "CVE-2026-142492",
+        "cve_id": "CVE-2026-143002",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "FCEUX through 2.8.0 contains a heap buffer overflow vulnerability in ApplyIPS() in src/file.cpp that allows attackers to write out of bounds by supplying a crafted IPS patch file with a zero-length RL",
-        "published": "2026-12-02T18:19:01.193"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: vmw_vmci: wait for callbacks in event unsubscribe\n\nevent_deliver() calls the callbacks of the subscribers inside an RCU read\n",
+        "published": "2026-12-03T10:17:26.460"
       },
       {
-        "cve_id": "CVE-2026-141517",
+        "cve_id": "CVE-2026-143009",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "Improper resolution of path equivalence in the private state protection of Strands Box before 0.2.0 on macOS might allow a local actor who controls a sandboxed workload to run code as the invoking use",
-        "published": "2026-12-02T20:20:39.690"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvt: serialise the producers of the flip buffer\n\nTyping on a virtual console while the console replies to an escape\nsequence can mak",
+        "published": "2026-12-03T10:17:27.523"
       },
       {
-        "cve_id": "CVE-2026-140049",
+        "cve_id": "CVE-2026-107561",
         "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Binalyze AIR for Windows creates three log files (AIR.Log.txt, AIR.Process.Log.txt, TACTICAL-Legacy.Log.txt) with a NULL discretionary access control list. A local attacker can read, write, inject fal",
-        "published": "2026-12-02T21:18:07.933"
+        "base_score": 7.7,
+        "description": "A user with permission to test contact points but not to change their protected fields can send a contact point's stored credentials to a destination of their choice, or read them from the error respo",
+        "published": "2026-12-03T10:17:08.723"
       },
       {
-        "cve_id": "CVE-2026-76811",
+        "cve_id": "CVE-2026-143034",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.110, the sparql_query tool does not use the proper request path. querySparqlEndpoint uses the global fetch() and gua",
-        "published": "2026-12-02T18:19:05.047"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't give up writeback on the first replayable error\n\nRead and write retries follow the hard and retrans mount option",
+        "published": "2026-12-03T10:17:31.357"
       },
       {
-        "cve_id": "CVE-2026-76813",
+        "cve_id": "CVE-2026-143013",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "CKAN MCP Server is a tool for querying CKAN open data portals. Prior to version 0.4.111, makeCkanRequest fetches upstream responses into memory with no size limit and then decompresses them synchronou",
-        "published": "2026-12-02T18:19:05.380"
+        "base_score": 7.1,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-integrity: don't recalculate with HMAC because of a dirty bitmap\n\nCommit 5c02406428d5 (\"dm integrity: conditionally disable \"rec",
+        "published": "2026-12-03T10:17:28.130"
       },
       {
-        "cve_id": "CVE-2026-142440",
+        "cve_id": "CVE-2026-143004",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "A flaw was found in netty-codec-dns. A remote attacker could exploit this vulnerability by sending specially crafted Domain Name System (DNS) messages with oversized record counts to an affected syste",
-        "published": "2026-12-02T19:18:02.657"
+        "base_score": 7.0,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmei: lb: read the MTU once\n\nmei_cldev_mtu() returns 0 if the client is not connected. A link reset\ndisconnects all clients at any t",
+        "published": "2026-12-03T10:17:26.783"
+      },
+      {
+        "cve_id": "CVE-2026-143023",
+        "severity": "HIGH",
+        "base_score": 7.0,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm persistent data: don't ignore writeback errors\n\nAn error returned by ie_cache_writeback could be silently overwritten by\nanother",
+        "published": "2026-12-03T10:17:29.727"
+      },
+      {
+        "cve_id": "CVE-2026-143030",
+        "severity": "HIGH",
+        "base_score": 7.0,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm: avoid double-dropping the zone reset submission reference\n\nOn an error in __send_zone_reset_all(), the submission reference\nhel",
+        "published": "2026-12-03T10:17:30.770"
+      },
+      {
+        "cve_id": "CVE-2026-13438",
+        "severity": "MEDIUM",
+        "base_score": 5.4,
+        "description": "When the kubernetesShortURLs feature is enabled, any signed-in user, including one with no organization role, can list, read and delete other users' short URLs through the ShortURL Kubernetes API (mis",
+        "published": "2026-12-03T10:17:13.217"
+      },
+      {
+        "cve_id": "CVE-2026-137818",
+        "severity": "MEDIUM",
+        "base_score": 5.3,
+        "description": "A flaw was found in corosync-qdevice. An unauthenticated remote attacker can cause a Denial of Service (DoS) by sending malformed or repeated network messages to the corosync-qnetd daemon before a TLS",
+        "published": "2026-12-03T10:17:12.793"
+      },
+      {
+        "cve_id": "CVE-2026-108016",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "HCL BigFix UI is affected by a cryptographic vulnerability where the HTTPS service uses a TLS certificate issued by a development certificate authority (allowing clients that bypass certificate valida",
+        "published": "2026-12-03T10:17:11.570"
+      },
+      {
+        "cve_id": "CVE-2026-108017",
+        "severity": "LOW",
+        "base_score": 3.1,
+        "description": "HCL BigFix UI is affected by a Missing Security Header vulnerability where the web interface does not return a Content-Security-Policy header, which could increase the impact of cross-site scripting a",
+        "published": "2026-12-03T10:17:11.940"
+      },
+      {
+        "cve_id": "CVE-2026-142949",
+        "severity": "UNKNOWN",
+        "base_score": null,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix NULL pointer dereference when restarting a Fast Open listener\n\nWhen a valid RST is received for a Fast Open child accepted",
+        "published": "2026-12-03T10:17:13.647"
+      },
+      {
+        "cve_id": "CVE-2026-142950",
+        "severity": "UNKNOWN",
+        "base_score": null,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: fix deadlock on nvme_subsystems_lock in nvme_init_subsystem()\n\nConnecting a controller to a new subsystem deadlocks when\nsysf",
+        "published": "2026-12-03T10:17:14.197"
       }
     ]
   },
