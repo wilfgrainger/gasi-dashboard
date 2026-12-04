@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-04T10:02:35.683684+00:00",
+  "generated_at": "2026-12-04T20:05:02.735135+00:00",
   "threat_score": {
-    "score": 5.0,
-    "level": "ELEVATED",
-    "level_color": "elevated",
+    "score": 7.0,
+    "level": "HIGH",
+    "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 43,
+        "value": 46,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 0,
-        "score": 1.0,
+        "value": 10,
+        "score": 3.0,
         "max": 3
       },
       {
@@ -32,9 +32,39 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1811,
-    "recent_30d_count": 43,
+    "total_catalog_count": 1814,
+    "recent_30d_count": 46,
     "recent": [
+      {
+        "cve_id": "CVE-2026-139934",
+        "vendor": "Microsoft",
+        "product": "Azure API Management (APIM)",
+        "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+        "date_added": "2026-12-04",
+        "due_date": "2026-12-07",
+        "description": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances an",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-80325",
+        "vendor": "Ping Identity",
+        "product": "PingIDM",
+        "name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+        "date_added": "2026-12-04",
+        "due_date": "2026-12-07",
+        "description": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on ",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-80326",
+        "vendor": "Ping Identity",
+        "product": "PingIDM",
+        "name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+        "date_added": "2026-12-04",
+        "due_date": "2026-12-07",
+        "description": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This coul",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-87887",
         "vendor": "Acronis",
@@ -204,183 +234,153 @@
         "due_date": "2026-11-27",
         "description": "Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modi",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-131914",
-        "vendor": "Idunno",
-        "product": "AntiCsrf",
-        "name": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
-        "date_added": "2026-11-24",
-        "due_date": "2026-11-27",
-        "description": "Idunno AntiCsrf contains a deserialization of untrusted data vulnerability that allows an unauthenticated remote attacker to execute arbitrary code via object injection. The impacted product(s) could ",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-132165",
-        "vendor": "Drupal",
-        "product": "Core",
-        "name": "Drupal Core Remote Code Execution Vulnerability",
-        "date_added": "2026-11-24",
-        "due_date": "2026-11-27",
-        "description": "Drupal Core contains a not failing securely vulnerability that could allow an unauthenticated attacker to take over an existing site or execute arbitrary code via the Drupal installer. Under specific ",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133968",
-        "vendor": "Project MONAI",
-        "product": "MONAI Label",
-        "name": "Project MONAI MONAI Label Path Traversal Vulnerability",
-        "date_added": "2026-11-23",
-        "due_date": "2026-11-26",
-        "description": "Project MONAI MONAI Label contains a path traversal vulnerability that allows an unauthenticated remote attacker to write arbitrary files outside the intended datastore directory, potentially resultin",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 1040,
-    "critical_count": 0,
-    "high_count": 14,
+    "total": 532,
+    "critical_count": 10,
+    "high_count": 23,
     "cves": [
       {
-        "cve_id": "CVE-2026-142957",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: temperature: hid-sensor-temperature: Use per-instance callbacks\n\nhid-sensor-temperature keeps a single static struct\nhid_senso",
-        "published": "2026-12-03T10:17:17.163"
+        "cve_id": "CVE-2026-133300",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.",
+        "published": "2026-12-04T00:19:11.157"
       },
       {
-        "cve_id": "CVE-2026-142961",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: humidity: hid-sensor-humidity: Use per-instance callbacks\n\nhid-sensor-humidity keeps a single static struct\nhid_sensor_hub_cal",
-        "published": "2026-12-03T10:17:18.647"
+        "cve_id": "CVE-2026-18168",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0,\u00a04.0.9.0, 4.0.10.0,\u00a0 and 4.0.11.0 through 4.0.11.1\u00a0could allow a remote attacker to execute arbitrary code due t",
+        "published": "2026-12-03T20:17:49.257"
       },
       {
-        "cve_id": "CVE-2026-143041",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: hold the inode across cifs_oplock_break()\n\ncifs_oplock_break() drops the handle reference in the middle of the\nhandler",
-        "published": "2026-12-03T10:17:32.377"
+        "cve_id": "CVE-2026-108183",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "IBM i 7.3, 7.4, 7.5, and 7.6 could allow an unauthenticated remote attacker to execute arbitrary commands in Advanced Job Scheduler for i. By sending specially crafted network requests to the service,",
+        "published": "2026-12-03T21:17:52.920"
       },
       {
-        "cve_id": "CVE-2026-143042",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: hold server ref while queueing reconnect work\n\nWhen query_server_interfaces() returns -EOPNOTSUPP on a secondary\nchann",
-        "published": "2026-12-03T10:17:32.543"
+        "cve_id": "CVE-2026-139934",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+        "published": "2026-12-04T00:19:11.340"
       },
       {
-        "cve_id": "CVE-2026-142967",
+        "cve_id": "CVE-2026-18155",
+        "severity": "CRITICAL",
+        "base_score": 9.6,
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0,\u00a04.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1\u00a0and could allow a remote attacker to execute arbitrary code du",
+        "published": "2026-12-03T20:17:48.553"
+      },
+      {
+        "cve_id": "CVE-2026-18158",
+        "severity": "CRITICAL",
+        "base_score": 9.6,
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0,\u00a04.0.9.0, 4.0.10.0, and\u00a04.0.11.0 through 4.0.11.1\u00a0\u00a0could allow a remote attacker to execute arbitrary code due t",
+        "published": "2026-12-03T20:17:48.740"
+      },
+      {
+        "cve_id": "CVE-2026-18160",
+        "severity": "CRITICAL",
+        "base_score": 9.6,
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0,\u00a04.0.9.0, 4.0.10.0, and\u00a04.0.11.0 through 4.0.11.1\u00a0could allow a remote attacker to execute arbitrary code due to",
+        "published": "2026-12-03T20:17:49.070"
+      },
+      {
+        "cve_id": "CVE-2026-118743",
+        "severity": "CRITICAL",
+        "base_score": 9.6,
+        "description": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.",
+        "published": "2026-12-04T00:19:10.760"
+      },
+      {
+        "cve_id": "CVE-2026-143883",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "A flaw has been found in Edimax BR-6208AC 1.03. The impacted element is the function formAccept of the file /goform/formAccept of the component Web-based Configuration Interface. This manipulation of ",
+        "published": "2026-12-03T20:17:45.373"
+      },
+      {
+        "cve_id": "CVE-2026-143935",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "A vulnerability has been found in Edimax BR-6208AC 1.03. This affects the function formWlbasic of the file /goform/formWlbasic of the component Web-based Configuration Interface. Such manipulation of ",
+        "published": "2026-12-03T21:18:04.990"
+      },
+      {
+        "cve_id": "CVE-2026-144446",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: io_edgeport: fix potential close() use-after-free\n\nAdd the missing open check on write() and locking when updating the",
-        "published": "2026-12-03T10:17:19.630"
+        "description": "bitproto before 1.3.3 contains a code injection vulnerability that allows attackers to inject code into generated sources by embedding double quotes in .bitproto string constants. Attackers can supply",
+        "published": "2026-12-04T00:19:11.740"
       },
       {
-        "cve_id": "CVE-2026-142992",
+        "cve_id": "CVE-2026-144447",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: oti6858: fix the teardown order in close\n\nThe driver passes a baton around: the completion handler of the\ninterrupt ur",
-        "published": "2026-12-03T10:17:24.000"
+        "description": "MassCube before 1.2.23 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted pickle-based MS/MS library files to load_ms2_db. Attackers can dist",
+        "published": "2026-12-04T00:19:11.930"
       },
       {
-        "cve_id": "CVE-2026-143002",
+        "cve_id": "CVE-2026-144448",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: vmw_vmci: wait for callbacks in event unsubscribe\n\nevent_deliver() calls the callbacks of the subscribers inside an RCU read\n",
-        "published": "2026-12-03T10:17:26.460"
+        "description": "Cell-ACDC through 1.9.0 contains a code injection vulnerability that allows attackers to execute code by supplying malicious combined-measurement equations evaluated with pandas DataFrame.eval. Attack",
+        "published": "2026-12-04T00:19:12.103"
       },
       {
-        "cve_id": "CVE-2026-143009",
+        "cve_id": "CVE-2026-144449",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvt: serialise the producers of the flip buffer\n\nTyping on a virtual console while the console replies to an escape\nsequence can mak",
-        "published": "2026-12-03T10:17:27.523"
+        "description": "NNPDF EKO through 0.15.8 contains a path traversal vulnerability in EKO.read that allows attackers to write files outside the extraction directory via symbolic link tar members. Attackers can supply a",
+        "published": "2026-12-04T00:19:12.297"
       },
       {
-        "cve_id": "CVE-2026-107561",
+        "cve_id": "CVE-2026-144450",
         "severity": "HIGH",
-        "base_score": 7.7,
-        "description": "A user with permission to test contact points but not to change their protected fields can send a contact point's stored credentials to a destination of their choice, or read them from the error respo",
-        "published": "2026-12-03T10:17:08.723"
+        "base_score": 7.8,
+        "description": "galpy through 1.12.2 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying a crafted pickle file loaded via the savefilename argument. Attackers can pro",
+        "published": "2026-12-04T00:19:12.480"
       },
       {
-        "cve_id": "CVE-2026-143034",
+        "cve_id": "CVE-2026-144451",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "VIP (vip-hci) through 2.1.2 contains an unsafe deserialization vulnerability in Saveable.load that allows attackers to execute code by supplying crafted .npz files loaded with allow_pickle enabled. At",
+        "published": "2026-12-04T00:19:12.667"
+      },
+      {
+        "cve_id": "CVE-2026-144458",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "CERN ROOT before 6.40.00 contains a heap-based buffer overflow vulnerability in the loops that decompress multi-block payloads, including TBasket::ReadBasketBuffers(), TKey::ReadObj(), TKey::ReadObjWi",
+        "published": "2026-12-04T00:19:13.977"
+      },
+      {
+        "cve_id": "CVE-2026-143882",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't give up writeback on the first replayable error\n\nRead and write retries follow the hard and retrans mount option",
-        "published": "2026-12-03T10:17:31.357"
+        "description": "A weakness has been identified in Edimax BR-6208AC 1.03. This issue affects some unknown processing of the file /bin/webs of the component Web Management Server. Executing a manipulation can lead to o",
+        "published": "2026-12-03T20:17:45.097"
       },
       {
-        "cve_id": "CVE-2026-143013",
+        "cve_id": "CVE-2026-144437",
         "severity": "HIGH",
-        "base_score": 7.1,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-integrity: don't recalculate with HMAC because of a dirty bitmap\n\nCommit 5c02406428d5 (\"dm integrity: conditionally disable \"rec",
-        "published": "2026-12-03T10:17:28.130"
+        "base_score": 7.5,
+        "description": "PAPPL through 1.4.13 contains a divide-by-zero vulnerability in papplJobFilterImage() in pappl/job-filter.c that allows unauthenticated remote attackers to crash the printer application. Attackers can",
+        "published": "2026-12-03T21:18:12.893"
       },
       {
-        "cve_id": "CVE-2026-143004",
+        "cve_id": "CVE-2026-144438",
         "severity": "HIGH",
-        "base_score": 7.0,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmei: lb: read the MTU once\n\nmei_cldev_mtu() returns 0 if the client is not connected. A link reset\ndisconnects all clients at any t",
-        "published": "2026-12-03T10:17:26.783"
-      },
-      {
-        "cve_id": "CVE-2026-143023",
-        "severity": "HIGH",
-        "base_score": 7.0,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm persistent data: don't ignore writeback errors\n\nAn error returned by ie_cache_writeback could be silently overwritten by\nanother",
-        "published": "2026-12-03T10:17:29.727"
-      },
-      {
-        "cve_id": "CVE-2026-143030",
-        "severity": "HIGH",
-        "base_score": 7.0,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm: avoid double-dropping the zone reset submission reference\n\nOn an error in __send_zone_reset_all(), the submission reference\nhel",
-        "published": "2026-12-03T10:17:30.770"
-      },
-      {
-        "cve_id": "CVE-2026-13438",
-        "severity": "MEDIUM",
-        "base_score": 5.4,
-        "description": "When the kubernetesShortURLs feature is enabled, any signed-in user, including one with no organization role, can list, read and delete other users' short URLs through the ShortURL Kubernetes API (mis",
-        "published": "2026-12-03T10:17:13.217"
-      },
-      {
-        "cve_id": "CVE-2026-137818",
-        "severity": "MEDIUM",
-        "base_score": 5.3,
-        "description": "A flaw was found in corosync-qdevice. An unauthenticated remote attacker can cause a Denial of Service (DoS) by sending malformed or repeated network messages to the corosync-qnetd daemon before a TLS",
-        "published": "2026-12-03T10:17:12.793"
-      },
-      {
-        "cve_id": "CVE-2026-108016",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix UI is affected by a cryptographic vulnerability where the HTTPS service uses a TLS certificate issued by a development certificate authority (allowing clients that bypass certificate valida",
-        "published": "2026-12-03T10:17:11.570"
-      },
-      {
-        "cve_id": "CVE-2026-108017",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "HCL BigFix UI is affected by a Missing Security Header vulnerability where the web interface does not return a Content-Security-Policy header, which could increase the impact of cross-site scripting a",
-        "published": "2026-12-03T10:17:11.940"
-      },
-      {
-        "cve_id": "CVE-2026-142949",
-        "severity": "UNKNOWN",
-        "base_score": null,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix NULL pointer dereference when restarting a Fast Open listener\n\nWhen a valid RST is received for a Fast Open child accepted",
-        "published": "2026-12-03T10:17:13.647"
-      },
-      {
-        "cve_id": "CVE-2026-142950",
-        "severity": "UNKNOWN",
-        "base_score": null,
-        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: fix deadlock on nvme_subsystems_lock in nvme_init_subsystem()\n\nConnecting a controller to a new subsystem deadlocks when\nsysf",
-        "published": "2026-12-03T10:17:14.197"
+        "base_score": 7.5,
+        "description": "PAPPL 1.2.0 through 1.4.13 contains an integer overflow vulnerability in papplJobFilterImage() in pappl/job-filter.c when computing source rows for fill-scaled images. Unauthenticated remote attackers",
+        "published": "2026-12-03T21:18:13.130"
       }
     ]
   },
