@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:15:26.269857+00:00",
+  "generated_at": "2026-12-07T21:10:59.930192+00:00",
   "threat_score": {
     "score": 6.5,
     "level": "HIGH",
@@ -7,13 +7,13 @@
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 45,
+        "value": 46,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 9,
+        "value": 7,
         "score": 2.5,
         "max": 3
       },
@@ -32,9 +32,19 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1814,
-    "recent_30d_count": 45,
+    "total_catalog_count": 1815,
+    "recent_30d_count": 46,
     "recent": [
+      {
+        "cve_id": "CVE-2026-145693",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+        "date_added": "2026-12-07",
+        "due_date": "2026-12-10",
+        "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email th",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-139934",
         "vendor": "Microsoft",
@@ -224,23 +234,13 @@
         "due_date": "2026-11-28",
         "description": "Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could a",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-132224",
-        "vendor": "Optimizely",
-        "product": "Web Experimentation",
-        "name": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
-        "date_added": "2026-11-24",
-        "due_date": "2026-11-27",
-        "description": "Optimizely Web Experimentation contains an external control of critical state data vulnerability in its account signup flow that could allow an attacker to impersonate existing customer users and modi",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 538,
-    "critical_count": 9,
-    "high_count": 42,
+    "total": 780,
+    "critical_count": 7,
+    "high_count": 21,
     "cves": [
       {
         "cve_id": "CVE-2026-145767",
@@ -278,109 +278,109 @@
         "published": "2026-12-07T01:17:31.980"
       },
       {
-        "cve_id": "CVE-2026-145810",
+        "cve_id": "CVE-2026-143522",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that allows unauthenticated attackers to invoke user and role management RPCs. Attackers with ",
-        "published": "2026-12-06T19:16:56.987"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: prevent receive header offset overflow during decapsulation\n\nRepeated decapsulation can leave skb->data far from skb->head whi",
+        "published": "2026-12-07T02:18:21.727"
       },
       {
-        "cve_id": "CVE-2026-145825",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Memphis through 1.4.4 contains a hardcoded default root password vulnerability that allows unauthenticated attackers to gain administrative access when ROOT_PASSWORD is unset. Attackers can log in as ",
-        "published": "2026-12-06T19:16:59.817"
-      },
-      {
-        "cve_id": "CVE-2026-145811",
+        "cve_id": "CVE-2026-143551",
         "severity": "CRITICAL",
         "base_score": 9.4,
-        "description": "Mycodo before 8.18.0 contains a missing authentication vulnerability in the Pyro5 RPC server of mycodo_daemon.py, which listens on all interfaces on TCP port 9080. Unauthenticated remote attackers can",
-        "published": "2026-12-06T19:16:57.167"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/srpt: widen the indirect RDMA context counters\n\nsrpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values\nstore",
+        "published": "2026-12-07T02:18:25.180"
       },
       {
-        "cve_id": "CVE-2026-145831",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "Tbed through 20240319 contains a path traversal vulnerability in SetFiles.changeFile_new that allows unauthenticated attackers to overwrite and delete files by supplying crafted multipart filenames. A",
-        "published": "2026-12-06T19:17:01.013"
-      },
-      {
-        "cve_id": "CVE-2026-136104",
+        "cve_id": "CVE-2026-143506",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.1",
-        "published": "2026-12-06T09:18:36.727"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: do not let the server grow a write subrequest\n\nsmb2_writev_callback() takes the byte count from the SMB2 WRITE\nrespons",
+        "published": "2026-12-07T02:18:19.010"
       },
       {
-        "cve_id": "CVE-2026-144007",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in EventPrime EventPrime eventprime-event-calendar-management allows Cross Site Request Forgery.This issue affects EventPrime: from n/a before 4.4.1.0.",
-        "published": "2026-12-06T13:17:16.543"
-      },
-      {
-        "cve_id": "CVE-2026-144008",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Arraytics WPCafe wp-cafe allows Cross Site Request Forgery.This issue affects WPCafe: from n/a before 3.1.1.",
-        "published": "2026-12-06T13:17:16.740"
-      },
-      {
-        "cve_id": "CVE-2026-144009",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in ThemeAtelier Chat Help chat-help allows Cross Site Request Forgery.This issue affects Chat Help: from n/a before 3.8.4.",
-        "published": "2026-12-06T13:17:16.917"
-      },
-      {
-        "cve_id": "CVE-2026-144026",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in WP Travel Engine WP Travel Engine wp-travel-engine allows Cross Site Request Forgery.This issue affects WP Travel Engine: from n/a before 6.9.2.",
-        "published": "2026-12-06T13:17:17.607"
-      },
-      {
-        "cve_id": "CVE-2026-145805",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "FiftyOne through 1.22.1 contains a cross-site request forgery vulnerability in the POST /operators/execute endpoint, which lacks Origin, CSRF-token, or authentication checks. Attackers can lure App us",
-        "published": "2026-12-06T19:16:56.040"
-      },
-      {
-        "cve_id": "CVE-2026-145832",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Team Fortress 2 before build 26876676 contains a heap buffer overflow vulnerability that allows malicious VScripts to write past entity fields via NetProps.SetPropString. Attackers can deliver VScript",
-        "published": "2026-12-06T19:17:01.230"
-      },
-      {
-        "cve_id": "CVE-2026-145801",
+        "cve_id": "CVE-2026-143540",
         "severity": "HIGH",
         "base_score": 8.2,
-        "description": "gensio 2.1.2 through 2.8.15 and 3.0.0 before 3.0.5 contains an integer underflow vulnerability in lib/gensio_mux.c that allows remote peers to read heap memory by closing a mux channel mid-write. Atta",
-        "published": "2026-12-06T15:16:45.507"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: sd_zbc: Cap zone report count by buffer size\n\nsd_zbc_report_zones() limits descriptor parsing to the requested zone\ncount and",
+        "published": "2026-12-07T02:18:23.907"
       },
       {
-        "cve_id": "CVE-2026-145669",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "JeecgBoot before 3.9.6 contains a missing authorization vulnerability in OnlineBaseExtAPIController that allows low-privileged authenticated users to bypass per-form authorization on /online/api endpo",
-        "published": "2026-12-06T15:16:43.603"
-      },
-      {
-        "cve_id": "CVE-2026-145814",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "MeterSphere 3.6.4-lts through 3.6.10-lts contains an authentication bypass vulnerability in ApiKeyHandler.getUser that allows unauthenticated attackers to log in using only a valid accessKey. Attacker",
-        "published": "2026-12-06T19:16:57.723"
-      },
-      {
-        "cve_id": "CVE-2026-145796",
+        "cve_id": "CVE-2026-143466",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "Lcapy through 1.26 contains a code injection vulnerability that allows attackers to execute Python code by supplying crafted component values in netlist files parsed by lcapy.sym.parse. Attackers can ",
-        "published": "2026-12-06T15:16:44.420"
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv6: Remove IPV6_ADDRFORM.\n\nRecently, IPV6_ADDRFORM has received many AI-driven bug reports.\nFixing them properly would needlessly",
+        "published": "2026-12-07T02:18:14.260"
+      },
+      {
+        "cve_id": "CVE-2026-143471",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipvs: fix problems during connection deletion\n\nSashiko reports for problem when deleting connections.\n\nIf connection timer expires,",
+        "published": "2026-12-07T02:18:14.793"
+      },
+      {
+        "cve_id": "CVE-2026-143475",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naccel/rocket: Fix drm_mm UAF on close vs in-flight job\n\nThe drm_mm and its mutex live in rocket_file_priv, which\nrocket_postclose()",
+        "published": "2026-12-07T02:18:15.237"
+      },
+      {
+        "cve_id": "CVE-2026-143477",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\next4: fix OOB memmove in ext4_xattr_set_entry\n\nA corrupted filesystem can leave an inode marked as having inline data\nwhile the sys",
+        "published": "2026-12-07T02:18:15.443"
+      },
+      {
+        "cve_id": "CVE-2026-143480",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKEYS: Fix userspace buffer overflow in keyctl_pkey_e_d_s()\n\nCommit cb481e59ea6c (\"KEYS: fix overflow in keyctl_pkey_params_get_2()\"",
+        "published": "2026-12-07T02:18:15.803"
+      },
+      {
+        "cve_id": "CVE-2026-143483",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: timer: Protect the slave instance flags with the timer lock\n\nsnd_timer_start_slave() and snd_timer_stop_slave() set and clear",
+        "published": "2026-12-07T02:18:16.150"
+      },
+      {
+        "cve_id": "CVE-2026-143489",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period\n\nThere is a race in the vma lookup and the vma freeing ",
+        "published": "2026-12-07T02:18:16.877"
+      },
+      {
+        "cve_id": "CVE-2026-143499",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing/user_events: Don't free an event that a dynamic event still references\n\nAn eprobe takes a reference on the call of the even",
+        "published": "2026-12-07T02:18:18.030"
+      },
+      {
+        "cve_id": "CVE-2026-143527",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: break layouts before swapping extents\n\nXFS_IOC_SWAPEXT does not break pNFS layouts. A client can keep writing\nto blocks that t",
+        "published": "2026-12-07T02:18:22.320"
+      },
+      {
+        "cve_id": "CVE-2026-143528",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxarray: fix index jumping backwards in xas_find()\n\nA bug in the XArray iterator xas_find() causes the iterator's index\n(xas->xa_ind",
+        "published": "2026-12-07T02:18:22.437"
+      },
+      {
+        "cve_id": "CVE-2026-143532",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket\n\nWhen the port is in the FASTREUSEPORT_STRICT state, inet_csk_g",
+        "published": "2026-12-07T02:18:22.883"
       }
     ]
   },
