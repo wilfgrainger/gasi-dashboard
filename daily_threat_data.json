@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T08:37:15.277501+00:00",
+  "generated_at": "2026-12-10T01:58:21.330347+00:00",
   "threat_score": {
-    "score": 6.5,
+    "score": 6.0,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
@@ -13,8 +13,8 @@
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 7,
-        "score": 2.5,
+        "value": 4,
+        "score": 2.0,
         "max": 3
       },
       {
@@ -32,9 +32,69 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1815,
+    "total_catalog_count": 1821,
     "recent_30d_count": 42,
     "recent": [
+      {
+        "cve_id": "CVE-2026-23871",
+        "vendor": "Meta Platforms",
+        "product": "WhatsApp",
+        "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-23",
+        "description": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-52910",
+        "vendor": "Linux",
+        "product": "Kernel",
+        "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can res",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-142748",
+        "vendor": "Microsoft",
+        "product": ".NET Framework",
+        "name": "Microsoft .NET Framework Code Injection Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted H",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-145717",
+        "vendor": "F5",
+        "product": "BIG-IP APM",
+        "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) p",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-144435",
+        "vendor": "F5",
+        "product": "AI Guardrails and Red Team",
+        "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-23",
+        "description": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticate",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-131530",
+        "vendor": "Cisco",
+        "product": "Secure Email Gateway",
+        "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-145693",
         "vendor": "Microsoft",
@@ -174,213 +234,153 @@
         "due_date": "2026-11-28",
         "description": "Danfoss AK-SM 800A Series contains a path traversal vulnerability that could allow an attacker to access and read underlying server system files via the XML interface.",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2023-25915",
-        "vendor": "Danfoss",
-        "product": "AK-SM 800A Series",
-        "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Danfoss AK-SM 800A Series contains an improper input validation vulnerability that could allow a remote attacker to run arbitrary commands on the affected system.",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133324",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Not Failing Securely Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Mitel MiCollab contains a not failing securely vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to bypass authentication controls and",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133275",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Mitel MiCollab contains an unrestricted upload of file with dangerous type vulnerability in the Audio, Web and Video Conferencing (AWV) component due to insufficient file type validation that could al",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133311",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Weak Authentication Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-12-09",
-        "description": "Mitel MiCollab contains a weak authentication vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to access sensitive information using ",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133303",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab XML Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Mitel MiCollab contains an XML injection vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute arbitrary commands using pre-st",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133323",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab OS Command Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Mitel MiCollab contains an improper neutralization of special elements used in an OS command (OS command injection) vulnerability in its Audio, Web, and Video Conferencing (AWV) component that could a",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 2289,
-    "critical_count": 7,
-    "high_count": 49,
+    "total": 1462,
+    "critical_count": 4,
+    "high_count": 32,
     "cves": [
       {
-        "cve_id": "CVE-2026-114765",
+        "cve_id": "CVE-2026-118044",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "The Black-Desk WordPress plugin before 1.10.14 does not perform capability or nonce checks on a request handler and does not validate the database identifiers it receives before using them in schema-a",
+        "published": "2026-12-09T07:19:12.947"
+      },
+      {
+        "cve_id": "CVE-2026-128839",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:59.973"
+        "description": "The Sirat Demo Importer WordPress plugin before 0.0.2 does not have authorisation and CSRF checks in an AJAX action, nor does it restrict where Sirat Demo Importer WordPress plugin before 0.0.2 archiv",
+        "published": "2026-12-09T07:20:28.073"
       },
       {
-        "cve_id": "CVE-2026-114747",
+        "cve_id": "CVE-2026-126674",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:57.140"
+        "description": "The HelpGent  WordPress plugin before 3.1.6 does not validate the extension of files uploaded through a route available to unauthenticated users, allowing attackers to upload arbitrary files such as P",
+        "published": "2026-12-09T07:20:26.693"
       },
       {
-        "cve_id": "CVE-2026-114748",
+        "cve_id": "CVE-2026-127023",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:57.300"
+        "base_score": 9.3,
+        "description": "The Coupon API WordPress plugin before 6.2.18 does not properly verify the API key on a public REST route, nor properly sanitise and escape a parameter before using it in a SQL query, allowing unauthe",
+        "published": "2026-12-09T07:20:27.570"
       },
       {
-        "cve_id": "CVE-2026-114771",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Authentication Bypass Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Bind",
-        "published": "2026-12-08T09:18:00.920"
-      },
-      {
-        "cve_id": "CVE-2026-114766",
-        "severity": "CRITICAL",
-        "base_score": 9.6,
-        "description": "Out-of-bounds Read Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder:",
-        "published": "2026-12-08T09:18:00.130"
-      },
-      {
-        "cve_id": "CVE-2026-115306",
-        "severity": "CRITICAL",
-        "base_score": 9.4,
-        "description": "External Control of File Path Vulnerability in JP1 Products.\n\nThis issue affects JP1/Integrated Management 3 - Manager: from 13-00 before 13-50-32; JP1/Automatic Job Management System 3 - Manager: fro",
-        "published": "2026-12-08T09:18:02.563"
-      },
-      {
-        "cve_id": "CVE-2026-115666",
-        "severity": "CRITICAL",
-        "base_score": 9.4,
-        "description": "Stack-based Buffer Overflow Vulnerability in JP1/Automatic Job Management System 3.\n\nThis issue affects JP1/Automatic Job Management System 3 - Manager: from 11-00 before 13-50-32; JP1/Automatic Job M",
-        "published": "2026-12-08T09:18:04.140"
-      },
-      {
-        "cve_id": "CVE-2026-114750",
+        "cve_id": "CVE-2026-119633",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:57.613"
+        "description": "The BackWPup \u2013 WordPress Backup & Restore Plugin plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 5.7.8 via the replaceValue function. This is due to i",
+        "published": "2026-12-09T07:19:16.420"
       },
       {
-        "cve_id": "CVE-2026-114751",
+        "cve_id": "CVE-2026-123457",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A.",
-        "published": "2026-12-08T09:17:57.793"
+        "description": "Fortra DCS for Windows opens Office attachments through COM automation when applying attachment password protection. The automation workflow does not explicitly disable Office macros before opening un",
+        "published": "2026-12-09T07:20:21.957"
       },
       {
-        "cve_id": "CVE-2026-114753",
+        "cve_id": "CVE-2026-124800",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:58.113"
+        "description": "The Ajax Login Registration WordPress plugin before 1.0.5 does not build password reset links from a trusted site URL, allowing unauthenticated attackers to make a victim's reset link point to a site ",
+        "published": "2026-12-09T07:20:23.820"
       },
       {
-        "cve_id": "CVE-2026-114755",
+        "cve_id": "CVE-2026-126533",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:58.420"
+        "description": "A security issue was discovered in Kubernetes where an authenticated user who can create resources and control Services, Pods, or Nodes may be able to obtain the kube-controller-manager garbage collec",
+        "published": "2026-12-09T07:20:26.420"
       },
       {
-        "cve_id": "CVE-2026-114760",
+        "cve_id": "CVE-2026-137752",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:59.200"
+        "base_score": 8.4,
+        "description": "Type confusion vulnerability in the key management module.\u00a0Impact: Successful exploitation of this vulnerability may affect integrity and availability.",
+        "published": "2026-12-09T07:20:41.190"
       },
       {
-        "cve_id": "CVE-2026-114764",
+        "cve_id": "CVE-2026-137758",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Out-of-bounds Write Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Binder",
-        "published": "2026-12-08T09:17:59.817"
+        "base_score": 8.4,
+        "description": "SQL injection vulnerability in the media library module.\u00a0Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
+        "published": "2026-12-09T07:20:42.713"
       },
       {
-        "cve_id": "CVE-2026-114772",
+        "cve_id": "CVE-2026-124661",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Authentication Bypass Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Bind",
-        "published": "2026-12-08T09:18:01.127"
+        "base_score": 8.2,
+        "description": "The Greenpay Payment Gateway WordPress plugin before 4.0.10, GreenPay Payment Service WordPress plugin before 1.0.8 do not ensure that their checkout handler only ever creates a new order, allowing un",
+        "published": "2026-12-09T07:20:23.503"
       },
       {
-        "cve_id": "CVE-2026-114773",
+        "cve_id": "CVE-2026-135181",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Improper Authentication Information Validation Vulnerability in Hitachi Advanced Database.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A.",
-        "published": "2026-12-08T09:18:01.277"
+        "base_score": 8.2,
+        "description": "The woocommerce-xcore-plugin WordPress plugin before 1.15.3 does not perform authorization checks on some of its REST API routes, allowing unauthenticated users to read draft and private content of an",
+        "published": "2026-12-09T07:20:35.807"
       },
       {
-        "cve_id": "CVE-2026-114775",
+        "cve_id": "CVE-2025-71481",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Improper Authorization Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced Data Bin",
-        "published": "2026-12-08T09:18:01.597"
+        "base_score": 8.1,
+        "description": "Shinobi before commit faf94ed6 contains an authentication bypass vulnerability in s.superAuth and superUserAuth that accepts the stored superuser password hash from super.json as a valid password. Att",
+        "published": "2026-12-09T07:19:06.533"
       },
       {
-        "cve_id": "CVE-2026-114779",
+        "cve_id": "CVE-2026-101332",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Incorrect Permission Assignment Vulnerability in Hitachi Advanced Database and Hitachi Advanced Data Binder.\n\nThis issue affects Hitachi Advanced Database: from 06-00 before 06-03-/A; Hitachi Advanced",
-        "published": "2026-12-08T09:18:02.240"
+        "base_score": 8.1,
+        "description": "The BackWPup  WordPress plugin before 5.7.9 does not avoid storing a reusable administrator authentication cookie in the database included in its backups, allowing unauthenticated attackers who can do",
+        "published": "2026-12-09T07:19:07.350"
       },
       {
-        "cve_id": "CVE-2026-115670",
+        "cve_id": "CVE-2026-103698",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Reliance on Untrusted Inputs in a Security Decision Vulnerability in JP1/Automatic Job Management System 3 - Manager.\n\nThis issue affects JP1/Automatic Job Management System 3 - Manager: from 12-50 be",
-        "published": "2026-12-08T09:18:04.780"
+        "base_score": 8.1,
+        "description": "The Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91 does not require authentication on its quarantine-restore functionality and can be made to disclose an administrator'",
+        "published": "2026-12-09T07:19:08.183"
       },
       {
-        "cve_id": "CVE-2026-137167",
+        "cve_id": "CVE-2026-124801",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "JMA Standard Receipt Software WebORCA On-Premises Edition provided by ORCA Management Organization Co., Ltd. contains an improper input validation vulnerability. An authenticated attacker may execute ",
-        "published": "2026-12-08T09:18:05.287"
+        "base_score": 8.1,
+        "description": "The Ajax Login Registration WordPress plugin before 1.0.5 does not properly validate password reset tokens, allowing unauthenticated attackers to reset the password of any user who has never requested",
+        "published": "2026-12-09T07:20:24.760"
       },
       {
-        "cve_id": "CVE-2026-144158",
+        "cve_id": "CVE-2026-128820",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Castos Seriously Simple Podcasting seriously-simple-podcasting allows PHP Local",
-        "published": "2026-12-08T09:18:09.640"
+        "base_score": 8.1,
+        "description": "The WP STAGING  WordPress plugin before 4.22.0 does not make a staging copy non-bootable when it deletes the copy's database tables, so WordPress core's installer becomes reachable again on the still ",
+        "published": "2026-12-09T07:20:27.927"
+      },
+      {
+        "cve_id": "CVE-2026-124275",
+        "severity": "HIGH",
+        "base_score": 8.0,
+        "description": "A security issue was discovered in Kubernetes where an authenticated user who can create or update a CustomResourceDefinition, and read its custom resources, may be able to execute arbitrary code as t",
+        "published": "2026-12-09T07:20:22.740"
+      },
+      {
+        "cve_id": "CVE-2026-103699",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "The Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91 does not use WordPress nonces and builds its own anti-CSRF token from a client-supplied header without a trusted-prox",
+        "published": "2026-12-09T07:19:08.333"
+      },
+      {
+        "cve_id": "CVE-2026-118441",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "The W3 Total Cache WordPress plugin before 2.11.1 does not sanitize and escape some user-supplied input before reusing it in page output, which allows unauthenticated attackers to inject arbitrary web",
+        "published": "2026-12-09T07:19:14.570"
       }
     ]
   },
