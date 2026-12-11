@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-10T19:03:16.752911+00:00",
+  "generated_at": "2026-12-11T09:54:57.336352+00:00",
   "threat_score": {
-    "score": 5.0,
-    "level": "ELEVATED",
-    "level_color": "elevated",
+    "score": 6.0,
+    "level": "HIGH",
+    "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 45,
+        "value": 46,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 0,
-        "score": 1.0,
+        "value": 2,
+        "score": 2.0,
         "max": 3
       },
       {
@@ -32,8 +32,8 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1824,
-    "recent_30d_count": 45,
+    "total_catalog_count": 1825,
+    "recent_30d_count": 46,
     "recent": [
       {
         "cve_id": "CVE-2026-136858",
@@ -66,6 +66,16 @@
         "ransomware_use": "Unknown"
       },
       {
+        "cve_id": "CVE-2026-105519",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+        "date_added": "2026-12-10",
+        "due_date": "2026-12-13",
+        "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successf",
+        "ransomware_use": "Unknown"
+      },
+      {
         "cve_id": "CVE-2026-23871",
         "vendor": "Meta Platforms",
         "product": "WhatsApp",
@@ -93,7 +103,7 @@
         "date_added": "2026-12-09",
         "due_date": "2026-12-12",
         "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted H",
-        "ransomware_use": "Unknown"
+        "ransomware_use": "Known"
       },
       {
         "cve_id": "CVE-2026-145717",
@@ -224,163 +234,153 @@
         "due_date": "2026-11-30",
         "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the ",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-103406",
-        "vendor": "Hewlett Packard Enterprise (HPE)",
-        "product": "Juniper Session Smart Conductor and Session Smart Router",
-        "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "description": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router contain an OS command injection vulnerability that could allow a remote attacker to execute arbitrary commands",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 1070,
-    "critical_count": 0,
-    "high_count": 32,
+    "total": 759,
+    "critical_count": 2,
+    "high_count": 18,
     "cves": [
       {
-        "cve_id": "CVE-2026-148869",
+        "cve_id": "CVE-2026-94302",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "The device processes HTTP query parameters that write configuration variables before performing authentication and request routing. Unauthenticated clients can also write configuration through Modbus/",
+        "published": "2026-12-10T10:17:33.997"
+      },
+      {
+        "cve_id": "CVE-2026-94303",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "The firmware update process checks a device-model identifier and an unkeyed MD5 checksum but does not verify a vendor signature. An unauthenticated  remote attacker who can deliver an image through th",
+        "published": "2026-12-10T10:17:34.187"
+      },
+      {
+        "cve_id": "CVE-2026-144156",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in usergroup_admin.php that lets restricted administrators modify higher-privileged non-superuser accounts. Attackers with the admin",
-        "published": "2026-12-09T20:24:31.860"
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Arraytics WP Event Solution wp-event-solution allows Cross Site Request Forgery.This issue affects WP Event Solution: from n/a before 4.1.32.",
+        "published": "2026-12-10T11:17:56.830"
       },
       {
-        "cve_id": "CVE-2026-146431",
+        "cve_id": "CVE-2026-104685",
         "severity": "HIGH",
-        "base_score": 8.7,
-        "description": "Dropbear SSH before 2026.95 allows rapid extraction of private keys over a network, in part because ECDSA signing in libtomcrypt leaks information through timing. This can allow extracting host privat",
-        "published": "2026-12-09T20:24:04.690"
+        "base_score": 8.4,
+        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in T\u00dcB\u0130TAK B\u0130LGEM Yaz\u0131l\u0131m Teknolojileri Ara\u015ft\u0131rma Enstit\u00fcs\u00fc Pardus USB Formatter allows Path Traversal.\n\nTh",
+        "published": "2026-12-10T12:18:23.043"
       },
       {
-        "cve_id": "CVE-2026-122991",
-        "severity": "HIGH",
-        "base_score": 8.6,
-        "description": "In OpenStack Ironic before 39.0.1, an unauthenticated client can send a request to GET /v1/lookup which returns the agent token unredacted. Unlike in the OSSN-0106 issue, this requires no race and als",
-        "published": "2026-12-09T20:23:11.800"
-      },
-      {
-        "cve_id": "CVE-2026-130175",
-        "severity": "HIGH",
-        "base_score": 8.5,
-        "description": "Snipe-IT is an IT asset/license management system. From 8.7.0 until 8.8.0, strict FMCS deployments with null_company_is_floater set to false allowed an authenticated actor with no company_user members",
-        "published": "2026-12-09T20:23:34.937"
-      },
-      {
-        "cve_id": "CVE-2026-147811",
-        "severity": "HIGH",
-        "base_score": 8.3,
-        "description": "CERN File Transfer Service (FTS3) REST API (fts-rest-flask) before 3.14.5 contains an argument injection vulnerability that allows authenticated attackers to add arbitrary command-line options to the ",
-        "published": "2026-12-09T20:24:22.460"
-      },
-      {
-        "cve_id": "CVE-2026-148897",
-        "severity": "HIGH",
-        "base_score": 8.3,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the module ACL AclController ajaxAction that allows low-privileged users to modify module group ACLs without an admin check or CS",
-        "published": "2026-12-09T20:24:39.013"
-      },
-      {
-        "cve_id": "CVE-2026-123423",
+        "cve_id": "CVE-2026-137800",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains an authentication bypass vulnerability that allows attackers with a user's password to skip TOTP or U2F verification in the OAuth2 authorization-code flow. Attackers can ",
-        "published": "2026-12-09T20:23:16.510"
+        "description": "An unauthenticated remote attacker in a man-in-the-middle position is able to read and modify OPC UA PubSub communication between the affected devices.",
+        "published": "2026-12-10T11:17:52.120"
       },
       {
-        "cve_id": "CVE-2026-147499",
+        "cve_id": "CVE-2026-147166",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Wazuh Manager from 4.14.6 before 4.14.10 contains a path traversal vulnerability in delete_diff() that allows authenticated non-administrator API users to delete the /var/ossec/queue directory by regi",
-        "published": "2026-12-09T20:24:12.650"
+        "base_score": 7.5,
+        "description": "In lwIP, tcp_receive() (src/core/tcp_in.c) queues an out-of-order TCP segment on the ooseq queue without trimming it to the right edge of the receive window when TCP_QUEUE_OOSEQ is enabled (the defaul",
+        "published": "2026-12-10T11:17:57.783"
       },
       {
-        "cve_id": "CVE-2026-148854",
+        "cve_id": "CVE-2026-117689",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the patient portal OnsiteDocument API that lets staff with only the patientportal/portal ACL access any patient's portal document",
-        "published": "2026-12-09T20:24:28.780"
+        "base_score": 7.5,
+        "description": "The Autopay plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.1 via the 'OrderID' parameter due to missing validation on a user controlle",
+        "published": "2026-12-10T12:18:26.133"
       },
       {
-        "cve_id": "CVE-2026-148860",
+        "cve_id": "CVE-2026-120041",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in messages/save.php that allows authenticated staff users to bypass patient squad restrictions. Attackers can invoke the sms_search",
-        "published": "2026-12-09T20:24:29.990"
+        "base_score": 7.5,
+        "description": "The Tiered Pricing Table for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 8.3.1 via the 'table_style' parameter parameter. This makes it",
+        "published": "2026-12-10T12:18:26.537"
       },
       {
-        "cve_id": "CVE-2026-148873",
+        "cve_id": "CVE-2026-109192",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a stored cross-site scripting vulnerability in labdata.php, which renders procedure result codes into an unquoted HTML attribute where whitespace is not escaped. Authenti",
-        "published": "2026-12-09T20:24:34.483"
+        "base_score": 7.2,
+        "description": "The Ninja Forms Views \u2013 Display & Edit Ninja Forms Submissions on your site frontend plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData[settings][decimal_point]' param",
+        "published": "2026-12-10T12:18:23.700"
       },
       {
-        "cve_id": "CVE-2026-148881",
+        "cve_id": "CVE-2026-120680",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains an insecure direct object reference in portal/lib/doc_lib.php whose audit_delete branch deletes portal documents and marks portal activity rows deleted using user-supplie",
-        "published": "2026-12-09T20:24:36.097"
+        "base_score": 7.2,
+        "description": "The WP Travel \u2013 Ultimate Travel Booking System, Tour Management Engine plugin for WordPress is vulnerable to Stored Cross-Site Scripting via traveller-field array keys in versions up to, and including",
+        "published": "2026-12-10T12:18:26.887"
       },
       {
-        "cve_id": "CVE-2026-148889",
+        "cve_id": "CVE-2026-121791",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in custom/chart_tracker.php that allows authenticated users to bypass patient squad restrictions by supplying patient IDs directly. ",
-        "published": "2026-12-09T20:24:37.380"
+        "base_score": 7.2,
+        "description": "The Range Slider Addon for Gravity Forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'input_<field-id>' parameter in all versions up to, and including, 1.1.9 due to insuf",
+        "published": "2026-12-10T12:18:27.067"
       },
       {
-        "cve_id": "CVE-2026-148898",
+        "cve_id": "CVE-2026-133366",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains an insecure direct object reference vulnerability in PatientRestController that allows authenticated API users to access patients outside their facility by supplying arbi",
-        "published": "2026-12-09T20:24:39.200"
+        "base_score": 7.2,
+        "description": "The Custom Payment Gateways for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alg_wc_cpg_input_fields[<gateway>][<title>] (classic); payment_data gatewayisname",
+        "published": "2026-12-10T12:18:28.637"
       },
       {
-        "cve_id": "CVE-2026-148901",
+        "cve_id": "CVE-2026-136480",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Standard REST Document API that allows authenticated API clients to bypass patient squad restrictions. Attackers holding a be",
-        "published": "2026-12-09T20:24:40.080"
+        "base_score": 7.2,
+        "description": "The Vertical News Scroller plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.33 due to insufficient input sanitizati",
+        "published": "2026-12-10T12:18:29.047"
       },
       {
-        "cve_id": "CVE-2026-148910",
+        "cve_id": "CVE-2026-136527",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in multiple Zend modules that allows any authenticated user to reach controllers lacking ACL checks by direct URL. Low-privilege att",
-        "published": "2026-12-09T20:24:42.043"
+        "base_score": 7.2,
+        "description": "The Full Width Slider \u2013 Responsive Hero, Banner & Image Slider plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'url' parameter in all versions up to, and including, 1.2.0 due",
+        "published": "2026-12-10T12:18:29.230"
       },
       {
-        "cve_id": "CVE-2026-122184",
+        "cve_id": "CVE-2026-136879",
         "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Heap-based buffer overflow in Desktop Window Manager allows an authorized attacker to elevate privileges locally.",
-        "published": "2026-12-09T20:23:07.983"
+        "base_score": 7.2,
+        "description": "The POS Entegrat\u00f6r \u2013 Gurmehub \u00d6deme Eklentisi plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'fail_message' parameter of the public /gpos-callback/<transaction_id>/ payment-",
+        "published": "2026-12-10T12:18:29.620"
       },
       {
-        "cve_id": "CVE-2026-146624",
+        "cve_id": "CVE-2026-136886",
         "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "Improper link resolution before file access in the ssh_keygen PAM module in AWS Research and Engineering Studio (RES) before 2026.09 might allow an authenticated local user to escalate privileges to r",
-        "published": "2026-12-09T20:24:05.530"
+        "base_score": 7.2,
+        "description": "The PayPal Brasil para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wc-bcdc-brasil-error' parameter in all versions up to, and including, 1.8.2 due to insuffi",
+        "published": "2026-12-10T12:18:29.803"
       },
       {
-        "cve_id": "CVE-2026-123428",
+        "cve_id": "CVE-2026-139941",
         "severity": "HIGH",
-        "base_score": 7.6,
-        "description": "OpenEMR 8.2.0 before 8.6.0 contains a stored cross-site scripting vulnerability in portal/messaging/js/messages.js that renders entity-decoded message bodies via innerHTML without escaping. Authentica",
-        "published": "2026-12-09T20:23:16.797"
+        "base_score": 7.2,
+        "description": "The WebP Express plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alt_text' parameter in all versions up to, and including, 0.25.16 due to insufficient input sanitization and",
+        "published": "2026-12-10T12:18:30.053"
       },
       {
-        "cve_id": "CVE-2026-148888",
+        "cve_id": "CVE-2026-144044",
         "severity": "HIGH",
-        "base_score": 7.6,
-        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in library/ESign/Form/Controller.php that allows authenticated clinical users to bypass encounter sensitivity and patient squad chec",
-        "published": "2026-12-09T20:24:37.197"
+        "base_score": 7.1,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in annastaa annasta Woocommerce Product Filters annasta-woocommerce-product-filters allows DOM-Based ",
+        "published": "2026-12-10T11:17:56.090"
+      },
+      {
+        "cve_id": "CVE-2026-144065",
+        "severity": "HIGH",
+        "base_score": 7.1,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Saiful Islam Product Table for WooCommerce woo-product-table allows Stored XSS.This issue affects ",
+        "published": "2026-12-10T11:17:56.410"
+      },
+      {
+        "cve_id": "CVE-2026-144113",
+        "severity": "HIGH",
+        "base_score": 7.1,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid ShopBuilder \u2013 Elementor WooCommerce Builder Addons shopbuilder allows Stored XSS.Th",
+        "published": "2026-12-10T11:17:56.623"
       }
     ]
   },
