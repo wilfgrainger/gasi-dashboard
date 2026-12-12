@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-11T09:54:57.336352+00:00",
+  "generated_at": "2026-12-12T04:48:20.392221+00:00",
   "threat_score": {
-    "score": 6.0,
+    "score": 6.5,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 46,
+        "value": 47,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 2,
-        "score": 2.0,
+        "value": 6,
+        "score": 2.5,
         "max": 3
       },
       {
@@ -32,9 +32,19 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1825,
-    "recent_30d_count": 46,
+    "total_catalog_count": 1826,
+    "recent_30d_count": 47,
     "recent": [
+      {
+        "cve_id": "CVE-2026-140097",
+        "vendor": "Vite",
+        "product": "Vite",
+        "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+        "date_added": "2026-12-11",
+        "due_date": "2026-12-14",
+        "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can res",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-136858",
         "vendor": "JetBrains",
@@ -224,163 +234,153 @@
         "due_date": "2026-11-30",
         "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks vi",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-136716",
-        "vendor": "Drupal",
-        "product": "Core",
-        "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
-        "date_added": "2026-11-27",
-        "due_date": "2026-11-30",
-        "description": "Drupal Core contains an improper check for unusual or exceptional conditions vulnerability that allows an unauthenticated remote attacker to take over a site via the exposed Drupal installer when the ",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 759,
-    "critical_count": 2,
-    "high_count": 18,
+    "total": 405,
+    "critical_count": 6,
+    "high_count": 38,
     "cves": [
       {
-        "cve_id": "CVE-2026-94302",
+        "cve_id": "CVE-2026-144346",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "The device processes HTTP query parameters that write configuration variables before performing authentication and request routing. Unauthenticated clients can also write configuration through Modbus/",
-        "published": "2026-12-10T10:17:33.997"
+        "description": "The JetAppointment (jet-appointments-booking) plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.5.3 via deserialization of untrusted input in the appoi",
+        "published": "2026-12-11T09:17:43.283"
       },
       {
-        "cve_id": "CVE-2026-94303",
+        "cve_id": "CVE-2026-144010",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "The firmware update process checks a device-model identifier and an unkeyed MD5 checksum but does not verify a vendor signature. An unauthenticated  remote attacker who can deliver an image through th",
-        "published": "2026-12-10T10:17:34.187"
+        "description": "Deserialization of Untrusted Data vulnerability in Streamline CartBounty \u2013 Save and recover abandoned carts for WooCommerce woo-save-abandoned-carts allows Object Injection.This issue affects CartBoun",
+        "published": "2026-12-11T10:18:31.363"
       },
       {
-        "cve_id": "CVE-2026-144156",
+        "cve_id": "CVE-2026-144012",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Deserialization of Untrusted Data vulnerability in Icegram Icegram Collect icegram-rainmaker allows Object Injection.This issue affects Icegram Collect: from n/a before 1.3.23.",
+        "published": "2026-12-11T10:18:31.543"
+      },
+      {
+        "cve_id": "CVE-2026-141170",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Server-side template injection in the FreeMarker-based\ne-mail rendering of Magnolia DX Core and Magnolia CMS Community Edition allows\nan unauthenticated remote attacker to execute arbitrary code on th",
+        "published": "2026-12-11T12:19:57.607"
+      },
+      {
+        "cve_id": "CVE-2026-143984",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Deserialization of Untrusted Data vulnerability in add-ons.org PDF for WPForms pdf-for-wpforms allows Object Injection.This issue affects PDF for WPForms: from n/a before 7.2.1.",
+        "published": "2026-12-11T12:19:57.757"
+      },
+      {
+        "cve_id": "CVE-2026-144041",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Deserialization of Untrusted Data vulnerability in QuantumCloud Conversational Forms for ChatBot conversational-forms allows Object Injection.This issue affects Conversational Forms for ChatBot: from ",
+        "published": "2026-12-11T12:19:57.927"
+      },
+      {
+        "cve_id": "CVE-2026-110538",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Arraytics WP Event Solution wp-event-solution allows Cross Site Request Forgery.This issue affects WP Event Solution: from n/a before 4.1.32.",
-        "published": "2026-12-10T11:17:56.830"
+        "description": "A **missing authorization check** flaw has been found in the extended_base_callback() function in extended_dn_in.c of the AD LDAP directory module in the **Samba** package. The directory resolves a WK",
+        "published": "2026-12-11T08:17:41.360"
       },
       {
-        "cve_id": "CVE-2026-104685",
+        "cve_id": "CVE-2026-144056",
         "severity": "HIGH",
-        "base_score": 8.4,
-        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in T\u00dcB\u0130TAK B\u0130LGEM Yaz\u0131l\u0131m Teknolojileri Ara\u015ft\u0131rma Enstit\u00fcs\u00fc Pardus USB Formatter allows Path Traversal.\n\nTh",
-        "published": "2026-12-10T12:18:23.043"
+        "base_score": 8.8,
+        "description": "Deserialization of Untrusted Data vulnerability in miniOrange SAML Single Sign On \u2013 SSO Login miniorange-saml-20-single-sign-on allows Object Injection.This issue affects SAML Single Sign On \u2013 SSO Log",
+        "published": "2026-12-11T10:18:31.887"
       },
       {
-        "cve_id": "CVE-2026-137800",
+        "cve_id": "CVE-2026-141081",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Deserialization of Untrusted Data vulnerability in PluginEver Serial Numbers for WooCommerce \u2013 License Manager wc-serial-numbers allows Object Injection.This issue affects Serial Numbers for WooCommer",
+        "published": "2026-12-11T12:19:57.437"
+      },
+      {
+        "cve_id": "CVE-2026-119082",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "An unauthenticated remote attacker in a man-in-the-middle position is able to read and modify OPC UA PubSub communication between the affected devices.",
-        "published": "2026-12-10T11:17:52.120"
+        "description": "The OTP Authenticator plugin for WordPress is vulnerable to Authentication Bypass in versions up to, and including, 1.1 This is due to the plugin's passwordless-login API handler returning the generat",
+        "published": "2026-12-11T07:17:13.443"
       },
       {
-        "cve_id": "CVE-2026-147166",
+        "cve_id": "CVE-2026-147825",
+        "severity": "HIGH",
+        "base_score": 8.1,
+        "description": "The WP Directory Kit plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.6.5 via the 'field_type' parameter parameter. This makes it possible for unauthe",
+        "published": "2026-12-11T09:17:43.470"
+      },
+      {
+        "cve_id": "CVE-2026-118236",
+        "severity": "HIGH",
+        "base_score": 8.1,
+        "description": "The Rencontre \u2013 Dating Site plugin for WordPress is vulnerable to Authentication Bypass via CBC Bitflipping in all versions up to, and including, 3.14 The plugin's auto-login tokens encode `ID|user_lo",
+        "published": "2026-12-11T12:19:56.070"
+      },
+      {
+        "cve_id": "CVE-2026-143798",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "KV STUDIO and KV REPLAY VIEWER contain a use-after-free vulnerability. Opening a specially crafted file may lead to information exposure or arbitrary code execution on the affected product.",
+        "published": "2026-12-11T08:17:43.233"
+      },
+      {
+        "cve_id": "CVE-2026-16795",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "In lwIP, tcp_receive() (src/core/tcp_in.c) queues an out-of-order TCP segment on the ooseq queue without trimming it to the right edge of the receive window when TCP_QUEUE_OOSEQ is enabled (the defaul",
-        "published": "2026-12-10T11:17:57.783"
+        "description": "The Quiz Maker Business, Developer, and Agency plugins for WordPress is vulnerable to SQL Injection via the 'user_id' parameter in all versions up to, and including, 8.8.6 (Business), up to, and inclu",
+        "published": "2026-12-11T06:18:12.300"
       },
       {
-        "cve_id": "CVE-2026-117689",
+        "cve_id": "CVE-2026-136525",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "The Autopay plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.1 via the 'OrderID' parameter due to missing validation on a user controlle",
-        "published": "2026-12-10T12:18:26.133"
+        "description": "The Support Genix \u2013 Helpdesk, AI Chatbot, Knowledge Base & Customer Support Ticketing System plugin for WordPress is vulnerable to time-based SQL Injection via the 'payload' parameter in all versions ",
+        "published": "2026-12-11T07:17:15.730"
       },
       {
-        "cve_id": "CVE-2026-120041",
+        "cve_id": "CVE-2026-3420",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "The Tiered Pricing Table for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 8.3.1 via the 'table_style' parameter parameter. This makes it",
-        "published": "2026-12-10T12:18:26.537"
+        "description": "The Advanced Access Manager \u2013 Access Governance for WordPress plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 7.0.11 via the 'aam-post-list' shortc",
+        "published": "2026-12-11T07:17:18.897"
       },
       {
-        "cve_id": "CVE-2026-109192",
+        "cve_id": "CVE-2026-149121",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]",
+        "published": "2026-12-11T09:17:44.360"
+      },
+      {
+        "cve_id": "CVE-2026-138524",
+        "severity": "HIGH",
+        "base_score": 7.5,
+        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Folio Team Prevent Direct Access prevent-direct-access allows Path Traversal.This issue affects Preve",
+        "published": "2026-12-11T10:18:30.100"
+      },
+      {
+        "cve_id": "CVE-2026-126983",
+        "severity": "HIGH",
+        "base_score": 7.4,
+        "description": "A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from ",
+        "published": "2026-12-11T12:19:56.450"
+      },
+      {
+        "cve_id": "CVE-2026-107766",
         "severity": "HIGH",
         "base_score": 7.2,
-        "description": "The Ninja Forms Views \u2013 Display & Edit Ninja Forms Submissions on your site frontend plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData[settings][decimal_point]' param",
-        "published": "2026-12-10T12:18:23.700"
-      },
-      {
-        "cve_id": "CVE-2026-120680",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The WP Travel \u2013 Ultimate Travel Booking System, Tour Management Engine plugin for WordPress is vulnerable to Stored Cross-Site Scripting via traveller-field array keys in versions up to, and including",
-        "published": "2026-12-10T12:18:26.887"
-      },
-      {
-        "cve_id": "CVE-2026-121791",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The Range Slider Addon for Gravity Forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'input_<field-id>' parameter in all versions up to, and including, 1.1.9 due to insuf",
-        "published": "2026-12-10T12:18:27.067"
-      },
-      {
-        "cve_id": "CVE-2026-133366",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The Custom Payment Gateways for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alg_wc_cpg_input_fields[<gateway>][<title>] (classic); payment_data gatewayisname",
-        "published": "2026-12-10T12:18:28.637"
-      },
-      {
-        "cve_id": "CVE-2026-136480",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The Vertical News Scroller plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.33 due to insufficient input sanitizati",
-        "published": "2026-12-10T12:18:29.047"
-      },
-      {
-        "cve_id": "CVE-2026-136527",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The Full Width Slider \u2013 Responsive Hero, Banner & Image Slider plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'url' parameter in all versions up to, and including, 1.2.0 due",
-        "published": "2026-12-10T12:18:29.230"
-      },
-      {
-        "cve_id": "CVE-2026-136879",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The POS Entegrat\u00f6r \u2013 Gurmehub \u00d6deme Eklentisi plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'fail_message' parameter of the public /gpos-callback/<transaction_id>/ payment-",
-        "published": "2026-12-10T12:18:29.620"
-      },
-      {
-        "cve_id": "CVE-2026-136886",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The PayPal Brasil para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wc-bcdc-brasil-error' parameter in all versions up to, and including, 1.8.2 due to insuffi",
-        "published": "2026-12-10T12:18:29.803"
-      },
-      {
-        "cve_id": "CVE-2026-139941",
-        "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "The WebP Express plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alt_text' parameter in all versions up to, and including, 0.25.16 due to insufficient input sanitization and",
-        "published": "2026-12-10T12:18:30.053"
-      },
-      {
-        "cve_id": "CVE-2026-144044",
-        "severity": "HIGH",
-        "base_score": 7.1,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in annastaa annasta Woocommerce Product Filters annasta-woocommerce-product-filters allows DOM-Based ",
-        "published": "2026-12-10T11:17:56.090"
-      },
-      {
-        "cve_id": "CVE-2026-144065",
-        "severity": "HIGH",
-        "base_score": 7.1,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Saiful Islam Product Table for WooCommerce woo-product-table allows Stored XSS.This issue affects ",
-        "published": "2026-12-10T11:17:56.410"
-      },
-      {
-        "cve_id": "CVE-2026-144113",
-        "severity": "HIGH",
-        "base_score": 7.1,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid ShopBuilder \u2013 Elementor WooCommerce Builder Addons shopbuilder allows Stored XSS.Th",
-        "published": "2026-12-10T11:17:56.623"
+        "description": "The WP fail2ban \u2013 Advanced Security plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'purchased_plan' parameter in all versions up to, and including, 5.4.2 due to insufficient",
+        "published": "2026-12-11T07:17:13.083"
       }
     ]
   },
