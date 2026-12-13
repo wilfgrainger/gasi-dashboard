@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-12T23:30:14.419415+00:00",
+  "generated_at": "2026-12-13T10:51:32.549863+00:00",
   "threat_score": {
-    "score": 6.0,
+    "score": 6.5,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 47,
+        "value": 45,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 2,
-        "score": 2.0,
+        "value": 7,
+        "score": 2.5,
         "max": 3
       },
       {
@@ -33,7 +33,7 @@
   },
   "cisa_kev": {
     "total_catalog_count": 1826,
-    "recent_30d_count": 47,
+    "recent_30d_count": 45,
     "recent": [
       {
         "cve_id": "CVE-2026-140097",
@@ -238,51 +238,58 @@
     ]
   },
   "nvd": {
-    "total": 182,
-    "critical_count": 2,
-    "high_count": 37,
+    "total": 205,
+    "critical_count": 7,
+    "high_count": 33,
     "cves": [
       {
-        "cve_id": "CVE-2025-8387",
+        "cve_id": "CVE-2026-150421",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A vulnerability was found in WAVLINK WL-WN570HA1-B and WL-WN570HA2 M_V260622. This impacts an unknown function of the file /protocol.csp of the component Login Handler. The manipulation results in mis",
+        "published": "2026-12-12T17:19:19.910"
+      },
+      {
+        "cve_id": "CVE-2026-150683",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users by supplying X-Incus-forwarded-* headers on forwarded clust",
+        "published": "2026-12-12T17:19:30.110"
+      },
+      {
+        "cve_id": "CVE-2026-150684",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to bypass project restrictions when core.trust_ca_certificates is enabled. Attackers can delet",
+        "published": "2026-12-12T17:19:30.303"
+      },
+      {
+        "cve_id": "CVE-2026-130877",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated user with permissions to manage secret resources configures provider settings that force the",
+        "published": "2026-12-12T19:19:44.563"
+      },
+      {
+        "cve_id": "CVE-2026-150703",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "The Postiz support bot serves the Postiz community server on Discord. Its administrator commands, its web configuration panel and its billing commands decided who may use them only by asking whether t",
+        "published": "2026-12-12T19:19:47.927"
+      },
+      {
+        "cve_id": "CVE-2026-150649",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "The Zombify plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the zf_createFileFromChunks function in all versions up to, and including, 1.7.5. This m",
-        "published": "2026-12-12T10:19:00.047"
+        "description": "Letta through 0.16.8 contains an insecure default configuration in compose.yaml that exposes the letta_db PostgreSQL superuser on port 5432 with default letta/letta credentials. Remote unauthenticated",
+        "published": "2026-12-12T17:19:23.550"
       },
       {
-        "cve_id": "CVE-2026-150514",
+        "cve_id": "CVE-2026-150428",
         "severity": "CRITICAL",
-        "base_score": 9.6,
-        "description": "Wollomatic socket-proxy 1.8.0 before 1.13.0 contains an incorrect authorization vulnerability that allows permitted clients to bypass the -allowbindmountfrom restriction because checkBindMountRestrict",
-        "published": "2026-12-12T01:17:12.117"
-      },
-      {
-        "cve_id": "CVE-2026-150494",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Source review identified potential unauthorized OAuthClient lifecycle operations in the reviewed RHODS/OpenDataHub Operator. An annotated Secret in a tenant namespace can cause its SecretGenerator to ",
-        "published": "2026-12-12T00:17:53.923"
-      },
-      {
-        "cve_id": "CVE-2026-150496",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Source review identified potential privilege escalation through the AgenticRun API bundled with Lightspeed Operator. Its schema permits Secret references, skills images and MCP endpoints that may be p",
-        "published": "2026-12-12T00:17:54.110"
-      },
-      {
-        "cve_id": "CVE-2026-150505",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cockpit CMS before 2.14.2 contains an unrestricted file upload vulnerability in modules/Assets/bootstrap.php that allows users with assets/upload permission to store executable PHP files. Attackers ca",
-        "published": "2026-12-12T01:17:10.433"
-      },
-      {
-        "cve_id": "CVE-2026-150511",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Wiki.js 3.0.0 before 3.3.1 contains a link following vulnerability in the Git storage module that allows attackers with repository write access to write files inside the .git directory. Attackers can ",
-        "published": "2026-12-12T01:17:11.560"
+        "base_score": 9.1,
+        "description": "A vulnerability has been found in ADSLR HV MB4P up to 20261112. The affected element is an unknown function of the file /var/html/webserver of the component Firmware Upload Handler. Such manipulation ",
+        "published": "2026-12-12T19:19:46.650"
       },
       {
         "cve_id": "CVE-2026-148723",
@@ -320,46 +327,32 @@
         "published": "2026-12-12T17:19:19.030"
       },
       {
-        "cve_id": "CVE-2026-150139",
+        "cve_id": "CVE-2026-150669",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "An integer overflow flaw was found in GStreamer's IIR equalizer plugins (gst-plugins-good before 1.28.10). Processing audio with an extremely large number of channels leads to an out-of-bounds write t",
-        "published": "2026-12-12T01:17:10.017"
+        "base_score": 8.8,
+        "description": "Nezha Dashboard from 2.1.0 before 2.6.0 contains an incorrect authorization vulnerability in createCron and updateCron that allows personal access token holders to schedule commands without the nezha:",
+        "published": "2026-12-12T17:19:27.387"
       },
       {
-        "cve_id": "CVE-2026-150504",
+        "cve_id": "CVE-2026-150681",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Wizarr 2025.7.5 before 2026.12.0 contains an authentication bypass vulnerability that allows attackers knowing an admin password to skip the passkey second factor via /complete-2fa. Attackers can subm",
-        "published": "2026-12-12T01:17:10.210"
+        "base_score": 8.5,
+        "description": "Incus before 7.7.0 contains a project restriction bypass vulnerability in AllowProfileUpdate and allowInstanceUpdate that allows restricted project users to store blocked configuration by exploiting a",
+        "published": "2026-12-12T17:19:29.733"
       },
       {
-        "cve_id": "CVE-2026-150513",
+        "cve_id": "CVE-2026-150682",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Luzifer nginx-sso before 0.27.8 contains an incorrect authorization vulnerability that allows authenticated users to bypass ACL group deny rules depending on group ordering. Because checkAccess in acl",
-        "published": "2026-12-12T01:17:11.923"
+        "base_score": 8.5,
+        "description": "Incus from 7.3.0 before 7.7.0 contains an authorization bypass vulnerability in Router.isRestrictedTLS that treats client certificate fingerprints missing from the certificate cache as unrestricted. C",
+        "published": "2026-12-12T17:19:29.920"
       },
       {
-        "cve_id": "CVE-2026-150515",
+        "cve_id": "CVE-2026-150680",
         "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Hacdias WebDAV before 5.14.2 contains an authorization bypass vulnerability that allows users to evade path rules because newRequest and Rule.Matches evaluate unresolved request paths. Attackers can s",
-        "published": "2026-12-12T01:17:12.300"
-      },
-      {
-        "cve_id": "CVE-2026-150516",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "Hacdias WebDAV 5.14.2 before 5.15.1 contains an incorrect authorization vulnerability in UserPermissions.allowedAt in lib/permissions.go that applies broader path rules to bare collection requests. At",
-        "published": "2026-12-12T01:17:12.480"
-      },
-      {
-        "cve_id": "CVE-2026-148824",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "The AliNext \u2013 AliExpress Dropshipping Plugin for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.7.6 via the 'controller' parameter param",
-        "published": "2026-12-12T04:17:29.680"
+        "base_score": 8.3,
+        "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Comlink Telehealth module's moduleConfig.php that allows any authenticated user to overwrite telehealth configuration. Attack",
+        "published": "2026-12-12T17:19:29.547"
       },
       {
         "cve_id": "CVE-2026-121654",
@@ -369,18 +362,25 @@
         "published": "2026-12-12T13:18:57.777"
       },
       {
-        "cve_id": "CVE-2026-149593",
+        "cve_id": "CVE-2026-150644",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "The Location Weather \u2013 WordPress Weather Forecast, Air Quality & Weather Widget plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.1.2 via the 'attribut",
-        "published": "2026-12-12T06:18:58.603"
+        "base_score": 8.1,
+        "description": "Hanko before 3.2.2 contains a use of default cryptographic key vulnerability that allows unauthenticated attackers to take over accounts on deployments that do not set secret_keys. Attackers can forge",
+        "published": "2026-12-12T17:19:22.570"
       },
       {
-        "cve_id": "CVE-2026-150287",
+        "cve_id": "CVE-2026-150663",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "A vulnerability was detected in Imou LC-TA4D 3.010.0000000.1.R.250704. Affected by this issue is some unknown functionality of the component RTSP OPTIONS Header Handler. The manipulation results in re",
-        "published": "2026-12-12T07:17:43.140"
+        "base_score": 7.8,
+        "description": "PyMoDAQ before 4.4.13, before 5.1.15, 5.2.0 before 5.2.14, and 5.3.0 before 5.3.10 contains a code execution vulnerability because JsonConverter.json2object passes stored JSON 'data' fields to eval().",
+        "published": "2026-12-12T17:19:26.207"
+      },
+      {
+        "cve_id": "CVE-2026-150664",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "PyMoDAQ before 4.4.13, before 5.1.15, 5.2.0 before 5.2.14, and 5.3.0 before 5.3.10 contains an insecure deserialization vulnerability in load_layout_state() that uses pickle.load() on dock layout file",
+        "published": "2026-12-12T17:19:26.397"
       }
     ]
   },
