@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:12:58.267406+00:00",
+  "generated_at": "2026-12-15T17:40:41.189757+00:00",
   "threat_score": {
     "score": 6.0,
     "level": "HIGH",
@@ -13,7 +13,7 @@
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 3,
+        "value": 4,
         "score": 2.0,
         "max": 3
       },
@@ -238,149 +238,149 @@
     ]
   },
   "nvd": {
-    "total": 401,
-    "critical_count": 3,
-    "high_count": 43,
+    "total": 1027,
+    "critical_count": 4,
+    "high_count": 29,
     "cves": [
       {
-        "cve_id": "CVE-2026-150795",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was found in TOTOLINK A950RG 4.1.2cu.5204_B20210112/4.1.2cu.5268_B20221104. This affects an unknown function of the file /bin/cste_sub. The manipulation results in stack-based buffer o",
-        "published": "2026-12-14T05:19:35.413"
-      },
-      {
-        "cve_id": "CVE-2026-150804",
+        "cve_id": "CVE-2026-151681",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "A security flaw has been discovered in open-gsd gsd-core up to 1.24.0. This impacts the function createStateIO of the file src/state-io.cts of the component gsd-mcp-server. The manipulation of the arg",
-        "published": "2026-12-14T07:19:00.320"
+        "description": "Source review identified potential unauthorized operator installation in Automation Portal Operator. A tenant-created portal resource can cause a Subscription in openshift-operators or a cluster-scope",
+        "published": "2026-12-14T18:20:14.320"
       },
       {
-        "cve_id": "CVE-2026-151154",
+        "cve_id": "CVE-2026-115487",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_rx.lua that allows unauthenticated remote attackers to execute commands via a crafted calle",
-        "published": "2026-12-14T02:17:46.480"
+        "base_score": 9.1,
+        "description": "Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstr",
+        "published": "2026-12-14T18:19:39.930"
       },
       {
-        "cve_id": "CVE-2026-151155",
+        "cve_id": "CVE-2026-133833",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, insufficient verification of the authenticity of WOPI access tokens allows a remote unauthenticated attacker to forge tokens that ",
+        "published": "2026-12-14T18:19:46.423"
+      },
+      {
+        "cve_id": "CVE-2026-151682",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "Source review identified potential custom-host authorization bypass in Automation Orchestrator Operator. A tenant-controlled ingress hostname is copied into a Route created with the operator's broader",
+        "published": "2026-12-14T18:20:14.503"
+      },
+      {
+        "cve_id": "CVE-2026-151693",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "A potential privilege-escalation flaw was identified in the Kiali Operator when namespaced Kiali custom resources are writable by namespace administrators or editors through OLM-generated aggregate ro",
+        "published": "2026-12-14T18:20:14.867"
+      },
+      {
+        "cve_id": "CVE-2026-151770",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Dolibarr ERP CRM before 24.0.3 contains an incorrect authorization vulnerability in the updatecss action of htdocs/website/index.php allowing users without writephp permission to rewrite .htaccess. At",
+        "published": "2026-12-14T19:18:34.950"
+      },
+      {
+        "cve_id": "CVE-2026-151771",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "D-Link DIR-816L firmware through 2.06b09_beta contains an OS command injection vulnerability in the UPnP GENA subscription handler gena.cgi that allows unauthenticated LAN attackers to run commands. A",
+        "published": "2026-12-14T19:18:35.147"
+      },
+      {
+        "cve_id": "CVE-2026-151785",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "In JetBrains Hub before 2026.3.2121 account takeover was possible via automatic account linking because the Jira, Entra ID, LDAP and OIDC auth modules always trusted email addresses from the identity ",
+        "published": "2026-12-14T19:18:36.137"
+      },
+      {
+        "cve_id": "CVE-2026-150227",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "OpenClaw before 2026.10.1 contains an arbitrary code execution vulnerability in skill install flows, where the workspace .env blocklist applied by loadWorkspaceDotEnvFile() fails to filter Homebrew va",
+        "published": "2026-12-14T20:18:39.140"
+      },
+      {
+        "cve_id": "CVE-2026-118849",
+        "severity": "HIGH",
+        "base_score": 8.4,
+        "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerabil",
+        "published": "2026-12-14T18:19:40.140"
+      },
+      {
+        "cve_id": "CVE-2026-150223",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "NASA SBN-Client through v1.0_cfe_6.7 contains a stack-based buffer overflow vulnerability in recv_msg() and ingest_app_message() caused by an unchecked MsgSz header field. Attackers controlling or inj",
-        "published": "2026-12-14T02:17:46.680"
+        "description": "Invoice Ninja 5.12.52 through 5.14.1 contains a password reset poisoning vulnerability that allows unauthenticated attackers to take over user and client portal accounts by manipulating the Host heade",
+        "published": "2026-12-14T18:20:02.987"
       },
       {
-        "cve_id": "CVE-2026-151185",
+        "cve_id": "CVE-2026-151788",
+        "severity": "HIGH",
+        "base_score": 8.1,
+        "description": "In JetBrains Hub before 2026.3.2121 cross-organization account takeover was possible in multi-tenant Microsoft Entra ID configurations.",
+        "published": "2026-12-14T19:18:36.637"
+      },
+      {
+        "cve_id": "CVE-2026-151789",
+        "severity": "HIGH",
+        "base_score": 8.1,
+        "description": "In JetBrains Hub before 2026.3.2121 an unauthenticated attacker could smuggle an additional OAuth redirect URI into a pending redirect URI, which was registered when an administrator approved it.",
+        "published": "2026-12-14T19:18:36.790"
+      },
+      {
+        "cve_id": "CVE-2026-151772",
+        "severity": "HIGH",
+        "base_score": 8.0,
+        "description": "RomM before 5.5.0-beta.2 contains an improper authentication vulnerability in get_current_active_user_from_openid_token() that links unlinked OIDC identities to existing password accounts by matching ",
+        "published": "2026-12-14T19:18:35.327"
+      },
+      {
+        "cve_id": "CVE-2026-151783",
         "severity": "HIGH",
         "base_score": 7.8,
-        "description": "Vim 9.2.0839 before 9.2.1346 contains an OS command injection vulnerability in runtime/ftplugin/ps1.vim that allows attackers to run PowerShell code because the :GetHelp keywordprg only escapes ASCII ",
-        "published": "2026-12-14T03:17:45.337"
+        "description": "In JetBrains Bazel plugin before 2026.3.2 code execution was possible in untrusted projects via a repository-configured Buildifier executable.",
+        "published": "2026-12-14T19:18:35.823"
       },
       {
-        "cve_id": "CVE-2026-151151",
+        "cve_id": "CVE-2026-130606",
+        "severity": "HIGH",
+        "base_score": 7.7,
+        "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the file copy service does not sufficiently validate resource locations it receives before accessing them. An unauthenticated attacker",
+        "published": "2026-12-14T18:19:45.607"
+      },
+      {
+        "cve_id": "CVE-2026-151688",
+        "severity": "HIGH",
+        "base_score": 7.6,
+        "description": "Type confusion between a scalar string and an array in S2OPC index range write service allows an authorized client to corrupt the memory of the server",
+        "published": "2026-12-14T18:20:14.680"
+      },
+      {
+        "cve_id": "CVE-2026-148625",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "Dropbear 2026.90 before 2026.95 contains an incorrect permission assignment vulnerability in the scp client sink() function that allows malicious SCP servers to create setuid or setgid files on client",
-        "published": "2026-12-14T02:17:45.670"
+        "description": "In Eclipse Mojarra versions 2.3.3.102 through 4.0.31, 4.1.0 through 4.1.22 and 5.0.0-M1 through 5.0.0-M14, the secret key which encrypts and authenticates the view state of client side state saving is",
+        "published": "2026-12-14T18:19:55.390"
       },
       {
-        "cve_id": "CVE-2026-151153",
+        "cve_id": "CVE-2026-150220",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "ImageMagick before 6.9.13-63 and 7.x before 7.1.2-38 contains an infinite loop vulnerability in ReadFITSImage() in coders/fits.c that allows attackers to exhaust CPU via crafted FITS images. Attackers",
-        "published": "2026-12-14T02:17:46.243"
+        "description": "Pathway versions 0.17.0 through 0.34.0 contain an insecure deserialization vulnerability in its input connectors that unpickles pw.PyObjectWrapper column values without integrity verification. Attacke",
+        "published": "2026-12-14T18:20:02.350"
       },
       {
-        "cve_id": "CVE-2026-151174",
+        "cve_id": "CVE-2026-150226",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "Fontkit through 3.0.0 contains an uncontrolled resource allocation vulnerability that allows attackers supplying a font file to exhaust memory by triggering unbounded cmap range expansion. Attackers c",
-        "published": "2026-12-14T03:17:43.313"
-      },
-      {
-        "cve_id": "CVE-2026-151175",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "fontkit through 3.0.0 contains an uncontrolled recursion vulnerability in OTProcessor.applyLookupList() that allows attackers supplying a font file to exhaust CPU or the call stack. Attackers can craf",
-        "published": "2026-12-14T03:17:43.503"
-      },
-      {
-        "cve_id": "CVE-2026-151176",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "fontkit through 3.0.0 contains an uncontrolled recursion vulnerability in CFFGlyph._getPath() that allows attackers to hang the process by supplying crafted CFF or CFF2 fonts. Attackers can make subro",
-        "published": "2026-12-14T03:17:43.680"
-      },
-      {
-        "cve_id": "CVE-2026-151180",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "YurunHttp before 5.1.1 contains a server-side request forgery vulnerability that allows remote attackers to reach non-HTTP targets because parseRedirectLocation() in THandler.php follows redirect Loca",
-        "published": "2026-12-14T03:17:44.450"
-      },
-      {
-        "cve_id": "CVE-2026-145195",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "A flaw was found in GStreamer's RTSP authentication credential parsing. When an RTSP Digest challenge or Authorization header contains no parameters, a NULL parameter array can be returned and later d",
-        "published": "2026-12-14T05:19:27.687"
-      },
-      {
-        "cve_id": "CVE-2026-150796",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "A vulnerability was determined in nfdump up to 1.7.10. This impacts the function Process_ipfix_template_add/Process_ipfix_option_templates of the file src/netflow/ipfix.c of the component IPFIX Parser",
-        "published": "2026-12-14T07:18:59.367"
-      },
-      {
-        "cve_id": "CVE-2026-151197",
-        "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "Electronic Document and Records Management System developed by 2100 Technology has an Improper Authentication vulnerability. Unauthenticated remote attackers can bypass the authentication mechanism to",
-        "published": "2026-12-14T07:19:02.330"
-      },
-      {
-        "cve_id": "CVE-2026-151181",
-        "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "YurunHttp before 5.2.0 contains an improper certificate validation vulnerability because HttpRequest::$isVerifyCA defaults to false, disabling TLS verification. Attackers in a man-in-the-middle positi",
-        "published": "2026-12-14T03:17:44.623"
-      },
-      {
-        "cve_id": "CVE-2026-151184",
-        "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "YurunHttp before 5.1.1 contains an improper certificate validation vulnerability in the Swoole handler that skips TLS verification for HTTP/2 requests even when isVerifyCA is enabled. SwooleHttp2Conne",
-        "published": "2026-12-14T03:17:45.163"
-      },
-      {
-        "cve_id": "CVE-2026-150746",
-        "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "A vulnerability was detected in itsourcecode Laundry Management System 1.0. This affects an unknown part of the file /manage_inv.php. Performing a manipulation of the argument ID results in sql inject",
-        "published": "2026-12-13T20:17:40.320"
-      },
-      {
-        "cve_id": "CVE-2026-150767",
-        "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "A vulnerability was found in C4illin ConvertX up to 0.20.0. This vulnerability affects unknown code of the file src/services/user.ts. Performing a manipulation results in hard-coded credentials. It is",
-        "published": "2026-12-13T22:17:43.780"
-      },
-      {
-        "cve_id": "CVE-2026-150768",
-        "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "A vulnerability was determined in Aklivity Zilla 2.6.0/2.7.1/2.8.4. This issue affects the function enterQualified_name of the file incubator/binding-pgsql/src/main/java/io/aklivity/zilla/runtime/bind",
-        "published": "2026-12-13T23:18:10.993"
-      },
-      {
-        "cve_id": "CVE-2026-150769",
-        "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "A vulnerability was identified in samanhappy MCPHub up to 1.3.1. Impacted is the function resolveBetterAuthUser of the file src/services/betterAuthSession.ts of the component Better Auth SSO Session R",
-        "published": "2026-12-13T23:18:11.243"
+        "description": "image-size prior to 2.1.0 contains a denial of service vulnerability in the PNM parser, where the header handlers decode the entire input as a string, split it into lines, and consume them with repeat",
+        "published": "2026-12-14T19:18:10.890"
       }
     ]
   },
