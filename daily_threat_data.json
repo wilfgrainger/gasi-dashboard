@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-15T17:40:41.189757+00:00",
+  "generated_at": "2026-12-16T09:01:05.090385+00:00",
   "threat_score": {
-    "score": 6.0,
+    "score": 7.0,
     "level": "HIGH",
     "level_color": "high",
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 45,
+        "value": 47,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 4,
-        "score": 2.0,
+        "value": 10,
+        "score": 3.0,
         "max": 3
       },
       {
@@ -32,9 +32,29 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1826,
-    "recent_30d_count": 45,
+    "total_catalog_count": 1828,
+    "recent_30d_count": 47,
     "recent": [
+      {
+        "cve_id": "CVE-2026-142119",
+        "vendor": "ONLYOFFICE",
+        "product": "Workspace",
+        "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+        "date_added": "2026-12-15",
+        "due_date": "2026-12-18",
+        "description": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-123903",
+        "vendor": "Broadcom",
+        "product": "VMware vCenter Server",
+        "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+        "date_added": "2026-12-15",
+        "due_date": "2026-12-18",
+        "description": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service (vmdir). An unauthenticated remote attacker with network access to the affected service can",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-140097",
         "vendor": "Vite",
@@ -214,173 +234,153 @@
         "due_date": "2026-12-03",
         "description": "Rejetto HTTP File Server (HFS) contains a use of cryptographically weak pseudo-random number generator vulnerability that allows an unauthenticated remote attacker to recover the session-cookie signin",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-120705",
-        "vendor": "OSGeo",
-        "product": "GeoServer",
-        "name": "OSGeo GeoServer XML Injection Vulnerability",
-        "date_added": "2026-11-27",
-        "due_date": "2026-11-30",
-        "description": "OsGeo GeoServer contains an XML injection vulnerability that allows an unauthenticated remote attacker to cause the server to read local text files accessible to the GeoServer process or fetch attacke",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-129243",
-        "vendor": "OSGeo",
-        "product": "GeoServer",
-        "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
-        "date_added": "2026-11-27",
-        "due_date": "2026-11-30",
-        "description": "GeoServer contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to bypass service-level role checks and invoke operations protected solely by those checks vi",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 1027,
-    "critical_count": 4,
-    "high_count": 29,
+    "total": 1054,
+    "critical_count": 10,
+    "high_count": 15,
     "cves": [
       {
-        "cve_id": "CVE-2026-151681",
+        "cve_id": "CVE-2026-149353",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "The alternative login for the factory reset accepts a\nfixed response outside the reset window. An unauthenticated attacker who reaches the management port deletes all management accounts, after which ",
+        "published": "2026-12-15T10:19:57.950"
+      },
+      {
+        "cve_id": "CVE-2026-151568",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A flaw has been found in D-Link DIR-505L 1.03.B07. Affected by this vulnerability is an unknown functionality of the component HNAP Interface. Executing a manipulation can lead to incorrect authorizat",
+        "published": "2026-12-15T10:20:02.650"
+      },
+      {
+        "cve_id": "CVE-2026-151571",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A vulnerability was determined in D-Link DIR-651 1.10NA B02. This vulnerability affects unknown code of the file /mp_mode.ccp. This manipulation of the argument resetLed causes missing authorization. ",
+        "published": "2026-12-15T10:20:03.577"
+      },
+      {
+        "cve_id": "CVE-2026-151621",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A weakness has been identified in Belkin F7D4301 1.00.30. This issue affects some unknown processing of the component HTTP Web Management Server. This manipulation causes missing authentication. The a",
+        "published": "2026-12-15T10:20:06.320"
+      },
+      {
+        "cve_id": "CVE-2026-102440",
         "severity": "CRITICAL",
         "base_score": 9.9,
-        "description": "Source review identified potential unauthorized operator installation in Automation Portal Operator. A tenant-created portal resource can cause a Subscription in openshift-operators or a cluster-scope",
-        "published": "2026-12-14T18:20:14.320"
+        "description": "An out-of-bounds write vulnerability (CWE-787) in the Matter bridge service of the Bosch Smart Home Controller II (BSHC2) firmware versions 10.21 before 10.37.6721-6215 allows an attacker on the same ",
+        "published": "2026-12-15T10:19:49.400"
       },
       {
-        "cve_id": "CVE-2026-115487",
+        "cve_id": "CVE-2026-149352",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "An enrolled client system passes an XPath filter that the connector evaluates with document access enabled. Through it the client reads the management key store from an internal service that requires ",
+        "published": "2026-12-15T10:19:57.773"
+      },
+      {
+        "cve_id": "CVE-2026-151616",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A vulnerability has been found in D-Link DIR-651 1.10NA B02. Affected is the function callback_ccp_get_set of the file /get_set.ccp of the component ncc. Such manipulation of the argument loginInfo_Pa",
+        "published": "2026-12-15T10:20:04.557"
+      },
+      {
+        "cve_id": "CVE-2026-129701",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Improper Verification of Cryptographic Signature vulnerability in the encrypted JWT support of Apache Grails Spring Security REST from 7.0.0-M4 through 7.0.17, from 7.1.0 through 7.1.7, from 7.2.0 thr",
+        "published": "2026-12-15T12:19:46.407"
+      },
+      {
+        "cve_id": "CVE-2026-119789",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstr",
-        "published": "2026-12-14T18:19:39.930"
+        "description": "A flaw was found in kubev2v/forklift, the upstream of Red Hat Migration Toolkit for Virtualization (MTV). A Provider's spec.secret field is an ObjectReference that carries its own namespace, and neith",
+        "published": "2026-12-15T10:19:51.943"
       },
       {
-        "cve_id": "CVE-2026-133833",
+        "cve_id": "CVE-2026-151619",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, insufficient verification of the authenticity of WOPI access tokens allows a remote unauthenticated attacker to forge tokens that ",
-        "published": "2026-12-14T18:19:46.423"
+        "description": "A vulnerability was identified in D-Link DIR-651 1.10NA B02. This affects the function callback_ccp_cfg_op of the file /cfg_op.ccp?ccp_act=save of the component ncc. The manipulation of the argument c",
+        "published": "2026-12-15T10:20:05.550"
       },
       {
-        "cve_id": "CVE-2026-151682",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "Source review identified potential custom-host authorization bypass in Automation Orchestrator Operator. A tenant-controlled ingress hostname is copied into a Route created with the operator's broader",
-        "published": "2026-12-14T18:20:14.503"
-      },
-      {
-        "cve_id": "CVE-2026-151693",
+        "cve_id": "CVE-2026-110006",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "A potential privilege-escalation flaw was identified in the Kiali Operator when namespaced Kiali custom resources are writable by namespace administrators or editors through OLM-generated aggregate ro",
-        "published": "2026-12-14T18:20:14.867"
+        "description": "The Kids Online Store theme for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.0.0 via the kids_online_store_install_and_activate_plugin function. This is due",
+        "published": "2026-12-15T10:19:50.837"
       },
       {
-        "cve_id": "CVE-2026-151770",
+        "cve_id": "CVE-2026-111742",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Dolibarr ERP CRM before 24.0.3 contains an incorrect authorization vulnerability in the updatecss action of htdocs/website/index.php allowing users without writephp permission to rewrite .htaccess. At",
-        "published": "2026-12-14T19:18:34.950"
+        "description": "The Mobile Repair Zone theme for WordPress is vulnerable to arbitrary file upload due to a missing capability check and missing nonce verification on the mobile_repair_zone_install_and_activate_plugin",
+        "published": "2026-12-15T10:19:51.053"
       },
       {
-        "cve_id": "CVE-2026-151771",
+        "cve_id": "CVE-2026-111743",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "D-Link DIR-816L firmware through 2.06b09_beta contains an OS command injection vulnerability in the UPnP GENA subscription handler gena.cgi that allows unauthenticated LAN attackers to run commands. A",
-        "published": "2026-12-14T19:18:35.147"
+        "description": "The Hotel Booking Lite theme for WordPress is vulnerable to arbitrary file upload in versions up to, and including, 2.5.2. This is due to the hotel_booking_lite_install_and_activate_plugin() AJAX hand",
+        "published": "2026-12-15T10:19:51.250"
       },
       {
-        "cve_id": "CVE-2026-151785",
+        "cve_id": "CVE-2026-149355",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In JetBrains Hub before 2026.3.2121 account takeover was possible via automatic account linking because the Jira, Entra ID, LDAP and OIDC auth modules always trusted email addresses from the identity ",
-        "published": "2026-12-14T19:18:36.137"
+        "base_score": 8.6,
+        "description": "Shopware 6 contained an SQL injection vulnerability in\nthe Store API. An unauthenticated remote attacker with a valid Sales Channel\naccess key could have been able to manipulate a database query and p",
+        "published": "2026-12-15T10:19:58.113"
       },
       {
-        "cve_id": "CVE-2026-150227",
+        "cve_id": "CVE-2026-151570",
         "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "OpenClaw before 2026.10.1 contains an arbitrary code execution vulnerability in skill install flows, where the workspace .env blocklist applied by loadWorkspaceDotEnvFile() fails to filter Homebrew va",
-        "published": "2026-12-14T20:18:39.140"
+        "base_score": 8.3,
+        "description": "A vulnerability was found in Linksys WRT320N 1.0.05.002. This affects an unknown part of the file /tmUnblock.cgi of the component httpd. The manipulation results in missing authorization. It is possib",
+        "published": "2026-12-15T10:20:03.260"
       },
       {
-        "cve_id": "CVE-2026-118849",
-        "severity": "HIGH",
-        "base_score": 8.4,
-        "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerabil",
-        "published": "2026-12-14T18:19:40.140"
-      },
-      {
-        "cve_id": "CVE-2026-150223",
+        "cve_id": "CVE-2026-104731",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "Invoice Ninja 5.12.52 through 5.14.1 contains a password reset poisoning vulnerability that allows unauthenticated attackers to take over user and client portal accounts by manipulating the Host heade",
-        "published": "2026-12-14T18:20:02.987"
+        "description": "The Realtyna Organic IDX plugin + WPL Real Estate plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the delete function in all versions up to, a",
+        "published": "2026-12-15T10:19:49.587"
       },
       {
-        "cve_id": "CVE-2026-151788",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "In JetBrains Hub before 2026.3.2121 cross-organization account takeover was possible in multi-tenant Microsoft Entra ID configurations.",
-        "published": "2026-12-14T19:18:36.637"
-      },
-      {
-        "cve_id": "CVE-2026-151789",
-        "severity": "HIGH",
-        "base_score": 8.1,
-        "description": "In JetBrains Hub before 2026.3.2121 an unauthenticated attacker could smuggle an additional OAuth redirect URI into a pending redirect URI, which was registered when an administrator approved it.",
-        "published": "2026-12-14T19:18:36.790"
-      },
-      {
-        "cve_id": "CVE-2026-151772",
-        "severity": "HIGH",
-        "base_score": 8.0,
-        "description": "RomM before 5.5.0-beta.2 contains an improper authentication vulnerability in get_current_active_user_from_openid_token() that links unlinked OIDC identities to existing password accounts by matching ",
-        "published": "2026-12-14T19:18:35.327"
-      },
-      {
-        "cve_id": "CVE-2026-151783",
-        "severity": "HIGH",
-        "base_score": 7.8,
-        "description": "In JetBrains Bazel plugin before 2026.3.2 code execution was possible in untrusted projects via a repository-configured Buildifier executable.",
-        "published": "2026-12-14T19:18:35.823"
-      },
-      {
-        "cve_id": "CVE-2026-130606",
+        "cve_id": "CVE-2026-139814",
         "severity": "HIGH",
         "base_score": 7.7,
-        "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the file copy service does not sufficiently validate resource locations it receives before accessing them. An unauthenticated attacker",
-        "published": "2026-12-14T18:19:45.607"
+        "description": "A flaw was found in Migration Toolkit for Virtualization (MTV) in the forklift-api component. The admission webhook server does not verify the identity of callers, and its ClusterIP Service is reachab",
+        "published": "2026-12-15T10:19:56.467"
       },
       {
-        "cve_id": "CVE-2026-151688",
-        "severity": "HIGH",
-        "base_score": 7.6,
-        "description": "Type confusion between a scalar string and an array in S2OPC index range write service allows an authorized client to corrupt the memory of the server",
-        "published": "2026-12-14T18:20:14.680"
-      },
-      {
-        "cve_id": "CVE-2026-148625",
+        "cve_id": "CVE-2026-136770",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "In Eclipse Mojarra versions 2.3.3.102 through 4.0.31, 4.1.0 through 4.1.22 and 5.0.0-M1 through 5.0.0-M14, the secret key which encrypts and authenticates the view state of client side state saving is",
-        "published": "2026-12-14T18:19:55.390"
+        "description": "In Eclipse Mojarra versions 2.3.3.102 through 4.0.31, 4.1.0 through 4.1.22 and 5.0.0-M1 through 5.0.0-M14, an application which defines a Faces Flow, or otherwise enables the URL client window mode, a",
+        "published": "2026-12-15T10:19:55.877"
       },
       {
-        "cve_id": "CVE-2026-150220",
+        "cve_id": "CVE-2026-151635",
         "severity": "HIGH",
         "base_score": 7.5,
-        "description": "Pathway versions 0.17.0 through 0.34.0 contain an insecure deserialization vulnerability in its input connectors that unpickles pw.PyObjectWrapper column values without integrity verification. Attacke",
-        "published": "2026-12-14T18:20:02.350"
+        "description": "The Groundhogg \u2014 AI CRM, Newsletters, and Marketing Automation plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 4.14.1 via the 'meta.template' parameter",
+        "published": "2026-12-15T10:20:06.650"
       },
       {
-        "cve_id": "CVE-2026-150226",
+        "cve_id": "CVE-2026-116521",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "image-size prior to 2.1.0 contains a denial of service vulnerability in the PNM parser, where the header handlers decode the entire input as a string, split it into lines, and consume them with repeat",
-        "published": "2026-12-14T19:18:10.890"
+        "base_score": 7.2,
+        "description": "The Shutter Reloaded plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment (title attribute within link in comment body)' parameter in all versions up to, and in",
+        "published": "2026-12-15T10:19:51.733"
       }
     ]
   },
