@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T15:25:21.745403+00:00",
+  "generated_at": "2026-12-22T21:09:57.475711+00:00",
   "threat_score": {
     "score": 6.0,
     "level": "HIGH",
@@ -7,13 +7,13 @@
     "factors": [
       {
         "name": "Active Exploits (CISA KEV)",
-        "value": 71,
+        "value": 73,
         "score": 3.0,
         "max": 3
       },
       {
         "name": "Critical CVEs (24h)",
-        "value": 2,
+        "value": 4,
         "score": 2.0,
         "max": 3
       },
@@ -32,9 +32,29 @@
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1861,
-    "recent_30d_count": 71,
+    "total_catalog_count": 1863,
+    "recent_30d_count": 73,
     "recent": [
+      {
+        "cve_id": "CVE-2026-138442",
+        "vendor": "ServiceNow",
+        "product": "ServiceNow AI Platform",
+        "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+        "date_added": "2026-12-22",
+        "due_date": "2026-12-25",
+        "description": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (\u201cunsafe reflection\u201d) vulnerability that allows an unauthenticated remote attacker to bypass script sandb",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-145459",
+        "vendor": "Apple",
+        "product": "iOS and iPadOS",
+        "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+        "date_added": "2026-12-22",
+        "due_date": "2026-12-25",
+        "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-152070",
         "vendor": "Acronis",
@@ -214,173 +234,153 @@
         "due_date": "2026-12-19",
         "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This coul",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-86934",
-        "vendor": "Claris",
-        "product": "FileMaker Server",
-        "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-        "date_added": "2026-12-16",
-        "due_date": "2026-12-19",
-        "description": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting ",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-58072",
-        "vendor": "Veeam",
-        "product": "Service Provider Console",
-        "name": "Veeam Service Provider Console Path Traversal Vulnerability",
-        "date_added": "2026-12-16",
-        "due_date": "2026-12-19",
-        "description": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 1452,
-    "critical_count": 2,
-    "high_count": 20,
+    "total": 1348,
+    "critical_count": 4,
+    "high_count": 30,
     "cves": [
       {
-        "cve_id": "CVE-2026-134176",
+        "cve_id": "CVE-2026-152738",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Roller 6.1.6 through 6.1.7. The installer took its page t",
-        "published": "2026-12-21T15:35:49.593"
+        "description": "Argument injection in Sitejet Builder for cPanel before 4.15.6 allows remote attackers to execute arbitrary commands as the hosting account user.",
+        "published": "2026-12-21T22:19:26.163"
       },
       {
-        "cve_id": "CVE-2026-152231",
+        "cve_id": "CVE-2026-156925",
         "severity": "CRITICAL",
-        "base_score": 9.6,
-        "description": "Improper neutralization of special elements used in an expression language statement ('expression language injection') vulnerability in Apache Syncope.\n\n\n\nSome annotations placed on Groovy Implementat",
-        "published": "2026-12-21T15:36:08.580"
+        "base_score": 9.8,
+        "description": "Ikaros 0.11.0 before 1.2.7 contains a missing authentication vulnerability that allows unauthenticated attackers to access Spring Boot Actuator endpoints because /actuator/** requests match no securit",
+        "published": "2026-12-21T23:19:03.420"
       },
       {
-        "cve_id": "CVE-2026-111799",
+        "cve_id": "CVE-2026-156935",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult() that allows unauthenticated attackers to execute code by sending crafted query packets. Attackers who can",
+        "published": "2026-12-21T23:19:05.353"
+      },
+      {
+        "cve_id": "CVE-2026-156964",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Khoj 1.42.0 before 2.0.0 contains an insecure default configuration that exposes the computer service's VNC port 5900 on all interfaces with a hard-coded password. Unauthenticated remote attackers can",
+        "published": "2026-12-21T23:19:11.217"
+      },
+      {
+        "cve_id": "CVE-2026-156926",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "External Control of System or Configuration Setting in the multi-stage query (MSQ) task engine in Apache Druid 37.0.0 through 38.0.0 allows an authenticated user with read access to a datasource to ex",
-        "published": "2026-12-21T15:35:40.440"
+        "description": "Ikaros 0.13.0 before 1.2.7 contains an incorrect authorization vulnerability in RequestAuthorizationManager.authTarget() that allows authenticated users to escalate privileges by exploiting substring-",
+        "published": "2026-12-21T23:19:03.617"
       },
       {
-        "cve_id": "CVE-2026-126043",
+        "cve_id": "CVE-2026-156936",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "SQL injection allowing an authenticated low-privileged user to read the Centreon databases through a blind boolean oracle",
-        "published": "2026-12-21T15:35:44.013"
+        "description": "liquidpy 0.10.0 before 0.10.4 contains a sandbox escape vulnerability in _get_prop() that allows template authors to bypass sandboxed attribute restrictions by using plain getattr() in filters. Attack",
+        "published": "2026-12-21T23:19:05.540"
       },
       {
-        "cve_id": "CVE-2026-127022",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "SQL injection allowing an authenticated user to read and modify the Centreon databases",
-        "published": "2026-12-21T15:35:44.437"
-      },
-      {
-        "cve_id": "CVE-2026-128843",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Stored SQL injection in Centreon Web custom view widget preferences lets an authenticated user with low privileges read and modify the configuration database.",
-        "published": "2026-12-21T15:35:44.823"
-      },
-      {
-        "cve_id": "CVE-2026-128844",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Stored SQL injection in the Centreon Web Host Monitoring widget export lets an authenticated user with low privileges read and modify the database.",
-        "published": "2026-12-21T15:35:45.000"
-      },
-      {
-        "cve_id": "CVE-2026-138302",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Improperly controlled modification of object attributes in Apache Roller allows any registered user to change another user's account, including a global administrator's, through request parameters add",
-        "published": "2026-12-21T15:35:55.280"
-      },
-      {
-        "cve_id": "CVE-2026-138454",
+        "cve_id": "CVE-2026-152586",
         "severity": "HIGH",
         "base_score": 8.5,
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Pods Framework Pods pods allows SQL Injection.This issue affects Pods: from n/a before 3.3.9.3.",
-        "published": "2026-12-21T15:35:56.053"
+        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Bold Grid Client Invoicing by Sprout Invoices sprout-invoices allows Blind SQL Injection.This issu",
+        "published": "2026-12-21T22:19:25.957"
       },
       {
-        "cve_id": "CVE-2026-150902",
-        "severity": "HIGH",
-        "base_score": 8.5,
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in GeneratePress GenerateBlocks generateblocks allows Blind SQL Injection.This issue affects Generate",
-        "published": "2026-12-21T15:36:04.383"
-      },
-      {
-        "cve_id": "CVE-2026-148288",
+        "cve_id": "CVE-2026-156963",
         "severity": "HIGH",
         "base_score": 8.2,
-        "description": "iperf3 before the fix for JSON parameter parsing validates some peer-controlled numeric values as 64-bit integers and then stores them into 32-bit settings fields (including blksize and GRO/GSO buffer",
-        "published": "2026-12-21T15:35:59.680"
+        "description": "WebToApp before 2.8.2 contains an incorrect authorization vulnerability in the WtaExtBridge JavaScript interface that allows any loaded page to invoke extension-privileged methods without caller verif",
+        "published": "2026-12-21T23:19:11.037"
       },
       {
-        "cve_id": "CVE-2026-129145",
+        "cve_id": "CVE-2026-114015",
         "severity": "HIGH",
         "base_score": 8.1,
-        "description": "SQL injection allowing an unauthenticated attacker who controls a synchronized LDAP group name to execute arbitrary database statements during a user's first login.",
-        "published": "2026-12-21T15:35:45.417"
+        "description": "A certificate validation issue was addressed with improved certificate validation. This issue is fixed in HomePod Software Version 27.3.1, HomeView Software Version 27.3.1, Safari 27.3.1, iOS 18.7.13 ",
+        "published": "2026-12-21T21:18:01.520"
       },
       {
-        "cve_id": "CVE-2026-152300",
+        "cve_id": "CVE-2026-70625",
         "severity": "HIGH",
-        "base_score": 8.0,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in GeneratePress GenerateBlocks generateblocks allows Cross Site Request Forgery.This issue affects GenerateBlocks: from n/a before 2.5.2.",
-        "published": "2026-12-21T15:36:08.760"
+        "base_score": 8.1,
+        "description": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuratio",
+        "published": "2026-12-21T21:18:11.910"
       },
       {
-        "cve_id": "CVE-2026-134184",
+        "cve_id": "CVE-2026-97695",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "Improper Restriction of XML External Entity Reference vulnerability in Apache Roller 5.1.2 through 6.1.7. The OpenID login handler was active even when OpenID login was not enabled, and the OpenID lib",
-        "published": "2026-12-21T15:35:50.000"
+        "base_score": 8.1,
+        "description": "Scrumboy is self-hosted project management software for tracking work on boards, collaborating with teams, and automating workflows. In versions 3.22.5 and prior, Scrumboy's temporary-board claim hand",
+        "published": "2026-12-21T21:18:13.370"
       },
       {
-        "cve_id": "CVE-2026-134186",
+        "cve_id": "CVE-2026-114592",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "Inefficient Regular Expression Complexity vulnerability in Apache Roller 5.1.2 through 6.1.7. Comments were checked against the banned-words list before their length was limited, and some bundled rule",
-        "published": "2026-12-21T15:35:50.460"
+        "base_score": 8.1,
+        "description": "The ISO-TP receive path in subsys/canbus/isotp/isotp.c reassembles consecutive frames (CF) into a chain of fixed-size net_buf fragments from isotp_rx_pool. When CF data does not fit in the active frag",
+        "published": "2026-12-21T22:19:14.840"
       },
       {
-        "cve_id": "CVE-2026-134626",
+        "cve_id": "CVE-2026-144748",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Roller 5.1.2 through 6.1.7. When a weblog administrator u",
-        "published": "2026-12-21T15:35:51.520"
+        "base_score": 7.8,
+        "description": "A flaw was found in dnf5. The dnf5daemon-server D-Bus service, used by GNOME Software, performs no authorization when opening a session, accepts a caller-supplied repository variable, and skips the au",
+        "published": "2026-12-21T21:18:02.270"
       },
       {
-        "cve_id": "CVE-2026-134743",
+        "cve_id": "CVE-2026-144981",
         "severity": "HIGH",
-        "base_score": 7.5,
-        "description": "Inefficient Regular Expression Complexity vulnerability in Apache Roller 6.1.6 through 6.1.7. When HTML comments were enabled, formatting a comment's HTML took time that grew quadratically with the le",
-        "published": "2026-12-21T15:35:52.123"
+        "base_score": 7.8,
+        "description": "A flaw was found in dnf5. The dnf5daemon-server do_transaction D-Bus method skips authorization checks when the transaction is marked download-only, even when it stages an offline update, and the stag",
+        "published": "2026-12-21T21:18:02.460"
       },
       {
-        "cve_id": "CVE-2026-134187",
+        "cve_id": "CVE-2026-114591",
         "severity": "HIGH",
-        "base_score": 7.4,
-        "description": "Improper Authentication vulnerability in Apache Roller 5.1.2 through 6.1.7. For users who log in through LDAP, Roller stores a placeholder value in place of a password, and its password checks accepte",
-        "published": "2026-12-21T15:35:50.677"
+        "base_score": 7.8,
+        "description": "The full-stack check in z_impl_k_stack_push() (kernel/stack.c) was written with the CHECKIF() macro. When CONFIG_NO_RUNTIME_CHECKS is selected, CHECKIF() expands to if (0) and the check is removed at ",
+        "published": "2026-12-21T22:19:14.593"
       },
       {
-        "cve_id": "CVE-2026-111104",
+        "cve_id": "CVE-2026-156922",
         "severity": "HIGH",
-        "base_score": 7.3,
-        "description": "Unauthenticated path traversal in the Centreon AWIE module allows a remote attacker to read and write files on the server.",
-        "published": "2026-12-21T15:35:40.250"
+        "base_score": 7.8,
+        "description": "Continue CLI through 1.5.47 contains an OS command injection vulnerability in the Search tool that allows attackers to execute commands by injecting shell syntax into .gitignore lines or search argume",
+        "published": "2026-12-21T23:19:02.883"
       },
       {
-        "cve_id": "CVE-2026-135064",
+        "cve_id": "CVE-2026-156932",
         "severity": "HIGH",
-        "base_score": 7.2,
-        "description": "Improper isolation or compartmentalization, Improper neutralization of special elements used in an expression language statement ('expression language injection') vulnerability in Apache Syncope.\n\n\n\nF",
-        "published": "2026-12-21T15:35:53.507"
+        "base_score": 7.8,
+        "description": "pywatershed through 3.0.0 contains an unsafe deserialization vulnerability in Control.from_yaml() and Model.model_dict_from_yaml() that parse YAML with PyYAML's full yaml.Loader. Attackers can supply ",
+        "published": "2026-12-21T23:19:04.793"
+      },
+      {
+        "cve_id": "CVE-2026-156933",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "cif2ice before 0.4.2 contains an eval injection vulnerability in read_and_process() in cif2ice/read_cif.py that passes CIF symmetry operation entries to eval() with full builtins. Attackers can supply",
+        "published": "2026-12-21T23:19:04.990"
+      },
+      {
+        "cve_id": "CVE-2026-156934",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "Crystals through 1.7.0 contains an eval injection vulnerability in CIFParser.sym_ops_from_equiv() in crystals/parsers.py that passes symmetry operation tokens to eval(). Attackers can supply a crafted",
+        "published": "2026-12-21T23:19:05.177"
+      },
+      {
+        "cve_id": "CVE-2026-156937",
+        "severity": "HIGH",
+        "base_score": 7.8,
+        "description": "cmaqsatproc before 0.5.3 contains an eval injection vulnerability in griddesc() in cmaq.py that allows attackers to execute Python code by supplying crafted GRIDDESC files. Attackers can embed Python ",
+        "published": "2026-12-21T23:19:05.767"
       }
     ]
   },
