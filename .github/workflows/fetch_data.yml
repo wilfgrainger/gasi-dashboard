@@ -2,43 +2,47 @@ name: Fetch Threat Intelligence Data
 
 on:
   schedule:
-    # Runs every 4 hours
-    - cron: "0 */4 * * *"
-  # Allow manual trigger from the GitHub Actions UI
+    # Every 6 hours. AbuseIPDB's free tier allows 5 blacklist calls a day.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fetch-data
+  cancel-in-progress: false
 
 jobs:
   fetch-data:
     name: Ingest & Commit Threat Data
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     permissions:
-      contents: write   # needed to commit daily_threat_data.json back to the repo
-
+      contents: write # commits daily_threat_data.json
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Python dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run data ingestion script
+      - name: Fetch sources
+        id: fetch
+        continue-on-error: true # good sources are committed first, then the last step fails the run
         env:
           ABUSEIPDB_KEY: ${{ secrets.ABUSEIPDB_KEY }}
           OTX_API_KEY: ${{ secrets.OTX_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: python fetch_intel.py
+          URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
+        run: python3 fetch_intel.py
 
       - name: Commit updated threat data
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
           git add daily_threat_data.json
           git diff --staged --quiet \
             || git commit -m "chore: update threat intelligence data [skip ci]"
           git push
+
+      - name: Fail if a configured source failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::At least one source failed. See the run summary."
+          exit 1

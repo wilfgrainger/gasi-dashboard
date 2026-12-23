@@ -1,92 +1,54 @@
-# GASI — Global Attack Surface Index
+# GASI: Global Attack Surface Index
 
-A "single pane of glass" open-source dashboard that acts as a **daily weather report for the internet's threat landscape**. It aggregates free, public cybersecurity data to show security professionals exactly what is being attacked, exploited, and scanned today.
+A one-page view of which vulnerabilities are being exploited now, and how current activity compares with normal. Static page, one Python script, no dependencies, free tiers only.
 
-**Cost to run: $0**
+Live: https://wilfgrainger.github.io/gasi-dashboard/
 
----
+## How it works
 
-## Architecture
+GitHub Actions runs `fetch_intel.py` every 6 hours. It reads five public sources, writes `daily_threat_data.json` and commits it to `main`. GitHub Pages serves `index.html`, `style.css` and `app.js`, which read only that file.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│  GitHub Actions cron (every 4 hours)                         │
-│    fetch_intel.py  ──►  daily_threat_data.json  ──► git push │
-└────────────────────────────┬────────────────────────────────┘
-                             │
-                             ▼
-              index.html reads static JSON file
-              (no backend, no rate limits, $0 hosting)
-```
+| Source | Shows | Secret |
+|---|---|---|
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Vulnerabilities known to be exploited | None |
+| [NIST NVD](https://nvd.nist.gov/developers/vulnerabilities) | CVEs published in the last 24 hours | `NVD_API_KEY`, optional (higher rate limit) |
+| [URLhaus](https://urlhaus-api.abuse.ch/) | Malware URLs added in the last 24 hours | `URLHAUS_AUTH_KEY`, required, free from [auth.abuse.ch](https://auth.abuse.ch/) |
+| [AlienVault OTX](https://otx.alienvault.com/) | Threat reports from authors the account follows | `OTX_API_KEY`, required, free |
+| [AbuseIPDB](https://www.abuseipdb.com/) | Most reported IPs | `ABUSEIPDB_KEY`, required, free (5 calls a day) |
 
-The GitHub Action runs `fetch_intel.py` every four hours. The script pulls from four free public APIs, merges the data into `daily_threat_data.json`, and commits it back to the repository. The frontend (`index.html`) is a pure static page that only reads that one JSON file — it never touches an API directly.
+Add secrets under **Settings → Secrets and variables → Actions**. The page works without them and says which sources have no key.
 
----
+The URLhaus community API is free under fair use. Its terms say commercial use may need a paid plan.
 
-## Data Sources
+## Source status
 
-| Source | What it provides | Auth required |
-|--------|-----------------|---------------|
-| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Vulnerabilities actively exploited by hackers | None |
-| [NIST NVD](https://nvd.nist.gov/developers/vulnerabilities) | Every newly disclosed CVE globally | Optional API key for higher rate limits |
-| [AbuseIPDB](https://www.abuseipdb.com/) | Most aggressive IPs scanning/attacking servers | Free API key |
-| [URLhaus (Abuse.ch)](https://urlhaus.abuse.ch/) | URLs currently hosting malware | None |
-| [AlienVault OTX](https://otx.alienvault.com/) | Crowdsourced threat intelligence pulses | Free API key |
+Each source has a `status`, `last_success` and `error` in the JSON. Missing data is `null`, never 0.
 
----
+| Status | Meaning |
+|---|---|
+| `ok` | Fetched in this run. A 0 is a real zero. |
+| `stale` | This run failed. Showing the last good data, up to 3 days old. |
+| `failed` | This run failed and there is no recent copy. |
+| `no_key` | The required secret is not set. |
 
-## Dashboard Widgets
+The page also marks data older than 24 hours as stale, in case the updater stops. When a configured source fails, the workflow commits the good sources first, then fails the run and lists the cause in its summary. A missing key is only a warning.
 
-1. **Threat Thermometer** — Composite score (1–10) based on new CISA KEV additions, critical CVE volume, URLhaus activity, and OTX pulse count.
-2. **Patch Priority List** — Latest additions to the CISA KEV catalog. If it's on this list, hackers are actively exploiting it right now.
-3. **Top 10 Most Aggressive IPs** — AbuseIPDB's most-reported IPs in the last 24 hours, with country and ISP.
-4. **Trending Malware Families** — Tag cloud from URLhaus + AlienVault showing which malware is hot today.
+## Threat score
 
----
+Each input is scored against its own recent average: 5 is normal, 10 is double or more.
 
-## Setup
+- 70%: vulnerabilities added to KEV in the last 30 days, against the previous twelve 30-day periods.
+- 30%: CVEs published in the last 7 days, against the weekly average of the 4 weeks before.
 
-### 1. Fork / clone this repository
+The weights are a judgement. The other sources are not scored because their counts are capped or depend on account settings. If either input is missing, there is no score.
 
-### 2. Add GitHub Secrets
-
-Go to **Settings → Secrets and variables → Actions** and add:
-
-| Secret name | Where to get it |
-|-------------|-----------------|
-| `ABUSEIPDB_KEY` | [abuseipdb.com/register](https://www.abuseipdb.com/register) — free community tier |
-| `OTX_API_KEY` | [otx.alienvault.com](https://otx.alienvault.com) → API key in your profile |
-| `NVD_API_KEY` | [nvd.nist.gov/developers/request-an-api-key](https://nvd.nist.gov/developers/request-an-api-key) — optional but recommended |
-
-> The dashboard works without `OTX_API_KEY` and `NVD_API_KEY` — those widgets will just show no data.  
-> `ABUSEIPDB_KEY` is required for the Top IPs widget.
-
-### 3. Enable GitHub Actions
-
-The workflow at `.github/workflows/fetch_data.yml` runs automatically every 4 hours.  
-Trigger it manually the first time: **Actions → Fetch Threat Intelligence Data → Run workflow**.
-
-### 4. Enable GitHub Pages
-
-Go to **Settings → Pages** and set source to **Deploy from a branch → main → / (root)**.  
-Your dashboard will be live at `https://<your-username>.github.io/gasi-dashboard/`.
-
----
-
-## Local development
+## Development
 
 ```bash
-pip install -r requirements.txt
-
-# Run data fetch (uses API keys from environment)
-ABUSEIPDB_KEY=xxx OTX_API_KEY=yyy python fetch_intel.py
-
-# Serve the dashboard locally
-python -m http.server 8080
-# open http://localhost:8080
+python3 -m unittest discover -s tests
+python3 fetch_intel.py /tmp/gasi.json   # does not touch the committed data
+python3 -m http.server 8080             # http://localhost:8080
 ```
-
----
 
 ## License
 
