@@ -1,450 +1,314 @@
 #!/usr/bin/env python3
-"""
-GASI — Global Attack Surface Index
-Data Ingestion Engine
+"""Fetch public threat data and write daily_threat_data.json for the static page.
 
-Fetches threat intelligence from multiple free public APIs and outputs a
-consolidated daily_threat_data.json file for the static dashboard.
+Usage: python3 fetch_intel.py [output.json]
 
-Sources:
-  - CISA KEV  (Known Exploited Vulnerabilities) — unauthenticated JSON feed
-  - NIST NVD  (National Vulnerability Database) — optional API key
-  - AbuseIPDB (Top abusive IPs)                — requires ABUSEIPDB_KEY secret
-  - URLhaus   (Abuse.ch malware URLs)           — public feed, no key needed
-  - AlienVault OTX (threat pulses)             — requires OTX_API_KEY secret
+Each source is fetched independently. If one fails, its last good data is kept
+for up to STALE_LIMIT and marked stale. A missing number is null, never 0.
+Exits 1 if a configured source failed, after the file has been written.
 """
 
 import json
-import logging
 import os
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
-import requests
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-)
-log = logging.getLogger(__name__)
-
-# ── Endpoints ─────────────────────────────────────────────────────────────────
-CISA_KEV_URL = (
-    "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
-)
-NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
-ABUSEIPDB_URL = "https://api.abuseipdb.com/api/v2/blacklist"
-URLHAUS_RECENT_URL = "https://urlhaus-api.abuse.ch/v1/urls/recent/limit/200/"
-OTX_API_URL = "https://otx.alienvault.com/api/v1/pulses/subscribed"
-
-# ── API Keys (stored in GitHub Secrets) ──────────────────────────────────────
-ABUSEIPDB_KEY: str = os.getenv("ABUSEIPDB_KEY", "")
-OTX_API_KEY: str = os.getenv("OTX_API_KEY", "")
-NVD_API_KEY: str = os.getenv("NVD_API_KEY", "")
-
-TIMEOUT = 30
+SCHEMA = 2
+TIMEOUT = 60
+STALE_LIMIT = timedelta(days=3)
+SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
+LISTED_PER_SEVERITY = 15
+DEFAULT_OUT = Path(__file__).with_name("daily_threat_data.json")
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
-
-def _get(url: str, headers: Optional[dict] = None, params: Optional[dict] = None) -> Optional[dict]:
-    """GET request returning parsed JSON, or None on failure."""
-    try:
-        resp = requests.get(
-            url, headers=headers or {}, params=params or {}, timeout=TIMEOUT
-        )
-        resp.raise_for_status()
-        return resp.json()
-    except (requests.RequestException, ValueError) as exc:
-        log.warning("GET %s failed: %s", url, exc)
-        return None
+def get_json(url, params=None, headers=None):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Mozilla/5.0 (compatible; threat-dashboard)", **(headers or {})}
+    )
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        return json.load(response)
 
 
-def _post(url: str, data: Optional[dict] = None, headers: Optional[dict] = None) -> Optional[dict]:
-    """POST request returning parsed JSON, or None on failure."""
-    try:
-        resp = requests.post(
-            url, headers=headers or {}, data=data or {}, timeout=TIMEOUT
-        )
-        resp.raise_for_status()
-        return resp.json()
-    except (requests.RequestException, ValueError) as exc:
-        log.warning("POST %s failed: %s", url, exc)
-        return None
+def clip(value, length):
+    value = str(value or "").strip()
+    return value if len(value) <= length else value[: length - 1].rstrip() + "…"
 
 
-# ── CISA KEV ──────────────────────────────────────────────────────────────────
+# ── Sources. Each takes (now, key), returns its data, and raises on any failure. ──
 
-def fetch_cisa_kev() -> dict:
-    """Fetch the CISA Known Exploited Vulnerabilities catalog."""
-    log.info("Fetching CISA KEV…")
-    data = _get(CISA_KEV_URL)
-    if not data:
-        return {"total_catalog_count": 0, "recent_30d_count": 0, "recent": []}
+def fetch_cisa_kev(now, _key):
+    feed = get_json(
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    )
+    return summarise_kev(feed["vulnerabilities"], now.date())
 
-    vulns = data.get("vulnerabilities", [])
-    cutoff = datetime.now(timezone.utc) - timedelta(days=30)
+
+def summarise_kev(vulns, today):
+    if not vulns:
+        raise ValueError("empty catalogue")
+    windows = [0] * 13  # 30-day periods, oldest first; the last one is current
     recent = []
-
     for v in vulns:
-        date_added = v.get("dateAdded", "")
-        try:
-            dt = datetime.strptime(date_added, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        if dt >= cutoff:
-            recent.append(
-                {
-                    "cve_id": v.get("cveID", ""),
-                    "vendor": v.get("vendorProject", ""),
-                    "product": v.get("product", ""),
-                    "name": v.get("vulnerabilityName", ""),
-                    "date_added": date_added,
-                    "due_date": v.get("dueDate", ""),
-                    "description": (v.get("shortDescription", "") or "")[:200],
-                    "ransomware_use": v.get("knownRansomwareCampaignUse", "Unknown"),
-                }
-            )
-
-    recent.sort(key=lambda x: x["date_added"], reverse=True)
-
+        age = (today - date.fromisoformat(v["dateAdded"])).days
+        if 0 <= age < 390:
+            windows[12 - age // 30] += 1
+        if 0 <= age < 30:
+            recent.append(v)
+    recent.sort(key=lambda v: v["dateAdded"], reverse=True)
     return {
         "total_catalog_count": len(vulns),
         "recent_30d_count": len(recent),
-        "recent": recent[:20],
-    }
-
-
-# ── NIST NVD ──────────────────────────────────────────────────────────────────
-
-def fetch_nvd_recent() -> dict:
-    """Fetch CVEs published in the last 24 hours from NIST NVD."""
-    log.info("Fetching NIST NVD recent CVEs…")
-    now = datetime.now(timezone.utc)
-    start = now - timedelta(hours=24)
-
-    params = {
-        "pubStartDate": start.strftime("%Y-%m-%dT%H:%M:%S.000"),
-        "pubEndDate": now.strftime("%Y-%m-%dT%H:%M:%S.000"),
-        "resultsPerPage": 100,
-    }
-    headers = {"apiKey": NVD_API_KEY} if NVD_API_KEY else {}
-
-    data = _get(NVD_API_URL, headers=headers, params=params)
-    if not data:
-        return {"total": 0, "critical_count": 0, "high_count": 0, "cves": []}
-
-    cves: list[dict] = []
-    critical_count = 0
-    high_count = 0
-
-    for item in data.get("vulnerabilities", []):
-        cve = item.get("cve", {})
-        metrics = cve.get("metrics", {})
-        severity = "UNKNOWN"
-        base_score = None
-
-        for key in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
-            entries = metrics.get(key)
-            if entries:
-                cvss_data = entries[0].get("cvssData", {})
-                base_score = cvss_data.get("baseScore")
-                severity = cvss_data.get("baseSeverity") or entries[0].get(
-                    "baseSeverity", "UNKNOWN"
-                )
-                break
-
-        if severity == "CRITICAL":
-            critical_count += 1
-        elif severity == "HIGH":
-            high_count += 1
-
-        descs = cve.get("descriptions", [])
-        desc = next((d["value"] for d in descs if d.get("lang") == "en"), "")
-
-        cves.append(
+        "windows_30d": windows,
+        "baseline_30d": round(sum(windows[:12]) / 12, 1),
+        "recent": [
             {
-                "cve_id": cve.get("id", ""),
-                "severity": severity,
-                "base_score": base_score,
-                "description": desc[:200],
-                "published": cve.get("published", ""),
+                "cve_id": v.get("cveID", ""),
+                "vendor": v.get("vendorProject", ""),
+                "product": v.get("product", ""),
+                "name": v.get("vulnerabilityName", ""),
+                "date_added": v["dateAdded"],
+                "due_date": v.get("dueDate", ""),
+                "ransomware_use": v.get("knownRansomwareCampaignUse", "Unknown"),
             }
+            for v in recent[:20]
+        ],
+    }
+
+
+def fetch_nvd(now, key):
+    headers = {"apiKey": key} if key else {}
+
+    def query(start_days, end_days, **extra):
+        return get_json(
+            "https://services.nvd.nist.gov/rest/json/cves/2.0",
+            {
+                "pubStartDate": (now - timedelta(days=start_days)).strftime("%Y-%m-%dT%H:%M:%S.000"),
+                "pubEndDate": (now - timedelta(days=end_days)).strftime("%Y-%m-%dT%H:%M:%S.000"),
+                "noRejected": "",
+                **extra,
+            },
+            headers,
         )
 
-    sev_order = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "UNKNOWN": 4}
-    cves.sort(key=lambda x: (sev_order.get(x["severity"], 4), -(x["base_score"] or 0)))
+    cves, total = [], 1
+    while len(cves) < total:  # the API returns at most 2,000 per page
+        page = query(1, 0, startIndex=len(cves))
+        total = page["totalResults"]
+        if total and not page["vulnerabilities"]:
+            raise ValueError("incomplete results")
+        cves += [item["cve"] for item in page["vulnerabilities"]]
+    week = query(7, 0, resultsPerPage=1)["totalResults"]
+    prior = query(35, 7, resultsPerPage=1)["totalResults"]
+    return {**summarise_cves(cves), "last_7d_count": week, "baseline_7d": round(prior / 4, 1)}
 
+
+def rate_cve(cve):
+    """Severity and base score, preferring CVSS v3.x, then v4.0 (often the only one), then v2."""
+    for version in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV40", "cvssMetricV2"):
+        for metric in cve.get("metrics", {}).get(version, []):
+            severity = metric["cvssData"].get("baseSeverity") or metric.get("baseSeverity")
+            if severity in SEVERITIES:
+                return severity, metric["cvssData"].get("baseScore")
+    return None, None
+
+
+def summarise_cves(cves):
+    counts, rated = Counter(), []
+    for cve in cves:
+        severity, score = rate_cve(cve)
+        counts[severity] += 1
+        if severity:
+            description = next((d["value"] for d in cve.get("descriptions", []) if d["lang"] == "en"), "")
+            rated.append(
+                {
+                    "cve_id": cve["id"],
+                    "severity": severity,
+                    "base_score": score,
+                    "description": clip(description, 200),
+                    "published": cve.get("published", ""),
+                }
+            )
+    rated.sort(key=lambda c: -(c["base_score"] or 0))
     return {
-        "total": data.get("totalResults", len(cves)),
-        "critical_count": critical_count,
-        "high_count": high_count,
-        "cves": cves[:20],
+        "total": len(cves),
+        "severity_counts": {s: counts[s] for s in SEVERITIES},
+        "unrated_count": counts[None],
+        "cves": [c for s in SEVERITIES for c in [r for r in rated if r["severity"] == s][:LISTED_PER_SEVERITY]],
     }
 
 
-# ── AbuseIPDB ─────────────────────────────────────────────────────────────────
-
-def fetch_abuseipdb() -> dict:
-    """Fetch the top abusive IPs from AbuseIPDB."""
-    log.info("Fetching AbuseIPDB blacklist…")
-    if not ABUSEIPDB_KEY:
-        log.warning("ABUSEIPDB_KEY not set — skipping.")
-        return {"ips": [], "total": 0}
-
-    data = _get(
-        ABUSEIPDB_URL,
-        headers={"Key": ABUSEIPDB_KEY, "Accept": "application/json"},
-        params={"confidenceMinimum": 90, "limit": 25, "plaintext": False},
-    )
-    if not data:
-        return {"ips": [], "total": 0}
-
-    ips = [
-        {
-            "ip": e.get("ipAddress", ""),
-            "confidence": e.get("abuseConfidenceScore", 0),
-            "country": e.get("countryCode", "??"),
-            "usage_type": e.get("usageType", "Unknown"),
-            "isp": e.get("isp", "Unknown"),
-            "total_reports": e.get("totalReports", 0),
-            "last_reported": e.get("lastReportedAt", ""),
-        }
-        for e in data.get("data", [])[:10]
-    ]
-    return {"ips": ips, "total": len(ips)}
-
-
-# ── URLhaus ───────────────────────────────────────────────────────────────────
-
-def fetch_urlhaus() -> dict:
-    """Fetch recent malicious URLs from URLhaus (Abuse.ch)."""
-    log.info("Fetching URLhaus recent URLs…")
-    data = _post(URLHAUS_RECENT_URL)
-    if not data:
-        data = _get(URLHAUS_RECENT_URL)
-    if not data:
-        return {"url_count": 0, "malware_families": [], "tags": []}
-
-    urls = data.get("urls", [])
-    tag_counts: dict[str, int] = {}
-
-    for url in urls:
-        for tag in url.get("tags") or []:
-            tag = tag.strip().lower()
-            if tag:
-                tag_counts[tag] = tag_counts.get(tag, 0) + 1
-
-    sorted_tags = sorted(tag_counts.items(), key=lambda x: x[1], reverse=True)
+def fetch_abuseipdb(_now, key):
+    # Free accounts get 5 blacklist calls a day; the workflow runs 4 times.
+    feed = get_json("https://api.abuseipdb.com/api/v2/blacklist", {"limit": 10}, {"Key": key, "Accept": "application/json"})
     return {
-        "url_count": len(urls),
-        "malware_families": [{"name": t[0], "count": t[1]} for t in sorted_tags[:20]],
-        "tags": [t[0] for t in sorted_tags[:20]],
-    }
-
-
-# ── AlienVault OTX ────────────────────────────────────────────────────────────
-
-def fetch_otx_pulses() -> dict:
-    """Fetch recent threat pulses from AlienVault OTX."""
-    log.info("Fetching AlienVault OTX pulses…")
-    if not OTX_API_KEY:
-        log.warning("OTX_API_KEY not set — skipping.")
-        return {"pulses": [], "total": 0, "malware_families": []}
-
-    since = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
-    data = _get(
-        OTX_API_URL,
-        headers={"X-OTX-API-KEY": OTX_API_KEY},
-        params={"limit": 20, "modified_since": since},
-    )
-    if not data:
-        return {"pulses": [], "total": 0, "malware_families": []}
-
-    tag_counts: dict[str, int] = {}
-    pulses = []
-
-    for pulse in data.get("results", [])[:10]:
-        for tag in pulse.get("tags", []):
-            tag = tag.strip()
-            if tag:
-                tag_counts[tag] = tag_counts.get(tag, 0) + 1
-
-        pulses.append(
+        "ips": [
             {
-                "name": pulse.get("name", ""),
-                "description": (pulse.get("description", "") or "")[:150],
-                "author": (pulse.get("author") or {}).get("username", ""),
-                "indicator_count": pulse.get("indicator_count", 0),
-                "tags": pulse.get("tags", [])[:5],
-                "modified": pulse.get("modified", ""),
-                "tlp": pulse.get("tlp", "white"),
+                "ip": e["ipAddress"],
+                "confidence": e["abuseConfidenceScore"],
+                "country": e.get("countryCode"),
+                "last_reported": e.get("lastReportedAt"),
             }
-        )
+            for e in feed["data"][:10]
+        ]
+    }
 
-    sorted_tags = sorted(tag_counts.items(), key=lambda x: x[1], reverse=True)
+
+def fetch_urlhaus(now, key):
+    feed = get_json("https://urlhaus-api.abuse.ch/v1/urls/recent/limit/1000/", headers={"Auth-Key": key})
+    if feed["query_status"] == "no_results":
+        return summarise_urls([], now)
+    if feed["query_status"] != "ok":
+        raise ValueError("query status: " + clip(feed["query_status"], 40))
+    return summarise_urls(feed["urls"], now)
+
+
+def summarise_urls(urls, now):
+    cutoff = (now - timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S")
+    day = [u for u in urls if u["date_added"] >= cutoff]
+    tags = Counter(t.strip().lower() for u in day for t in set(u.get("tags") or []) if t.strip())
     return {
-        "pulses": pulses,
-        "total": data.get("count", len(pulses)),
-        "malware_families": [{"name": t[0], "count": t[1]} for t in sorted_tags[:15]],
+        "url_count_24h": len(day),
+        "online_count_24h": sum(u.get("url_status") == "online" for u in day),
+        # The API stops at 1,000 rows, so a full page inside 24h is only a lower bound.
+        "is_minimum": len(urls) >= 1000 and len(day) == len(urls),
+        "tags": [{"name": clip(n, 40), "count": c} for n, c in tags.most_common(20)],
     }
 
 
-# ── Threat Score ──────────────────────────────────────────────────────────────
-
-def calculate_threat_score(kev: dict, nvd: dict, urlhaus: dict, otx: dict) -> dict:
-    """
-    Calculate a composite threat score (1–10).
-
-    Scoring breakdown (max 10 points):
-      - KEV recent 30d additions : up to 3 pts
-      - NVD critical CVEs (24h)  : up to 3 pts
-      - URLhaus active URL count : up to 2 pts
-      - OTX recent pulse count   : up to 2 pts
-    """
-    score = 0.0
-    factors = []
-
-    # KEV factor (max 3)
-    kev_recent = kev.get("recent_30d_count", 0)
-    if kev_recent >= 15:
-        kev_score = 3.0
-    elif kev_recent >= 10:
-        kev_score = 2.5
-    elif kev_recent >= 5:
-        kev_score = 2.0
-    elif kev_recent >= 2:
-        kev_score = 1.5
-    elif kev_recent >= 1:
-        kev_score = 1.0
-    else:
-        kev_score = 0.5
-    score += kev_score
-    factors.append({"name": "Active Exploits (CISA KEV)", "value": kev_recent, "score": kev_score, "max": 3})
-
-    # NVD factor (max 3)
-    critical = nvd.get("critical_count", 0)
-    total_nvd = nvd.get("total", 0)
-    if critical >= 10:
-        nvd_score = 3.0
-    elif critical >= 5:
-        nvd_score = 2.5
-    elif critical >= 2:
-        nvd_score = 2.0
-    elif critical >= 1:
-        nvd_score = 1.5
-    elif total_nvd >= 10:
-        nvd_score = 1.0
-    else:
-        nvd_score = 0.5
-    score += nvd_score
-    factors.append({"name": "Critical CVEs (24h)", "value": critical, "score": nvd_score, "max": 3})
-
-    # URLhaus factor (max 2)
-    url_count = urlhaus.get("url_count", 0)
-    if url_count >= 100:
-        url_score = 2.0
-    elif url_count >= 50:
-        url_score = 1.5
-    elif url_count >= 20:
-        url_score = 1.0
-    else:
-        url_score = 0.5
-    score += url_score
-    factors.append({"name": "Malware URLs (URLhaus)", "value": url_count, "score": url_score, "max": 2})
-
-    # OTX factor (max 2)
-    pulse_count = otx.get("total", 0)
-    if pulse_count >= 50:
-        otx_score = 2.0
-    elif pulse_count >= 20:
-        otx_score = 1.5
-    elif pulse_count >= 5:
-        otx_score = 1.0
-    else:
-        otx_score = 0.5
-    score += otx_score
-    factors.append({"name": "Threat Campaigns (OTX)", "value": pulse_count, "score": otx_score, "max": 2})
-
-    final_score = round(min(max(score, 1.0), 10.0), 1)
-
-    if final_score >= 8.0:
-        level, level_color = "CRITICAL", "critical"
-    elif final_score >= 6.0:
-        level, level_color = "HIGH", "high"
-    elif final_score >= 4.0:
-        level, level_color = "ELEVATED", "elevated"
-    else:
-        level, level_color = "MODERATE", "moderate"
-
-    return {
-        "score": final_score,
-        "level": level,
-        "level_color": level_color,
-        "factors": factors,
-    }
-
-
-# ── Malware Family Merge ───────────────────────────────────────────────────────
-
-def merge_malware_families(urlhaus: dict, otx: dict) -> list[dict]:
-    """Merge and de-duplicate malware families from URLhaus and OTX."""
-    combined: dict[str, int] = {}
-    for item in urlhaus.get("malware_families", []):
-        name = item["name"].lower()
-        combined[name] = combined.get(name, 0) + item["count"]
-    for item in otx.get("malware_families", []):
-        name = item["name"].lower()
-        combined[name] = combined.get(name, 0) + item["count"]
-    return [
-        {"name": n, "count": c}
-        for n, c in sorted(combined.items(), key=lambda x: x[1], reverse=True)[:25]
-    ]
-
-
-# ── Main ──────────────────────────────────────────────────────────────────────
-
-def main() -> None:
-    log.info("=== GASI Data Ingestion Starting ===")
-
-    kev = fetch_cisa_kev()
-    nvd = fetch_nvd_recent()
-    abuse = fetch_abuseipdb()
-    urlhaus = fetch_urlhaus()
-    otx = fetch_otx_pulses()
-
-    threat_score = calculate_threat_score(kev, nvd, urlhaus, otx)
-    malware_families = merge_malware_families(urlhaus, otx)
-
-    output = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "threat_score": threat_score,
-        "cisa_kev": kev,
-        "nvd": nvd,
-        "top_ips": abuse,
-        "malware_families": malware_families,
-        "urlhaus": {"url_count": urlhaus.get("url_count", 0)},
-        "otx": {
-            "pulse_count": otx.get("total", 0),
-            "pulses": otx.get("pulses", []),
-        },
-    }
-
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_threat_data.json")
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(output, fh, indent=2)
-
-    log.info("Written → %s", out_path)
-    log.info(
-        "Score: %s (%s) | KEV 30d: %d | NVD crit: %d | IPs: %d | URLs: %d",
-        threat_score["score"],
-        threat_score["level"],
-        kev.get("recent_30d_count", 0),
-        nvd.get("critical_count", 0),
-        len(abuse.get("ips", [])),
-        urlhaus.get("url_count", 0),
+def fetch_otx(now, key):
+    feed = get_json(
+        "https://otx.alienvault.com/api/v1/pulses/subscribed",
+        {"limit": 20, "modified_since": (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S")},
+        {"X-OTX-API-KEY": key},
     )
+    # This page is public, so only republish pulses marked for unrestricted sharing.
+    public = [p for p in feed["results"] if str(p.get("tlp") or p.get("TLP") or "white").lower() in ("white", "clear")]
+    return {
+        "pulse_count_24h": feed["count"],
+        "pulses": [
+            {
+                "name": clip(p.get("name"), 140),
+                "author": clip(p.get("author_name"), 60),
+                "indicator_count": p.get("indicator_count", len(p.get("indicators") or [])),
+                "modified": p.get("modified", ""),
+            }
+            for p in public[:8]
+        ],
+    }
+
+
+# name -> (fetcher, key variable, whether the key is required)
+SOURCES = {
+    "cisa_kev": (fetch_cisa_kev, None, False),
+    "nvd": (fetch_nvd, "NVD_API_KEY", False),
+    "abuseipdb": (fetch_abuseipdb, "ABUSEIPDB_KEY", True),
+    "urlhaus": (fetch_urlhaus, "URLHAUS_AUTH_KEY", True),
+    "otx": (fetch_otx, "OTX_API_KEY", True),
+}
+
+
+# ── Status and fallback ──
+
+def describe_error(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        hint = {401: " (key missing or rejected)", 403: " (access refused)", 429: " (rate limit)"}
+        return f"HTTP {exc.code}{hint.get(exc.code, '')}"
+    if isinstance(exc, (urllib.error.URLError, TimeoutError)):
+        return "No response from source"
+    return f"Unexpected response ({type(exc).__name__})"
+
+
+def run_source(name, now, previous):
+    """Return (status, data). Data is null unless it is current or a labelled last good copy."""
+    fetch, key_name, key_required = SOURCES[name]
+    key = os.getenv(key_name, "").strip() if key_name else ""
+    if key_required and not key:
+        return {"status": "no_key", "last_success": None, "error": f"{key_name} is not set"}, None
+    try:
+        data = fetch(now, key)
+        return {"status": "ok", "last_success": now.isoformat(), "error": None}, data
+    except Exception as exc:  # one bad source must not discard the others
+        error = describe_error(exc)
+    last_success = previous.get("sources", {}).get(name, {}).get("last_success")
+    data = previous.get(name)
+    if data and last_success and now - datetime.fromisoformat(last_success) <= STALE_LIMIT:
+        return {"status": "stale", "last_success": last_success, "error": error}, data
+    return {"status": "failed", "last_success": last_success, "error": error}, None
+
+
+def load_previous(path):
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        return previous if previous.get("schema") == SCHEMA else {}
+    except (OSError, ValueError):
+        return {}
+
+
+# ── Score ──
+
+def threat_score(kev, nvd):
+    """0-10 against each input's own recent average: 5 is normal, 10 is double or more.
+
+    Only inputs that publish enough history for a real baseline are scored.
+    If either is missing there is no score, rather than a falsely calm one.
+    """
+    if not kev or not nvd or not kev["baseline_30d"] or not nvd["baseline_7d"]:
+        return {"score": None, "level": None, "inputs": []}
+    inputs = [
+        {"source": "cisa_kev", "current": kev["recent_30d_count"], "baseline": kev["baseline_30d"], "weight": 0.7},
+        {"source": "nvd", "current": nvd["last_7d_count"], "baseline": nvd["baseline_7d"], "weight": 0.3},
+    ]
+    for i in inputs:
+        i["score"] = round(min(10, 5 * i["current"] / i["baseline"]), 1)
+    score = round(sum(i["score"] * i["weight"] for i in inputs), 1)
+    level = (
+        "Well above normal" if score >= 7.5
+        else "Above normal" if score >= 6
+        else "Normal" if score >= 4
+        else "Below normal"
+    )
+    return {"score": score, "level": level, "inputs": inputs}
+
+
+def build(now, previous):
+    results = {name: run_source(name, now, previous) for name in SOURCES}
+    data = {name: result[1] for name, result in results.items()}
+    return {
+        "schema": SCHEMA,
+        "generated_at": now.isoformat(),
+        "sources": {name: result[0] for name, result in results.items()},
+        "threat_score": threat_score(data["cisa_kev"], data["nvd"]),
+        **data,
+    }
+
+
+def report(output):
+    """Print statuses; on GitHub also add annotations and a run summary."""
+    lines = ["| Source | Status | Last success | Detail |", "|---|---|---|---|"]
+    for name, s in output["sources"].items():
+        print(f"{name}: {s['status']} {s['error'] or ''}")
+        lines.append(f"| {name} | {s['status']} | {s['last_success'] or 'never'} | {s['error'] or ''} |")
+        if os.getenv("GITHUB_ACTIONS") and s["status"] != "ok":
+            print(f"::{'warning' if s['status'] == 'no_key' else 'error'}::{name}: {s['status']}, {s['error']}")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+
+
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUT
+    output = build(datetime.now(timezone.utc), load_previous(path))
+    path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    report(output)
+    return int(any(s["status"] in ("stale", "failed") for s in output["sources"].values()))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
