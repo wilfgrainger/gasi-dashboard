@@ -1,3 +1,4 @@
+import gzip
 import sys
 import unittest
 import urllib.error
@@ -151,21 +152,84 @@ class Summaries(unittest.TestCase):
             gasi.summarise_botnets({"error": "no"})
 
 
+class Origins(unittest.TestCase):
+    CSV = "1.0.0.0,1.0.0.255,AU\n1.0.1.0,1.0.3.255,CN\n9.0.0.0,9.0.0.255,ZZ\n2001::,2001::1,US\n"
+
+    def ranges(self, text=CSV):
+        return gasi.parse_ranges(text, minimum=1)
+
+    def test_countries_match_at_range_edges(self):
+        ips = {f"1.0.{a}.{b}" for a in (1, 2) for b in range(10)} | {"1.0.0.0", "1.0.0.255", "1.0.3.255"}
+        result = gasi.count_origins(ips, self.ranges(), "2026-12-22")
+        self.assertEqual(result["countries"], [{"code": "CN", "count": 21}, {"code": "AU", "count": 2}])
+        self.assertEqual((result["ip_count"], result["unmatched_count"]), (23, 0))
+
+    def test_unassigned_gaps_and_ipv6_are_unmatched_not_guessed(self):
+        ips = {f"1.0.1.{n}" for n in range(40)} | {"0.0.0.1", "1.0.4.0", "9.0.0.1", "2001::"}
+        result = gasi.count_origins(ips, self.ranges(), "2026-12-22")
+        self.assertEqual((result["unmatched_count"], result["countries"]), (4, [{"code": "CN", "count": 40}]))
+
+    def test_no_address_is_published(self):
+        result = gasi.count_origins({"1.0.1.7"}, self.ranges(), "2026-12-22")
+        self.assertNotIn("1.0.1.7", str(result))
+
+    def test_empty_or_unmatched_lists_fail(self):
+        for ips in (set(), {"8.8.8.8"}):
+            with self.assertRaises(gasi.SourceError):
+                gasi.count_origins(ips, self.ranges(), "2026-12-22")
+
+    def test_bad_files_are_rejected(self):
+        for text in ("1.0.0.0,1.0.0.255,<b>\n", "1.0.0.0,1.0.0.255\n", "<html>\n",
+                     "1.0.0.0,1.0.0.255,AU\n1.0.0.9,1.0.0.10,CN\n"):
+            with self.assertRaises((gasi.SourceError, ValueError)):
+                self.ranges(text)
+        with self.assertRaises(gasi.SourceError):
+            gasi.parse_ranges(self.CSV)  # far too short to be the real file
+
+    def test_download_falls_back_one_month_then_fails(self):
+        urls = []
+
+        def get(url):
+            urls.append(url)
+            if "2026-12" in url:
+                raise http_error(404)
+            return gzip.compress(b"ok")
+
+        with mock.patch.object(gasi, "get_bytes", side_effect=get):
+            self.assertEqual(gasi.fetch_dbip(NOW), "ok")
+        self.assertIn("2026-11", urls[1])
+        with mock.patch.object(gasi, "get_bytes", side_effect=http_error(404)):
+            with self.assertRaises(gasi.SourceError):
+                gasi.fetch_dbip(NOW)
+
+    def test_failed_download_keeps_the_last_reading_as_stale(self):
+        previous = {"sources": {"origins": {"last_success": (NOW - timedelta(days=1)).isoformat()}}, "origins": {"x": 1}}
+        with mock.patch.object(gasi, "get_json", return_value=[{"ip": "1.0.1.7"}]), \
+                mock.patch.object(gasi, "get_bytes", side_effect=http_error(503)):
+            status, data = gasi.run_source("origins", NOW, previous)
+            self.assertEqual((status["status"], status["error"], data), ("stale", "DB-IP download failed: HTTP 503", {"x": 1}))
+            status, data = gasi.run_source("origins", NOW, {})
+            self.assertEqual((status["status"], data), ("failed", None))
+
+
 class History(unittest.TestCase):
     def output(self, nvd="ok"):
         return {
             "generated_at": NOW.isoformat(),
-            "sources": {"cisa_kev": {"status": "ok"}, "nvd": {"status": nvd}, "isc": {"status": "ok"}},
+            "sources": {"cisa_kev": {"status": "ok"}, "nvd": {"status": nvd}, "isc": {"status": "ok"},
+                        "origins": {"status": "ok"}},
             "threat_score": {"score": 5.0},
             "cisa_kev": {"recent_30d_count": 30},
             "nvd": {"total": 100, "severity_counts": {"CRITICAL": 7}},
+            "origins": {"countries": [{"code": "US", "count": 3}]},
             "isc": {"date": "2026-12-22", "ports": [{"port": 22, "records": 5}]},
         }
 
     def test_ports_go_to_their_own_day(self):
         self.assertEqual(gasi.update_history([], self.output()), [
             {"date": "2026-12-22", "ports": {"22": 5}},
-            {"date": "2026-12-23", "kev_30d": 30, "cves_24h": 100, "critical_24h": 7, "score": 5.0}])
+            {"date": "2026-12-23", "kev_30d": 30, "cves_24h": 100, "critical_24h": 7, "score": 5.0,
+             "origins": {"US": 3}}])
 
     def test_stale_source_is_not_recorded_and_keeps_the_earlier_reading(self):
         self.assertNotIn("cves_24h", gasi.update_history([], self.output(nvd="stale"))[-1])

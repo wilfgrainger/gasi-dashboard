@@ -9,12 +9,18 @@ Exits 1 if a configured source failed, after the file has been written.
 A capped daily record goes to history.json beside the output file.
 """
 
+import csv
+import gzip
+import io
+import ipaddress
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from bisect import bisect
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -25,17 +31,26 @@ STALE_LIMIT = timedelta(days=3)
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
 LISTED_PER_SEVERITY = 15
 HISTORY_DAYS = 90
+ORIGIN_SAMPLE = 10_000  # the most ISC returns
 DEFAULT_OUT = Path(__file__).with_name("daily_threat_data.json")
 
 
-def get_json(url, params=None, headers=None):
+class SourceError(Exception):
+    """A failure whose message is safe to publish."""
+
+
+def get_bytes(url, params=None, headers=None):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     request = urllib.request.Request(
         url, headers={"User-Agent": "Mozilla/5.0 (compatible; threat-dashboard)", **(headers or {})}
     )
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        return json.load(response)
+        return response.read()
+
+
+def get_json(url, params=None, headers=None):
+    return json.loads(get_bytes(url, params, headers))
 
 
 def clip(value, length):
@@ -152,22 +167,6 @@ def summarise_cves(cves):
     }
 
 
-def fetch_abuseipdb(_now, key):
-    # Free accounts get 5 blacklist calls a day; the workflow runs 4 times.
-    feed = get_json("https://api.abuseipdb.com/api/v2/blacklist", {"limit": 10}, {"Key": key, "Accept": "application/json"})
-    return {
-        "ips": [
-            {
-                "ip": e["ipAddress"],
-                "confidence": e["abuseConfidenceScore"],
-                "country": e.get("countryCode"),
-                "last_reported": e.get("lastReportedAt"),
-            }
-            for e in feed["data"][:10]
-        ]
-    }
-
-
 def fetch_urlhaus(now, key):
     feed = get_json("https://urlhaus-api.abuse.ch/v1/urls/recent/limit/1000/", headers={"Auth-Key": key})
     if feed["query_status"] == "no_results":
@@ -232,6 +231,75 @@ def summarise_ports(feed, day):
     }
 
 
+def fetch_origins(now, _key):
+    # ISC ranks sources over 30 days; the date keeps those still seen since then. Starting
+    # yesterday avoids a near-empty list just after midnight UTC.
+    since = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    rows = get_json(f"https://isc.sans.edu/api/sources/attacks/{ORIGIN_SAMPLE}/{since}?json")
+    return count_origins({row["ip"].strip() for row in rows}, parse_ranges(fetch_dbip(now)), since)
+
+
+def fetch_dbip(now):
+    """Download this month's DB-IP Lite file, or last month's if it is not out yet.
+
+    DB-IP deletes older months, so a pinned file and checksum would stop working within weeks.
+    parse_ranges checks the content instead.
+    """
+    last_month = now.replace(day=1) - timedelta(days=1)
+    for month in (now, last_month):
+        try:
+            packed = get_bytes(f"https://download.db-ip.com/free/dbip-country-lite-{month:%Y-%m}.csv.gz")
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                continue
+            raise SourceError(f"DB-IP download failed: {describe_error(exc)}") from exc
+        except OSError as exc:
+            raise SourceError("DB-IP download failed: no response") from exc
+        limit = 200_000_000  # about six times the real size; stops a decompression bomb
+        text = gzip.GzipFile(fileobj=io.BytesIO(packed)).read(limit + 1)
+        if len(text) > limit:
+            raise SourceError("DB-IP file is too large")
+        return text.decode("ascii")
+    raise SourceError("DB-IP has no recent file")
+
+
+def parse_ranges(text, minimum=100_000):
+    """Return sorted (first, last, country) IPv4 ranges, rejecting anything malformed."""
+    ranges = []
+    for first, last, country in csv.reader(io.StringIO(text)):
+        if ":" in first:
+            continue
+        if not re.fullmatch("[A-Z]{2}", country):
+            raise SourceError("DB-IP file has an invalid country")
+        ranges.append((int(ipaddress.IPv4Address(first)), int(ipaddress.IPv4Address(last)), country))
+    if len(ranges) < minimum:
+        raise SourceError("DB-IP file is incomplete")
+    if any(a[1] >= b[0] for a, b in zip(ranges, ranges[1:])):
+        raise SourceError("DB-IP ranges overlap")
+    return ranges
+
+
+def count_origins(ips, ranges, since):
+    """Count addresses per country. Only totals leave this function, never an address."""
+    starts = [r[0] for r in ranges]
+    counts = Counter()
+    for ip in ips:
+        address = ipaddress.ip_address(ip)
+        value = int(address)
+        i = bisect(starts, value) - 1
+        found = address.version == 4 and i >= 0 and value <= ranges[i][1]
+        counts[ranges[i][2] if found and ranges[i][2] != "ZZ" else None] += 1
+    unmatched = counts.pop(None, 0)
+    if unmatched > len(ips) / 10 or not ips:
+        raise SourceError("Too few addresses matched a country")
+    return {
+        "since": since,
+        "ip_count": len(ips),
+        "unmatched_count": unmatched,
+        "countries": [{"code": c, "count": n} for c, n in counts.most_common()],
+    }
+
+
 def fetch_feodo(_now, _key):
     return summarise_botnets(get_json("https://feodotracker.abuse.ch/downloads/ipblocklist.json"))
 
@@ -252,8 +320,8 @@ SOURCES = {
     "cisa_kev": (fetch_cisa_kev, None, False),
     "nvd": (fetch_nvd, "NVD_API_KEY", False),
     "isc": (fetch_isc, None, False),
+    "origins": (fetch_origins, None, False),
     "feodo": (fetch_feodo, None, False),
-    "abuseipdb": (fetch_abuseipdb, "ABUSEIPDB_KEY", True),
     "urlhaus": (fetch_urlhaus, "URLHAUS_AUTH_KEY", True),
     "otx": (fetch_otx, "OTX_API_KEY", True),
 }
@@ -262,6 +330,8 @@ SOURCES = {
 # ── Status and fallback ──
 
 def describe_error(exc):
+    if isinstance(exc, SourceError):
+        return str(exc)
     if isinstance(exc, urllib.error.HTTPError):
         hint = {401: " (key missing or rejected)", 403: " (access refused)", 429: " (rate limit)"}
         return f"HTTP {exc.code}{hint.get(exc.code, '')}"
@@ -338,6 +408,8 @@ def update_history(days, output):
         today["critical_24h"] = output["nvd"]["severity_counts"]["CRITICAL"]
     if {"cisa_kev", "nvd"} <= ok and output["threat_score"]["score"] is not None:
         today["score"] = output["threat_score"]["score"]
+    if "origins" in ok:
+        today["origins"] = {c["code"]: c["count"] for c in output["origins"]["countries"]}
     updates = [(output["generated_at"][:10], today)]
     if "isc" in ok:
         updates.append((output["isc"]["date"], {"ports": {str(p["port"]): p["records"] for p in output["isc"]["ports"]}}))

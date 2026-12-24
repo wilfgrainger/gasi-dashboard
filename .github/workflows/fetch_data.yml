@@ -2,7 +2,7 @@ name: Fetch Threat Intelligence Data
 
 on:
   schedule:
-    # Every 6 hours. AbuseIPDB's free tier allows 5 blacklist calls a day.
+    # Every 6 hours
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
@@ -26,7 +26,6 @@ jobs:
         id: fetch
         continue-on-error: true # good sources are committed first, then the last step fails the run
         env:
-          ABUSEIPDB_KEY: ${{ secrets.ABUSEIPDB_KEY }}
           OTX_API_KEY: ${{ secrets.OTX_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
