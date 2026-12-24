@@ -6,6 +6,7 @@ Usage: python3 fetch_intel.py [output.json]
 Each source is fetched independently. If one fails, its last good data is kept
 for up to STALE_LIMIT and marked stale. A missing number is null, never 0.
 Exits 1 if a configured source failed, after the file has been written.
+A capped daily record goes to history.json beside the output file.
 """
 
 import json
@@ -23,6 +24,7 @@ TIMEOUT = 60
 STALE_LIMIT = timedelta(days=3)
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
 LISTED_PER_SEVERITY = 15
+HISTORY_DAYS = 90
 DEFAULT_OUT = Path(__file__).with_name("daily_threat_data.json")
 
 
@@ -62,11 +64,17 @@ def summarise_kev(vulns, today):
         if 0 <= age < 30:
             recent.append(v)
     recent.sort(key=lambda v: v["dateAdded"], reverse=True)
+    vendors = Counter(v["vendorProject"] for v in recent)
+    ransomware = Counter(v["vendorProject"] for v in recent if v.get("knownRansomwareCampaignUse") == "Known")
     return {
         "total_catalog_count": len(vulns),
         "recent_30d_count": len(recent),
         "windows_30d": windows,
         "baseline_30d": round(sum(windows[:12]) / 12, 1),
+        "ransomware_30d_count": sum(ransomware.values()),
+        "vendors_30d": [
+            {"name": clip(n, 60), "count": c, "ransomware": ransomware[n]} for n, c in vendors.most_common(10)
+        ],
         "recent": [
             {
                 "cve_id": v.get("cveID", ""),
@@ -77,7 +85,7 @@ def summarise_kev(vulns, today):
                 "due_date": v.get("dueDate", ""),
                 "ransomware_use": v.get("knownRansomwareCampaignUse", "Unknown"),
             }
-            for v in recent[:20]
+            for v in recent
         ],
     }
 
@@ -204,10 +212,47 @@ def fetch_otx(now, key):
     }
 
 
+def fetch_isc(now, _key):
+    # Today's counts are partial until midnight UTC, so use the last full day.
+    day = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    return summarise_ports(get_json(f"https://isc.sans.edu/api/topports/records/10/{day}?json"), day)
+
+
+def summarise_ports(feed, day):
+    # The API returns {"0": {...}, "1": {...}, "date": ..., "limit": ...}
+    rows = [row for key, row in feed.items() if key.isdigit()]
+    if feed["date"] != day or not rows:
+        raise ValueError("no rows for the requested day")
+    return {
+        "date": day,
+        "ports": [
+            {"port": int(r["targetport"]), "records": int(r["records"]), "sources": int(r["sources"])}
+            for r in sorted(rows, key=lambda r: int(r["rank"]))
+        ],
+    }
+
+
+def fetch_feodo(_now, _key):
+    return summarise_botnets(get_json("https://feodotracker.abuse.ch/downloads/ipblocklist.json"))
+
+
+def summarise_botnets(servers):
+    if not isinstance(servers, list):
+        raise ValueError("not a list")
+    return {
+        "server_count": len(servers),
+        "online_count": sum(s["status"] == "online" for s in servers),
+        "countries": [{"code": c, "count": n} for c, n in Counter(s["country"] for s in servers).most_common(10)],
+        "malware": [{"name": clip(m, 40), "count": n} for m, n in Counter(s["malware"] for s in servers).most_common(5)],
+    }
+
+
 # name -> (fetcher, key variable, whether the key is required)
 SOURCES = {
     "cisa_kev": (fetch_cisa_kev, None, False),
     "nvd": (fetch_nvd, "NVD_API_KEY", False),
+    "isc": (fetch_isc, None, False),
+    "feodo": (fetch_feodo, None, False),
     "abuseipdb": (fetch_abuseipdb, "ABUSEIPDB_KEY", True),
     "urlhaus": (fetch_urlhaus, "URLHAUS_AUTH_KEY", True),
     "otx": (fetch_otx, "OTX_API_KEY", True),
@@ -277,6 +322,33 @@ def threat_score(kev, nvd):
     return {"score": score, "level": level, "inputs": inputs}
 
 
+# ── Daily history ──
+
+def update_history(days, output):
+    """Return the daily records with this run merged in. The last good value of each day wins.
+
+    Only sources that answered in this run are recorded, so a stale copy never looks like a new reading.
+    """
+    ok = {name for name, s in output["sources"].items() if s["status"] == "ok"}
+    today = {}
+    if "cisa_kev" in ok:
+        today["kev_30d"] = output["cisa_kev"]["recent_30d_count"]
+    if "nvd" in ok:
+        today["cves_24h"] = output["nvd"]["total"]
+        today["critical_24h"] = output["nvd"]["severity_counts"]["CRITICAL"]
+    if {"cisa_kev", "nvd"} <= ok and output["threat_score"]["score"] is not None:
+        today["score"] = output["threat_score"]["score"]
+    updates = [(output["generated_at"][:10], today)]
+    if "isc" in ok:
+        updates.append((output["isc"]["date"], {"ports": {str(p["port"]): p["records"] for p in output["isc"]["ports"]}}))
+
+    by_date = {d["date"]: d for d in days}
+    for day, values in updates:
+        if values:
+            by_date[day] = {**by_date.get(day, {"date": day}), **values}
+    return [by_date[d] for d in sorted(by_date)][-HISTORY_DAYS:]
+
+
 def build(now, previous):
     results = {name: run_source(name, now, previous) for name in SOURCES}
     data = {name: result[1] for name, result in results.items()}
@@ -307,6 +379,11 @@ def main():
     output = build(datetime.now(timezone.utc), load_previous(path))
     path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     report(output)
+    # An unreadable history stops here, with the main file already saved, rather than being overwritten.
+    history = path.with_name("history.json")
+    days = json.loads(history.read_text(encoding="utf-8")) if history.exists() else []
+    lines = ",\n".join(json.dumps(d) for d in update_history(days, output))
+    history.write_text(f"[\n{lines}\n]\n", encoding="utf-8")
     return int(any(s["status"] in ("stale", "failed") for s in output["sources"].values()))
 
 

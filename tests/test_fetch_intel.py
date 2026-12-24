@@ -85,7 +85,7 @@ class Summaries(unittest.TestCase):
     def test_kev_windows(self):
         today = date(2026, 12, 23)
         ages = [0, 29, 30, 389, 390]
-        result = gasi.summarise_kev([{"dateAdded": str(today - timedelta(days=a))} for a in ages], today)
+        result = gasi.summarise_kev([{"dateAdded": str(today - timedelta(days=a)), "vendorProject": "Acme"} for a in ages], today)
         self.assertEqual(result["windows_30d"], [1] + [0] * 10 + [1, 2])
         self.assertEqual((result["recent_30d_count"], result["total_catalog_count"]), (2, 5))
         with self.assertRaises(ValueError):
@@ -120,6 +120,64 @@ class Summaries(unittest.TestCase):
         self.assertEqual(result["tags"], [{"name": "mirai", "count": 1}])
         self.assertTrue(gasi.summarise_urls([new] * 1000, NOW)["is_minimum"])
 
+
+
+    def test_vendors_cover_the_window_and_count_ransomware(self):
+        today = date(2026, 12, 23)
+        rows = [("Acme", 1, "Known"), ("Acme", 2, "Unknown"), ("Other", 3, "Known"), ("Old", 40, "Known")]
+        result = gasi.summarise_kev(
+            [{"dateAdded": str(today - timedelta(days=a)), "vendorProject": v, "knownRansomwareCampaignUse": r}
+             for v, a, r in rows], today)
+        self.assertEqual(result["ransomware_30d_count"], 2)
+        self.assertEqual(result["vendors_30d"], [
+            {"name": "Acme", "count": 2, "ransomware": 1}, {"name": "Other", "count": 1, "ransomware": 1}])
+
+    def test_ports(self):
+        feed = {"1": {"rank": 2, "targetport": 22, "records": 5, "targets": 1, "sources": 3},
+                "0": {"rank": 1, "targetport": 443, "records": 9, "targets": 1, "sources": 4},
+                "date": "2026-12-22", "limit": 2}
+        self.assertEqual([p["port"] for p in gasi.summarise_ports(feed, "2026-12-22")["ports"]], [443, 22])
+        for bad in ({"date": "2026-12-22", "limit": 2}, {**feed, "date": "2026-12-21"}):
+            with self.assertRaises(ValueError):
+                gasi.summarise_ports(bad, "2026-12-22")
+
+    def test_botnets_allow_a_real_zero_but_not_an_error_page(self):
+        self.assertEqual(gasi.summarise_botnets([])["server_count"], 0)
+        server = {"status": "online", "country": "US", "malware": "QakBot"}
+        result = gasi.summarise_botnets([server, {**server, "status": "offline"}])
+        self.assertEqual((result["server_count"], result["online_count"]), (2, 1))
+        self.assertEqual(result["countries"], [{"code": "US", "count": 2}])
+        with self.assertRaises(ValueError):
+            gasi.summarise_botnets({"error": "no"})
+
+
+class History(unittest.TestCase):
+    def output(self, nvd="ok"):
+        return {
+            "generated_at": NOW.isoformat(),
+            "sources": {"cisa_kev": {"status": "ok"}, "nvd": {"status": nvd}, "isc": {"status": "ok"}},
+            "threat_score": {"score": 5.0},
+            "cisa_kev": {"recent_30d_count": 30},
+            "nvd": {"total": 100, "severity_counts": {"CRITICAL": 7}},
+            "isc": {"date": "2026-12-22", "ports": [{"port": 22, "records": 5}]},
+        }
+
+    def test_ports_go_to_their_own_day(self):
+        self.assertEqual(gasi.update_history([], self.output()), [
+            {"date": "2026-12-22", "ports": {"22": 5}},
+            {"date": "2026-12-23", "kev_30d": 30, "cves_24h": 100, "critical_24h": 7, "score": 5.0}])
+
+    def test_stale_source_is_not_recorded_and_keeps_the_earlier_reading(self):
+        self.assertNotIn("cves_24h", gasi.update_history([], self.output(nvd="stale"))[-1])
+        self.assertNotIn("score", gasi.update_history([], self.output(nvd="stale"))[-1])
+        earlier = [{"date": "2026-12-23", "cves_24h": 90, "kev_30d": 1}]
+        day = gasi.update_history(earlier, self.output(nvd="failed"))[-1]
+        self.assertEqual((day["cves_24h"], day["kev_30d"]), (90, 30))
+
+    def test_capped(self):
+        old = [{"date": str(date(2026, 1, 1) + timedelta(days=i))} for i in range(200)]
+        days = gasi.update_history(old, self.output())
+        self.assertEqual((len(days), days[-1]["date"]), (gasi.HISTORY_DAYS, "2026-12-23"))
 
 
 class Page(unittest.TestCase):
