@@ -236,7 +236,13 @@ def fetch_origins(now, _key):
     # yesterday avoids a near-empty list just after midnight UTC.
     since = (now - timedelta(days=1)).strftime("%Y-%m-%d")
     rows = get_json(f"https://isc.sans.edu/api/sources/attacks/{ORIGIN_SAMPLE}/{since}?json")
-    return count_origins({row["ip"].strip() for row in rows}, parse_ranges(fetch_dbip(now)), since)
+    ips = one_per_network({row["ip"].strip() for row in rows})
+    return count_origins(ips, parse_ranges(fetch_dbip(now)), since)
+
+
+def one_per_network(ips):
+    """Keep one address per /24. Scanning companies run whole blocks, which would swamp a country."""
+    return set({ip.rpartition(".")[0] or ip: ip for ip in sorted(ips)}.values())
 
 
 def fetch_dbip(now):
@@ -280,7 +286,7 @@ def parse_ranges(text, minimum=100_000):
 
 
 def count_origins(ips, ranges, since):
-    """Count addresses per country. Only totals leave this function, never an address."""
+    """Count networks per country, given one address each. Only totals leave this function."""
     starts = [r[0] for r in ranges]
     counts = Counter()
     for ip in ips:
@@ -294,7 +300,7 @@ def count_origins(ips, ranges, since):
         raise SourceError("Too few addresses matched a country")
     return {
         "since": since,
-        "ip_count": len(ips),
+        "network_count": len(ips),
         "unmatched_count": unmatched,
         "countries": [{"code": c, "count": n} for c, n in counts.most_common()],
     }

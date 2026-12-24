@@ -1,7 +1,7 @@
 'use strict';
 
 const DAY = 864e5;
-const LISTED = { kev: 11, nvd: 8 };
+const LISTED = { kev: 6, nvd: 5 };
 const MIN_TREND_DAYS = 7;
 const SOURCES = {
   cisa_kev: 'CISA KEV',
@@ -242,12 +242,12 @@ function renderOrigins(origins, source, world, history) {
     if (world) fill('map', drawMap(world, new Map()));
     return;
   }
-  const { ip_count: total, countries: list } = origins;
+  const { network_count: total, countries: list } = origins;
   const max = list[0].count;
-  const unit = n => (n === 1 ? 'address' : 'addresses');
+  const unit = n => (n === 1 ? 'network' : 'networks');
   const share = n => (n / total < 0.001 ? 'under 0.1%' : (n / total * 100).toFixed(1) + '%');
-  $('origins-note').textContent = `The ${num(total)} most active attacking addresses in the SANS ISC 30-day summary that were seen between ${dayMonth(origins.since)} and ${time(source.last_success)}. `
-    + 'This is one volunteer sensor network, not all attacks. The list is unfiltered and includes scanners run by security researchers. '
+  $('origins-note').textContent = `${num(total)} networks, from the 10,000 most active attacking addresses in the SANS ISC 30-day summary that were seen between ${dayMonth(origins.since)} and ${time(source.last_success)}. `
+    + 'This is one volunteer sensor network, not all attacks. Each block of 256 addresses counts once, so one scanning company cannot swamp a country. Research scanners are still included. '
     + `Countries are estimates from DB-IP${origins.unmatched_count ? `; ${num(origins.unmatched_count)} had no match` : ''}. ${staleNote(source)}`;
 
   const detail = code => {
@@ -255,7 +255,7 @@ function renderOrigins(origins, source, world, history) {
     const points = (history ?? []).filter(d => d.origins).map(d => ({ date: d.date, value: d.origins[code] ?? 0 }));
     return [el('p', 'count', num(list[rank].count)),
       el('p', 'note', `${unit(list[rank].count)}, ${share(list[rank].count)} of ${num(total)}. Rank ${rank + 1} of ${list.length}.`),
-      points.length >= MIN_TREND_DAYS ? sparkline(points, `${countryName(code)} addresses per day`)
+      points.length >= MIN_TREND_DAYS ? sparkline(points, `${countryName(code)} networks per day`)
         : el('p', 'note', `${points.length} of ${MIN_TREND_DAYS} days recorded; the trend line starts at ${MIN_TREND_DAYS}.`),
       el('p', 'note', 'Where the machines are, not who runs them.')];
   };
@@ -424,7 +424,7 @@ function renderNvd(nvd, source) {
     const inSeverity = found.filter(c => c.severity === severity);
     const cves = q || all ? inSeverity : inSeverity.slice(0, LISTED.nvd);
     $('nvd-more').hidden = Boolean(q) || inSeverity.length <= LISTED.nvd;
-    $('nvd-more').textContent = all ? 'Show fewer' : `Show ${inSeverity.length}`;
+    $('nvd-more').textContent = all ? 'Show fewer' : `Show top ${inSeverity.length}`;
     $('nvd-shown').textContent = q
       ? `${cves.length} listed ${label} CVEs match, ${found.length - cves.length} in other severities. Up to 15 are listed per severity.`
       : `Showing ${cves.length} of ${num(counts[severity])} ${label} CVEs, highest score first.`;

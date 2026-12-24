@@ -43,7 +43,7 @@ The page also marks data older than 24 hours as stale, in case the updater stops
 
 ## Attack origins
 
-The job takes the 10,000 most active addresses in the SANS ISC 30-day summary that were seen since the start of the previous UTC day, and counts them per country. Only country totals are written; addresses are never stored or published.
+The job takes the 10,000 most active addresses in the SANS ISC 30-day summary that were seen since the start of the previous UTC day, keeps one per block of 256 (so a scanning company that runs whole blocks cannot swamp a country), and counts those per country. Only country totals are written; addresses are never stored or published.
 
 DB-IP Lite is downloaded on each run (about 4.5 MB) and not committed. DB-IP deletes files older than the previous month, so a pinned file and checksum would stop working. Instead the job checks the size, the format, the country codes and that ranges do not overlap. If the download or any check fails, the source is marked stale or failed.
 

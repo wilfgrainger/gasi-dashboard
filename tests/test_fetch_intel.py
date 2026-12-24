@@ -162,12 +162,16 @@ class Origins(unittest.TestCase):
         ips = {f"1.0.{a}.{b}" for a in (1, 2) for b in range(10)} | {"1.0.0.0", "1.0.0.255", "1.0.3.255"}
         result = gasi.count_origins(ips, self.ranges(), "2026-12-22")
         self.assertEqual(result["countries"], [{"code": "CN", "count": 21}, {"code": "AU", "count": 2}])
-        self.assertEqual((result["ip_count"], result["unmatched_count"]), (23, 0))
+        self.assertEqual((result["network_count"], result["unmatched_count"]), (23, 0))
 
     def test_unassigned_gaps_and_ipv6_are_unmatched_not_guessed(self):
         ips = {f"1.0.1.{n}" for n in range(40)} | {"0.0.0.1", "1.0.4.0", "9.0.0.1", "2001::"}
         result = gasi.count_origins(ips, self.ranges(), "2026-12-22")
         self.assertEqual((result["unmatched_count"], result["countries"]), (4, [{"code": "CN", "count": 40}]))
+
+    def test_a_whole_block_counts_once(self):
+        block = {f"1.0.1.{n}" for n in range(256)}
+        self.assertEqual(len(gasi.one_per_network(block | {"1.0.0.7", "2001::", "2001::1"})), 4)
 
     def test_no_address_is_published(self):
         result = gasi.count_origins({"1.0.1.7"}, self.ranges(), "2026-12-22")
