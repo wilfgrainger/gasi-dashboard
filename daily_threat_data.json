@@ -1,15 +1,25 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T13:55:34.150658+00:00",
+  "generated_at": "2026-12-24T22:44:51.683448+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-24T13:55:34.150658+00:00",
+      "last_success": "2026-12-24T22:44:51.683448+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-24T13:55:34.150658+00:00",
+      "last_success": "2026-12-24T22:44:51.683448+00:00",
+      "error": null
+    },
+    "isc": {
+      "status": "ok",
+      "last_success": "2026-12-24T22:44:51.683448+00:00",
+      "error": null
+    },
+    "feodo": {
+      "status": "ok",
+      "last_success": "2026-12-24T22:44:51.683448+00:00",
       "error": null
     },
     "abuseipdb": {
@@ -29,7 +39,7 @@
     }
   },
   "threat_score": {
-    "score": 8.4,
+    "score": 8.3,
     "level": "Well above normal",
     "inputs": [
       {
@@ -41,10 +51,10 @@
       },
       {
         "source": "nvd",
-        "current": 4805,
-        "baseline": 4991.0,
+        "current": 4193,
+        "baseline": 4997.5,
         "weight": 0.3,
-        "score": 4.8
+        "score": 4.2
       }
     ]
   },
@@ -67,6 +77,59 @@
       72
     ],
     "baseline_30d": 27.6,
+    "ransomware_30d_count": 1,
+    "vendors_30d": [
+      {
+        "name": "Mitel",
+        "count": 13,
+        "ransomware": 0
+      },
+      {
+        "name": "Microsoft",
+        "count": 5,
+        "ransomware": 1
+      },
+      {
+        "name": "Apple",
+        "count": 3,
+        "ransomware": 0
+      },
+      {
+        "name": "Acronis",
+        "count": 3,
+        "ransomware": 0
+      },
+      {
+        "name": "F5",
+        "count": 3,
+        "ransomware": 0
+      },
+      {
+        "name": "Liferay",
+        "count": 3,
+        "ransomware": 0
+      },
+      {
+        "name": "Danfoss",
+        "count": 3,
+        "ransomware": 0
+      },
+      {
+        "name": "Quantum",
+        "count": 2,
+        "ransomware": 0
+      },
+      {
+        "name": "Six Apart",
+        "count": 2,
+        "ransomware": 0
+      },
+      {
+        "name": "Drupal",
+        "count": 2,
+        "ransomware": 0
+      }
+    ],
     "recent": [
       {
         "cve_id": "CVE-2026-156442",
@@ -247,68 +310,487 @@
         "date_added": "2026-12-16",
         "due_date": "2026-12-19",
         "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2022-26771",
+        "vendor": "Apple",
+        "product": "Multiple Products",
+        "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2024-3157",
+        "vendor": "Google",
+        "product": "Chromium",
+        "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-120017",
+        "vendor": "SAP",
+        "product": "NetWeaver AS ABAP and ABAP Platform",
+        "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-29927",
+        "vendor": "Vercel",
+        "product": "Next.js",
+        "name": "Vercel Next.js Improper Authorization Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-86934",
+        "vendor": "Claris",
+        "product": "FileMaker Server",
+        "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-58072",
+        "vendor": "Veeam",
+        "product": "Service Provider Console",
+        "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-58073",
+        "vendor": "Veeam",
+        "product": "Service Provider Console",
+        "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-41225",
+        "vendor": "F5",
+        "product": "BIG-IP",
+        "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-54249",
+        "vendor": "Adobe",
+        "product": "Experience Manager",
+        "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-4576",
+        "vendor": "Liferay",
+        "product": "Portal and DXP",
+        "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-4123",
+        "vendor": "Grafana",
+        "product": "Grafana",
+        "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-4388",
+        "vendor": "Liferay",
+        "product": "Portal and DXP",
+        "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-46337",
+        "vendor": "ADOdb",
+        "product": "ADOdb",
+        "name": "ADOdb SQL Injection Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2024-38474",
+        "vendor": "Apache",
+        "product": "HTTP Server",
+        "name": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2024-25608",
+        "vendor": "Liferay",
+        "product": "Portal and DXP",
+        "name": "Liferay Portal and DXP Open Redirect Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2024-37152",
+        "vendor": "Argo Project",
+        "product": "Argo CD",
+        "name": "Argo Project Argo CD Improper Authentication Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2023-45648",
+        "vendor": "Apache",
+        "product": "Tomcat",
+        "name": "Apache Tomcat Improper Input Validation Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2022-0342",
+        "vendor": "Zyxel",
+        "product": "Multiple Firewalls",
+        "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-142383",
+        "vendor": "Fortinet",
+        "product": "FortiWeb",
+        "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-131524",
+        "vendor": "Cisco",
+        "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+        "name": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-145705",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+        "date_added": "2026-12-16",
+        "due_date": "2026-12-19",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-142119",
+        "vendor": "ONLYOFFICE",
+        "product": "Workspace",
+        "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+        "date_added": "2026-12-15",
+        "due_date": "2026-12-18",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-123903",
+        "vendor": "Broadcom",
+        "product": "VMware vCenter Server",
+        "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+        "date_added": "2026-12-15",
+        "due_date": "2026-12-18",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-140097",
+        "vendor": "Vite",
+        "product": "Vite",
+        "name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+        "date_added": "2026-12-11",
+        "due_date": "2026-12-14",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-136858",
+        "vendor": "JetBrains",
+        "product": "TeamCity",
+        "name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+        "date_added": "2026-12-10",
+        "due_date": "2026-12-13",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-147577",
+        "vendor": "Fortinet",
+        "product": "FortiAnalyzer and FortiManager",
+        "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+        "date_added": "2026-12-10",
+        "due_date": "2026-12-13",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-0342",
+        "vendor": "Palo Alto Networks",
+        "product": "PAN-OS",
+        "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+        "date_added": "2026-12-10",
+        "due_date": "2026-12-24",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-105519",
+        "vendor": "Microsoft",
+        "product": "Windows",
+        "name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+        "date_added": "2026-12-10",
+        "due_date": "2026-12-13",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-23871",
+        "vendor": "Meta Platforms",
+        "product": "WhatsApp",
+        "name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-23",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-52910",
+        "vendor": "Linux",
+        "product": "Kernel",
+        "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-142748",
+        "vendor": "Microsoft",
+        "product": ".NET Framework",
+        "name": "Microsoft .NET Framework Code Injection Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "ransomware_use": "Known"
+      },
+      {
+        "cve_id": "CVE-2026-145717",
+        "vendor": "F5",
+        "product": "BIG-IP APM",
+        "name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-144435",
+        "vendor": "F5",
+        "product": "AI Guardrails and Red Team",
+        "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-23",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-131530",
+        "vendor": "Cisco",
+        "product": "Secure Email Gateway",
+        "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+        "date_added": "2026-12-09",
+        "due_date": "2026-12-12",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-145693",
+        "vendor": "Microsoft",
+        "product": "Exchange Server",
+        "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+        "date_added": "2026-12-07",
+        "due_date": "2026-12-10",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-139934",
+        "vendor": "Microsoft",
+        "product": "Azure API Management (APIM)",
+        "name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+        "date_added": "2026-12-04",
+        "due_date": "2026-12-07",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-87887",
+        "vendor": "Acronis",
+        "product": "Acronis Backup",
+        "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+        "date_added": "2026-12-03",
+        "due_date": "2026-12-17",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-125160",
+        "vendor": "TYPO3",
+        "product": "TYPO3 CMS",
+        "name": "TYPO3 CMS Information Disclosure Vulnerability",
+        "date_added": "2026-11-30",
+        "due_date": "2026-12-14",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-61500",
+        "vendor": "Rejetto",
+        "product": "HTTP File Server (HFS)",
+        "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+        "date_added": "2026-11-30",
+        "due_date": "2026-12-03",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-120705",
+        "vendor": "OSGeo",
+        "product": "GeoServer",
+        "name": "OSGeo GeoServer XML Injection Vulnerability",
+        "date_added": "2026-11-27",
+        "due_date": "2026-11-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-129243",
+        "vendor": "OSGeo",
+        "product": "GeoServer",
+        "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+        "date_added": "2026-11-27",
+        "due_date": "2026-11-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-136716",
+        "vendor": "Drupal",
+        "product": "Core",
+        "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+        "date_added": "2026-11-27",
+        "due_date": "2026-11-30",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-103406",
+        "vendor": "Hewlett Packard Enterprise (HPE)",
+        "product": "Juniper Session Smart Conductor and Session Smart Router",
+        "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133469",
+        "vendor": "Vates",
+        "product": "Xen Orchestra",
+        "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2025-41450",
+        "vendor": "Danfoss",
+        "product": "AK-SM 800A Series",
+        "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-12-09",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2023-25914",
+        "vendor": "Danfoss",
+        "product": "AK-SM 800A Series",
+        "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2023-25915",
+        "vendor": "Danfoss",
+        "product": "AK-SM 800A Series",
+        "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133324",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Not Failing Securely Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133275",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133311",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Weak Authentication Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-12-09",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133303",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab XML Injection Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-133323",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab OS Command Injection Vulnerability",
+        "date_added": "2026-11-25",
+        "due_date": "2026-11-28",
+        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 570,
+    "total": 352,
     "severity_counts": {
-      "CRITICAL": 44,
-      "HIGH": 210,
-      "MEDIUM": 247,
-      "LOW": 20
+      "CRITICAL": 19,
+      "HIGH": 97,
+      "MEDIUM": 196,
+      "LOW": 16
     },
-    "unrated_count": 49,
+    "unrated_count": 24,
     "cves": [
-      {
-        "cve_id": "CVE-2026-158535",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A weakness has been identified in TOTOLINK N350RT 9.3.5u.6466_B20250825/9.3.5u.6468_84ad6c0_B20250827. Impacted is an unknown function of the file cstecgi.cgi. Executing a manipulation of the argumen\u2026",
-        "published": "2026-12-23T14:19:43.660"
-      },
-      {
-        "cve_id": "CVE-2026-158537",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mit\u2026",
-        "published": "2026-12-23T16:19:49.053"
-      },
-      {
-        "cve_id": "CVE-2026-158912",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticate\u2026",
-        "published": "2026-12-23T16:19:50.097"
-      },
-      {
-        "cve_id": "CVE-2026-158921",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (\u2026",
-        "published": "2026-12-23T16:19:50.277"
-      },
-      {
-        "cve_id": "CVE-2026-158923",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A command injection vulnerability, MTLVULN-1667, has been identified in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if suc\u2026",
-        "published": "2026-12-23T16:19:50.450"
-      },
-      {
-        "cve_id": "CVE-2026-158539",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability has been found in D-Link DIR-823X 250416. This impacts an unknown function of the file /usr/sbin/goahead. Such manipulation of the argument sessionid leads to missing authentication.\u2026",
-        "published": "2026-12-23T17:18:15.987"
-      },
-      {
-        "cve_id": "CVE-2026-158540",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was found in Tenda AC8 02.03.01.90_multi. Affected is an unknown function of the file /goform/setWizard. Performing a manipulation of the argument wifiSSID/wifiPwd results in stack-ba\u2026",
-        "published": "2026-12-23T17:18:16.250"
-      },
       {
         "cve_id": "CVE-2026-159152",
         "severity": "CRITICAL",
@@ -317,25 +799,11 @@
         "published": "2026-12-24T00:19:20.973"
       },
       {
-        "cve_id": "CVE-2026-158534",
+        "cve_id": "CVE-2026-159443",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A security flaw has been discovered in TOTOLINK N350RT 9.3.5u.6466_B20250825. This issue affects the function getNtpCfg of the file /cgi-bin/cstecgi.cgi of the component NTP Configuration. Performing\u2026",
-        "published": "2026-12-23T14:19:43.393"
-      },
-      {
-        "cve_id": "CVE-2026-158536",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A security vulnerability has been detected in TOTOLINK N300RT V3.4.0-B20201026.2033/V3.4.0-B20250430.1049. The affected element is the function formSiteSurveyProfile of the component Boa Web Server.\u2026",
-        "published": "2026-12-23T15:18:45.590"
-      },
-      {
-        "cve_id": "CVE-2026-158191",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A tenant with only namespace-scoped edit can create, edit, or delete PeerPod resources custom resources in their own namespace. Peerpods This gives tenants the ability to delete custom PeerPods that\u2026",
-        "published": "2026-12-23T17:18:14.817"
+        "base_score": 10.0,
+        "description": "facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attacker\u2026",
+        "published": "2026-12-24T14:19:41.143"
       },
       {
         "cve_id": "CVE-2026-159194",
@@ -345,109 +813,88 @@
         "published": "2026-12-24T01:18:07.420"
       },
       {
-        "cve_id": "CVE-2026-14284",
+        "cve_id": "CVE-2026-159562",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their cl\u2026",
+        "published": "2026-12-24T21:18:05.800"
+      },
+      {
+        "cve_id": "CVE-2026-159564",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute commands in repo-server vi\u2026",
+        "published": "2026-12-24T21:18:05.987"
+      },
+      {
+        "cve_id": "CVE-2026-159153",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or ke\u2026",
-        "published": "2026-12-23T14:19:28.467"
+        "description": "Platypush before 1.4.2 contains a path traversal vulnerability in the unauthenticated GET /resources/<path> route that allows attackers to read files by bypassing an unnormalized startswith() check.\u2026",
+        "published": "2026-12-24T00:19:21.163"
       },
       {
-        "cve_id": "CVE-2026-19235",
+        "cve_id": "CVE-2026-159174",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM allows SQL Injection.\n\nThis issue affects Kargo CRM: from 0\u2026",
-        "published": "2026-12-23T14:19:45.507"
+        "description": "Tanq16 local-content-share through 37 contains a path traversal vulnerability in the /raw/, /download/, /delete/, /edit/ and /rename/ handlers in main.go. Unauthenticated remote attackers can send en\u2026",
+        "published": "2026-12-24T00:19:25.260"
       },
       {
-        "cve_id": "CVE-2026-158813",
+        "cve_id": "CVE-2020-37295",
         "severity": "CRITICAL",
         "base_score": 9.8,
-        "description": "Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 contains a missing authentication vulnerability in HandleAlterConfig() that allows unauthenticated attackers to write arbitrary etcd configuration k\u2026",
-        "published": "2026-12-23T15:18:49.667"
+        "description": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value\u2026",
+        "published": "2026-12-24T14:19:32.363"
       },
       {
-        "cve_id": "CVE-2026-52728",
-        "severity": "HIGH",
-        "base_score": 8.9,
-        "description": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name int\u2026",
-        "published": "2026-12-23T19:18:30.897"
+        "cve_id": "CVE-2026-128955",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Dell System Update, versions prior to 2.3.0.2, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability to exe\u2026",
+        "published": "2026-12-24T14:19:33.940"
       },
       {
-        "cve_id": "CVE-2026-13123",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In keras 3.15.0, the functions keras.utils.get_file with extract=True and keras.utils.extract_archive are vulnerable to a symlink directory traversal issue. The containment check for extracted files\u2026",
-        "published": "2026-12-23T14:19:27.673"
+        "cve_id": "CVE-2026-154786",
+        "severity": "CRITICAL",
+        "base_score": 9.6,
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.13.0 and prior to version 0.13.5, the Browser tab's terminal preview proxy nor\u2026",
+        "published": "2026-12-24T01:18:05.280"
       },
       {
-        "cve_id": "CVE-2026-158760",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows PHP Local Fil\u2026",
-        "published": "2026-12-23T14:19:44.010"
+        "cve_id": "CVE-2026-102883",
+        "severity": "CRITICAL",
+        "base_score": 9.2,
+        "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 137_4 and earlier, when esm.sh builds a malicious npm package, its JSON-module resolver can use an unchecked packa\u2026",
+        "published": "2026-12-24T01:18:02.033"
       },
       {
-        "cve_id": "CVE-2026-158825",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "TanStack devtools-vite through 0.8.8 contains a cross-site request forgery vulnerability in the ServerEventBus that accepts unauthenticated POST requests to /__devtools/send without Host or Origin ch\u2026",
-        "published": "2026-12-23T15:18:52.093"
+        "cve_id": "CVE-2026-159263",
+        "severity": "CRITICAL",
+        "base_score": 9.2,
+        "description": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only_global_lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP add\u2026",
+        "published": "2026-12-24T08:19:33.613"
       },
       {
-        "cve_id": "CVE-2026-158888",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Mirage before 0.0.2 contains an origin validation error in its local daemon that allows remote attackers to access the daemon API by exploiting missing Host header checks, CORS policy, and server-sid\u2026",
-        "published": "2026-12-23T15:18:56.357"
+        "cve_id": "CVE-2026-159278",
+        "severity": "CRITICAL",
+        "base_score": 9.2,
+        "description": "PlaywrightCapture, a browser-based capture library used by Lookyloo, contains an improper access control vulnerability in its route interception logic. The library uses Playwright route handlers to b\u2026",
+        "published": "2026-12-24T09:18:11.407"
       },
       {
-        "cve_id": "CVE-2026-158891",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Atlas before alpha-0.3.1 contains a cross-site scripting vulnerability in the reader view because sanitize_html in knowledge.rs strips script elements but keeps on* event-handler attributes. Attacker\u2026",
-        "published": "2026-12-23T15:18:57.010"
+        "cve_id": "CVE-2026-155576",
+        "severity": "CRITICAL",
+        "base_score": 9.2,
+        "description": "Joomla Extension - joomcoder.com - Unauthenticated remote code execution through file fields in JoomCCK extension 1.0-6.4.8 - The record copy task processed submitted file names of upload fields befo\u2026",
+        "published": "2026-12-24T13:18:01.253"
       },
       {
-        "cve_id": "CVE-2026-158901",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "DeepTutor through 1.7.7 contains a permissive CORS policy vulnerability that allows any origin with credentials when authentication is disabled by default, while require_admin() treats every caller a\u2026",
-        "published": "2026-12-23T15:18:58.177"
-      },
-      {
-        "cve_id": "CVE-2026-158908",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A flaw was found in GNU Emacs Gnus. The X-Draft-From header stores the group name without escaping. Sending the draft parses that header and evaluates the result, so a group name supplied by an NNTP\u2026",
-        "published": "2026-12-23T16:19:49.910"
-      },
-      {
-        "cve_id": "CVE-2026-158196",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A flaw was found in the OpenPERouter operator. Due to improper authorization controls in Custom Resource Definitions (CRDs) aggregated by the Operator Lifecycle Manager (OLM), namespace-level users a\u2026",
-        "published": "2026-12-23T17:18:15.123"
-      },
-      {
-        "cve_id": "CVE-2026-158942",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "wterm (@wterm/dom) before 0.1.9 contains a command injection vulnerability in handlePaste() that fails to strip ESC bytes from pasted text in bracketed paste mode. Attackers controlling clipboard con\u2026",
-        "published": "2026-12-23T17:18:22.430"
-      },
-      {
-        "cve_id": "CVE-2026-158959",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Goploy before 1.20.1 contains an incorrect authorization vulnerability in the GetBindUserList, Edit, AddUser and RemoveUser namespace handlers that allows namespace managers to act on namespaces they\u2026",
-        "published": "2026-12-23T17:18:25.690"
-      },
-      {
-        "cve_id": "CVE-2026-158983",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Webmin through 2.680 contains an incorrect authorization vulnerability in miniserv that allows local Unix users without sudo rights to obtain a root Webmin session by bypassing the sudo-rights check.\u2026",
-        "published": "2026-12-23T18:19:25.960"
+        "cve_id": "CVE-2026-159138",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "Kirschbaum-development eloquent-power-joins before 4.4.0 contains an sql injection vulnerability that allows attackers to inject SQL by supplying a crafted aggregation argument to orderByPowerJoins()\u2026",
+        "published": "2026-12-24T00:19:17.540"
       },
       {
         "cve_id": "CVE-2026-159139",
@@ -471,25 +918,88 @@
         "published": "2026-12-24T00:19:26.860"
       },
       {
-        "cve_id": "CVE-2026-155572",
-        "severity": "MEDIUM",
-        "base_score": 6.9,
-        "description": "Joomla Extension - yootheme.com - Improper access check when saving builder modules in YOOtheme Pro 5.0.0-5.0.59 - The permission check when saving a builder module was performed on the module ID of\u2026",
-        "published": "2026-12-23T16:19:47.700"
+        "cve_id": "CVE-2026-159444",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Platypush before 1.4.2 contains a stored cross-site scripting vulnerability that allows unauthenticated attackers to inject script by embedding HTML in track artist and title metadata rendered with v\u2026",
+        "published": "2026-12-24T14:19:41.333"
       },
       {
-        "cve_id": "CVE-2026-146708",
-        "severity": "MEDIUM",
-        "base_score": 6.9,
-        "description": "Function Call with Incorrectly Specified Arguments in DPExhaustiveReportHistogram (formerly DPClosedDomainHistogram) in cc/core/impl/aggregation/core/ in Google TensorFlow Federated (google-parfait/t\u2026",
-        "published": "2026-12-23T21:18:40.160"
+        "cve_id": "CVE-2026-143923",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Dell Unisphere for PowerMax contains an SQL injection vulnerability in the system database backup REST API. An authenticated remote attacker could potentially exploit this vulnerability by supplying\u2026",
+        "published": "2026-12-24T15:18:05.567"
       },
       {
-        "cve_id": "CVE-2026-159030",
-        "severity": "MEDIUM",
-        "base_score": 6.9,
-        "description": "An integer overflow in H5P__dcrt_layout_dec() in src/H5Pdcpl.c in HDF5 1.10.0 through 2.3.0 lets an attacker cause a heap buffer overflow via a crafted encoded dataset creation property list passed t\u2026",
-        "published": "2026-12-23T21:18:43.797"
+        "cve_id": "CVE-2026-157950",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "A flaw was found in the Model Context Protocol (MCP) server implementation within the Quarkus MCP extension. The issue occurs because transient notification connections use predictable sequential ide\u2026",
+        "published": "2026-12-24T15:18:06.620"
+      },
+      {
+        "cve_id": "CVE-2026-159510",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "treg (tools-registry) 0.1.0 before 0.28.0 contains an argument injection vulnerability in run_tool_server() that allows authenticated org members to execute commands by bypassing catalog deny pattern\u2026",
+        "published": "2026-12-24T16:19:06.710"
+      },
+      {
+        "cve_id": "CVE-2026-159548",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "A flaw was found in the OpenShift PTP Operator. When OLMv0 role aggregation is enabled, a user with namespace edit or admin can create or update PTP custom resources that the operator reconciles with\u2026",
+        "published": "2026-12-24T18:19:06.377"
+      },
+      {
+        "cve_id": "CVE-2026-159231",
+        "severity": "HIGH",
+        "base_score": 8.7,
+        "description": "Osmocom libosmo-sigtran before 2.3.0 has an osmo_isup_party_parse stack-based buffer overflow. NOTE: ANT-2026-CGDTNDZ9 was a separate discovery of this issue.",
+        "published": "2026-12-24T06:18:07.257"
+      },
+      {
+        "cve_id": "CVE-2026-159262",
+        "severity": "HIGH",
+        "base_score": 8.7,
+        "description": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured\u2026",
+        "published": "2026-12-24T08:19:33.410"
+      },
+      {
+        "cve_id": "CVE-2026-155579",
+        "severity": "HIGH",
+        "base_score": 8.7,
+        "description": "Joomla Extension - joomcoder.com - Unauthenticated arbitrary file download through Video field in JoomCCK extension 1.0-6.4.8 - The Video field stored unknown keys of the submitted field value, and t\u2026",
+        "published": "2026-12-24T13:18:01.630"
+      },
+      {
+        "cve_id": "CVE-2026-159568",
+        "severity": "HIGH",
+        "base_score": 8.7,
+        "description": "Argo CD from 1.2.0 before 3.4.19, 3.5.x before 3.5.13, and 3.6.x before 3.6.7 contains a stored cross-site scripting vulnerability in the unauthenticated /api/badge endpoint, which inserts Applicatio\u2026",
+        "published": "2026-12-24T21:18:06.773"
+      },
+      {
+        "cve_id": "CVE-2026-102545",
+        "severity": "HIGH",
+        "base_score": 8.6,
+        "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 136 up to but not including 138, a self-hosted esm.sh server configured with private npm registry credentials can\u2026",
+        "published": "2026-12-24T01:18:01.830"
+      },
+      {
+        "cve_id": "CVE-2026-159572",
+        "severity": "HIGH",
+        "base_score": 8.5,
+        "description": "Argo CD 2.4.0 and later 2.x releases, 3.x before 3.3.16, 3.4.x before 3.4.11, 3.5.x before 3.5.5, and 3.6.0-rc1 and 3.6.0-rc2 contain a path traversal in tar extraction because entry paths are checke\u2026",
+        "published": "2026-12-24T21:18:07.510"
+      },
+      {
+        "cve_id": "CVE-2026-159580",
+        "severity": "HIGH",
+        "base_score": 8.5,
+        "description": "Argo CD from 2.8.0 before 2.10.0 fails to enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators. Non-admin users who can manage ApplicationSets ca\u2026",
+        "published": "2026-12-24T21:18:09.010"
       },
       {
         "cve_id": "CVE-2026-159260",
@@ -513,74 +1023,88 @@
         "published": "2026-12-24T09:18:11.200"
       },
       {
-        "cve_id": "CVE-2026-158815",
+        "cve_id": "CVE-2026-154674",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "Telo before 0.18.2 contains a missing authorization vulnerability in the PATCH /api/system/storage/path handler that allows any authenticated user to change the server data directory. Attackers can p\u2026",
-        "published": "2026-12-23T15:18:50.060"
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.27 and prior to version 0.12.4, Verify Connection in the direct tool server\u2026",
+        "published": "2026-12-24T00:19:12.347"
       },
       {
-        "cve_id": "CVE-2026-158884",
+        "cve_id": "CVE-2026-159156",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "Gravitee API Management 4.9.0 before 4.9.38, 4.10.0 before 4.10.34, 4.11.0 before 4.11.31, and 4.12.0 before 4.12.24 contains an authorization bypass vulnerability in the Automation API application i\u2026",
-        "published": "2026-12-23T15:18:55.520"
+        "description": "Aimeos 2023.04.1 before 2026.10.4 contains an insufficient session expiration vulnerability in PasswordController::update() and NewPasswordController::store() that fails to invalidate sessions or San\u2026",
+        "published": "2026-12-24T00:19:21.763"
       },
       {
-        "cve_id": "CVE-2026-158934",
+        "cve_id": "CVE-2026-159434",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "Gravitee API Management 4.8.0 before 4.8.6, 4.9.0 before 4.9.38, 4.10.0 before 4.10.34, 4.11.0 before 4.11.31, and 4.12.0 before 4.12.24 contains an authorization bypass vulnerability in the Automati\u2026",
-        "published": "2026-12-23T17:18:20.720"
+        "description": "OpenClaw mcporter 0.11.0 before 0.20.1 contains an origin validation error in serveHttp() that routes /mcp requests without checking Host or Origin headers or requiring authentication. Attackers can\u2026",
+        "published": "2026-12-24T14:19:39.390"
       },
       {
-        "cve_id": "CVE-2026-120759",
+        "cve_id": "CVE-2026-159033",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "An out-of-bounds read in the h5str_render_bin_output() function in java/src-jni/jni/h5util.c of the Java Native Interface (JNI) library in HDF5 versions 1.10.0 through 2.3.0 allows attackers to cause\u2026",
-        "published": "2026-12-23T20:19:33.197"
+        "description": "In the cases below the driver dropped or cut a connection setting without an error, or wrote a secret into its debug log. A connection that was meant to verify the server could be made without TLS, s\u2026",
+        "published": "2026-12-24T15:18:07.017"
       },
       {
-        "cve_id": "CVE-2026-107673",
+        "cve_id": "CVE-2026-159034",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "IBM Power Systems Firmware FW1120.00 through FW1120.02, FW1110.00 through FW1110.32, FW1060.00 through FW1060.82, and FW950.00 through FW950.H4 is affected by a vulnerability in the IBMi partition bo\u2026",
-        "published": "2026-12-23T21:18:36.893"
+        "description": "In the cases below a row referred to a large object other than the one the application sent, or a large object was read in place of a column's value, while every call reported success. In an applicat\u2026",
+        "published": "2026-12-24T15:18:07.217"
       },
       {
-        "cve_id": "CVE-2026-159040",
+        "cve_id": "CVE-2026-159574",
         "severity": "MEDIUM",
         "base_score": 6.8,
-        "description": "A divide-by-zero and integer underflow in the H5B2__hdr_init() function in src/H5B2hdr.c in HDF5 through 2.3.0 allows attackers to cause a denial of service (process crash or hang) via a crafted HDF5\u2026",
-        "published": "2026-12-23T21:18:43.930"
+        "description": "Argo CD 3.1.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 contains a credential exposure vulnerability that allows unauthenticated attackers to steal stored repository credentials by fo\u2026",
+        "published": "2026-12-24T21:18:07.900"
       },
       {
-        "cve_id": "CVE-2026-159044",
+        "cve_id": "CVE-2026-154673",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "The HDF5 library through 2.3.0 has several metadata-cache deserialization callbacks that decode file-supplied counts, sizes and geometry without bounding them by the length of the buffer being decode\u2026",
-        "published": "2026-12-23T21:18:44.500"
+        "base_score": 6.5,
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.9.0 and prior to version 0.14.0, the calendar event-range handler expands user\u2026",
+        "published": "2026-12-23T23:18:49.873"
       },
       {
-        "cve_id": "CVE-2026-159045",
+        "cve_id": "CVE-2026-154697",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "The HDF5 library through 2.3.0 mishandles several object header messages and the selection data inside them:\n\n\n\n  *  H5O__pline_decode is given the full image length after its read pointer has alread\u2026",
-        "published": "2026-12-23T22:19:19.843"
+        "base_score": 6.5,
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.0 and prior to version 0.12.0, shared-folder updates and subfolder creation\u2026",
+        "published": "2026-12-24T00:19:13.957"
       },
       {
-        "cve_id": "CVE-2026-159087",
+        "cve_id": "CVE-2026-154698",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "The reference decoders in the HDF5 library through 2.3.0 copy file-supplied lengths without checking them against the bytes remaining in the buffer:\n\n\n\n  *  H5R__decode_obj_token copies a token whose\u2026",
-        "published": "2026-12-23T22:19:19.973"
+        "base_score": 6.5,
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.1.124 and prior to version 0.12.5, the retrieval web-page loader and remote-do\u2026",
+        "published": "2026-12-24T00:19:14.130"
       },
       {
-        "cve_id": "CVE-2026-11935",
-        "severity": "LOW",
-        "base_score": 3.8,
-        "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 IBM Security Verify Identity Access contains a format string inje\u2026",
-        "published": "2026-12-23T16:19:38.033"
+        "cve_id": "CVE-2026-154714",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.1 and prior to version 0.13.1, chat search preview generation synchronously\u2026",
+        "published": "2026-12-24T00:19:14.633"
+      },
+      {
+        "cve_id": "CVE-2026-159135",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "one-mcp through 1.0.13 contains an information disclosure vulnerability that allows authenticated non-administrative users to read stored MCP service credentials via the GET /api/mcp_market/installed\u2026",
+        "published": "2026-12-24T00:19:16.917"
+      },
+      {
+        "cve_id": "CVE-2026-159163",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Docspell 0.38.0 through 0.44.0 contains a path traversal vulnerability in ZipImpl.unzipZipFile() that allows authenticated users to write files outside the extraction directory via crafted ZIP entry\u2026",
+        "published": "2026-12-24T00:19:23.120"
       },
       {
         "cve_id": "CVE-2026-154675",
@@ -597,18 +1121,18 @@
         "published": "2026-12-24T01:18:07.880"
       },
       {
-        "cve_id": "CVE-2026-12132",
+        "cve_id": "CVE-2026-159505",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote authenticated attacker to perform\u2026",
-        "published": "2026-12-23T16:19:39.603"
+        "base_score": 3.7,
+        "description": "Teable before 2026-12-08T14-03-22Z.4257 contains an authorization bypass vulnerability in ShareSocketService.validRecordSnapshotPermission() that checks record ids only against the undefined view fil\u2026",
+        "published": "2026-12-24T16:19:05.530"
       },
       {
-        "cve_id": "CVE-2026-158637",
+        "cve_id": "CVE-2026-159557",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "A vulnerability was detected in Xorux LPAR2RRD up to 8.07. This issue affects some unknown processing of the file /lpar2rrd-cgi/hosts.sh?cmd=form. Performing a manipulation of the argument Platform r\u2026",
-        "published": "2026-12-23T21:18:43.237"
+        "base_score": 3.7,
+        "description": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 contains an information disclosure vulnerability in getArtifactByUID in server/artifacts/artifact_server.go, which queries the workflow archi\u2026",
+        "published": "2026-12-24T21:18:04.890"
       },
       {
         "cve_id": "CVE-2026-154692",
@@ -618,18 +1142,11 @@
         "published": "2026-12-24T00:19:13.263"
       },
       {
-        "cve_id": "CVE-2026-12639",
+        "cve_id": "CVE-2026-159509",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "A Regular Expression Denial of Service (ReDoS) vulnerability exists in NLTK version 3.10.0 within the SensevalCorpusReader._fixXML function. The vulnerability arises from a quadratic regular expressi\u2026",
-        "published": "2026-12-23T14:19:20.313"
-      },
-      {
-        "cve_id": "CVE-2026-158802",
-        "severity": "LOW",
-        "base_score": 3.3,
-        "description": "less 669 before 715, when built with stdckdint.h, contains an integer overflow vulnerability in ansi_step2() in line.c that allows attackers to bypass OSC sequence filtering by supplying oversized OS\u2026",
-        "published": "2026-12-23T15:18:47.573"
+        "base_score": 3.5,
+        "description": "qm 0.1.2 before 0.1.15 contains an incorrect authorization vulnerability in isAdminContentRead() that fails to restrict agent-initiated admin reads of GET /v1/admin/scopes. When an org admin asks the\u2026",
+        "published": "2026-12-24T16:19:06.483"
       },
       {
         "cve_id": "CVE-2026-159186",
@@ -644,20 +1161,6 @@
         "base_score": 3.3,
         "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 stores its user truststore at a path relative to the working directory, typically the installation directory, and does not restric\u2026",
         "published": "2026-12-24T08:19:32.170"
-      },
-      {
-        "cve_id": "CVE-2026-158940",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "Gravitee API Management before 4.8.33, 4.9.0 before 4.9.37, 4.10.0 before 4.10.33, 4.11.0 before 4.11.30, and 4.12.0 before 4.12.23 contains a missing authorization vulnerability in SubscriptionsReso\u2026",
-        "published": "2026-12-23T17:18:22.007"
-      },
-      {
-        "cve_id": "CVE-2026-159122",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "A missing authorization check in the monitoring interface of Ops Manager lets an authenticated user with any role in one project, including read-only, read stored monitoring data that belongs to a di\u2026",
-        "published": "2026-12-23T22:19:20.793"
       },
       {
         "cve_id": "CVE-2026-154696",
@@ -679,10 +1182,121 @@
         "base_score": 3.1,
         "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.0 performs a JNDI LDAP lookup, with referral following enabled, to the address given in the CRL distribution point of a code-signing\u2026",
         "published": "2026-12-24T08:19:31.100"
+      },
+      {
+        "cve_id": "CVE-2026-159549",
+        "severity": "LOW",
+        "base_score": 3.1,
+        "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, mod_sftp's SCP download (send_data() in contrib/mod_sftp/scp.c) loops forever when the file being sent is truncated during the transfer: the\u2026",
+        "published": "2026-12-24T17:18:06.817"
+      },
+      {
+        "cve_id": "CVE-2026-159600",
+        "severity": "LOW",
+        "base_score": 3.1,
+        "description": "A missing authorization check in the Ops Manager Performance Advisor component may allow an authenticated user with read-only access to one project to view stored Performance Advisor results that bel\u2026",
+        "published": "2026-12-24T20:19:31.063"
+      },
+      {
+        "cve_id": "CVE-2026-159265",
+        "severity": "LOW",
+        "base_score": 2.7,
+        "description": "A vulnerability was detected in grommunio admin-api up to 1.20. This affects the function fromdict of the file orm/users.py of the component User Update Endpoint. Performing a manipulation results in\u2026",
+        "published": "2026-12-24T13:18:01.760"
+      },
+      {
+        "cve_id": "CVE-2026-159439",
+        "severity": "LOW",
+        "base_score": 2.7,
+        "description": "Group-Office 26.0.x before 26.0.52 contains a server-side request forgery vulnerability in Service::discover() that allows authenticated administrators to make the server request internal addresses b\u2026",
+        "published": "2026-12-24T14:19:40.347"
       }
     ],
-    "last_7d_count": 4805,
-    "baseline_7d": 4991.0
+    "last_7d_count": 4193,
+    "baseline_7d": 4997.5
+  },
+  "isc": {
+    "date": "2026-12-23",
+    "ports": [
+      {
+        "port": 443,
+        "records": 1576384,
+        "sources": 14373
+      },
+      {
+        "port": 80,
+        "records": 685755,
+        "sources": 14533
+      },
+      {
+        "port": 23,
+        "records": 622728,
+        "sources": 9993
+      },
+      {
+        "port": 22,
+        "records": 472398,
+        "sources": 11510
+      },
+      {
+        "port": 2222,
+        "records": 289854,
+        "sources": 9607
+      },
+      {
+        "port": 2323,
+        "records": 155090,
+        "sources": 1382
+      },
+      {
+        "port": 16767,
+        "records": 144164,
+        "sources": 4021
+      },
+      {
+        "port": 7680,
+        "records": 125244,
+        "sources": 2606
+      },
+      {
+        "port": 8080,
+        "records": 108234,
+        "sources": 7212
+      },
+      {
+        "port": 137,
+        "records": 103313,
+        "sources": 876
+      }
+    ]
+  },
+  "feodo": {
+    "server_count": 5,
+    "online_count": 1,
+    "countries": [
+      {
+        "code": "US",
+        "count": 3
+      },
+      {
+        "code": "GB",
+        "count": 1
+      },
+      {
+        "code": "JP",
+        "count": 1
+      }
+    ],
+    "malware": [
+      {
+        "name": "QakBot",
+        "count": 4
+      },
+      {
+        "name": "Emotet",
+        "count": 1
+      }
+    ]
   },
   "abuseipdb": null,
   "urlhaus": null,
