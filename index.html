@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <title>GASI | Global Attack Surface Index</title>
-  <meta name="description" content="Which vulnerabilities are being exploited now, and how today compares with a normal month. Built from CISA KEV, NIST NVD, AbuseIPDB, URLhaus and AlienVault OTX.">
+  <meta name="description" content="Which vulnerabilities are being exploited now, where attack traffic comes from, and how today compares with a normal month.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cpath d='M3 13V9h2v4zM7 13V6h2v7zM11 13V3h2v10z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -15,112 +15,131 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top wrap">
+  <header class="top glass"><div class="wrap">
     <h1><span class="mark">GASI</span> <span class="full">Global Attack Surface Index</span></h1>
-    <p id="updated" class="mono" role="status">Loading data</p>
-  </header>
+    <a id="health" class="mono" href="#status" hidden></a>
+  </div></header>
 
-  <main id="main" class="wrap">
-    <noscript><p class="notice">This page needs JavaScript to show the data. The raw file is <a href="daily_threat_data.json">daily_threat_data.json</a>.</p></noscript>
-    <p id="notice" class="notice" hidden></p>
+  <main id="main" class="wrap grid">
+    <noscript><p class="notice w12">This page needs JavaScript to show the data. The raw file is <a href="daily_threat_data.json">daily_threat_data.json</a>.</p></noscript>
+    <p id="notice" class="notice w12" hidden></p>
 
-    <section class="hero" aria-labelledby="score-h">
-      <div class="score" data-skeleton>
-        <h2 id="score-h">Threat score</h2>
-        <p id="big" class="big" hidden><span id="score">–</span><span class="of">/ 10</span></p>
-        <p id="level" class="level"></p>
-        <div id="scale" class="scale" aria-hidden="true" hidden><i id="marker"></i><span>0</span><span>5 normal</span><span>10</span></div>
-      </div>
-      <div class="trend">
-        <h2 id="trend-h">Newly exploited vulnerabilities per 30 days</h2>
-        <p id="headline" class="headline"></p>
-        <ol id="chart" class="chart" aria-labelledby="trend-h" data-skeleton></ol>
-        <p id="chart-note" class="note"></p>
-      </div>
+    <section class="tile w5 score" aria-labelledby="score-h" data-skeleton>
+      <h2 id="score-h">Threat score</h2>
+      <p id="big" class="big" hidden><span id="score">–</span><span class="of">/ 10</span></p>
+      <p id="level" class="level"></p>
+      <div id="scale" class="scale" aria-hidden="true" hidden><i id="marker"></i><span>0</span><span>5 normal</span><span>10</span></div>
+      <p id="updated" class="note" role="status">Loading data</p>
     </section>
 
-    <section aria-labelledby="trends-h">
+    <section class="tile w7 trend" aria-labelledby="trend-h">
+      <h2 id="trend-h">Newly exploited vulnerabilities per 30 days</h2>
+      <p id="headline" class="headline"></p>
+      <ol id="chart" class="chart" aria-labelledby="trend-h" data-skeleton></ol>
+      <p id="chart-note" class="note"></p>
+    </section>
+
+    <section class="tile w12 world" aria-labelledby="map-h">
+      <div class="world-text">
+        <h2 id="map-h">Where attack traffic comes from</h2>
+        <p class="headline small">This shows where the machines are, not who is behind them. Many are hijacked or rented.</p>
+        <ol id="origins" class="bars" aria-labelledby="map-h" data-skeleton></ol>
+        <details id="others" class="others" hidden>
+          <summary id="others-label"></summary>
+          <ul id="others-list" class="list"></ul>
+        </details>
+      </div>
+      <div class="world-map">
+        <div id="map" class="map" data-skeleton></div>
+        <div id="legend" class="legend" hidden>
+          <p id="readout" class="readout" aria-hidden="true"></p>
+          <div class="ramp"><i></i><p class="ends"><span>1</span><span id="mid"></span><span id="max"></span></p><p class="note">Networks, logarithmic scale</p></div>
+        </div>
+      </div>
+      <p id="origins-note" class="note world-note"></p>
+    </section>
+
+    <section class="w12" aria-labelledby="trends-h">
       <div class="head"><h2 id="trends-h">Day by day</h2><p id="trends-note" class="note"></p></div>
       <ul id="trends" class="trends" data-skeleton></ul>
     </section>
 
-    <section class="pair">
-      <div>
-        <h2 id="ports-h">What is being probed</h2>
-        <p id="ports-note" class="note"></p>
-        <ol id="ports" class="bars" aria-labelledby="ports-h" data-skeleton></ol>
-      </div>
-      <div>
-        <h2 id="vendors-h">Whose products are being exploited</h2>
-        <p id="vendors-note" class="note"></p>
-        <ol id="vendors" class="bars" aria-labelledby="vendors-h" data-skeleton></ol>
-      </div>
+    <section class="tile w6" aria-labelledby="ports-h">
+      <h2 id="ports-h">What is being probed</h2>
+      <p id="ports-note" class="note"></p>
+      <ol id="ports" class="bars" aria-labelledby="ports-h" data-skeleton></ol>
+    </section>
+    <section class="tile w6" aria-labelledby="vendors-h">
+      <h2 id="vendors-h">Whose products are being exploited</h2>
+      <p id="vendors-note" class="note"></p>
+      <ol id="vendors" class="bars" aria-labelledby="vendors-h" data-skeleton></ol>
     </section>
 
-    <section aria-labelledby="sources-h">
-      <h2 id="sources-h">Sources</h2>
-      <ul id="sources" class="sources" data-skeleton></ul>
-    </section>
-
-    <search class="find">
-      <label for="find">Search both lists</label>
-      <input id="find" type="search" placeholder="Vendor, product or CVE" autocomplete="off" spellcheck="false">
-    </search>
-
-    <section aria-labelledby="kev-h">
-      <div class="head"><h2 id="kev-h">Exploited now</h2><p id="kev-note" class="note" role="status"></p></div>
-      <ol id="kev" class="rows" data-skeleton></ol>
-    </section>
-
-    <section aria-labelledby="nvd-h">
-      <div class="head"><h2 id="nvd-h">New CVEs, last 24 hours</h2><p id="nvd-note" class="note"></p></div>
-      <dl id="nvd-stats" class="stats"></dl>
-      <fieldset id="filter" class="filter" hidden>
-        <legend>Show severity</legend>
-        <i id="pill" class="pill"></i>
-        <label><input type="radio" name="severity" value="CRITICAL" checked><span>Critical</span></label>
-        <label><input type="radio" name="severity" value="HIGH"><span>High</span></label>
-        <label><input type="radio" name="severity" value="MEDIUM"><span>Medium</span></label>
-        <label><input type="radio" name="severity" value="LOW"><span>Low</span></label>
-      </fieldset>
-      <p id="nvd-shown" class="note" role="status"></p>
-      <ol id="nvd" class="rows" data-skeleton></ol>
-    </section>
-
-    <div class="panels">
-      <section aria-labelledby="urls-h">
-        <h2 id="urls-h">Malware URLs, last 24 hours</h2>
-        <div id="urls" data-skeleton></div>
+    <div class="w12 lists">
+      <search class="find">
+        <input id="find" type="search" placeholder="Search both lists" autocomplete="off" spellcheck="false">
+        <label for="find">Vendor, product or CVE</label>
+      </search>
+      <section class="tile w6" aria-labelledby="kev-h">
+        <h2 id="kev-h">Exploited now</h2>
+        <p id="kev-note" class="note" role="status"></p>
+        <ol id="kev" class="rows" data-skeleton></ol>
+        <button id="kev-more" class="more" type="button" hidden></button>
       </section>
-      <section aria-labelledby="otx-h">
-        <h2 id="otx-h">Threat reports, last 24 hours</h2>
-        <div id="otx" data-skeleton></div>
-      </section>
-      <section aria-labelledby="ips-h">
-        <h2 id="ips-h">Most reported IPs</h2>
-        <div id="ips" data-skeleton></div>
-      </section>
-      <section aria-labelledby="bots-h">
-        <h2 id="bots-h">Botnet control servers</h2>
-        <div id="bots" data-skeleton></div>
+      <section class="tile w6" aria-labelledby="nvd-h">
+        <h2 id="nvd-h">New CVEs, last 24 hours</h2>
+        <p id="nvd-note" class="note"></p>
+        <dl id="nvd-stats" class="stats"></dl>
+        <fieldset id="filter" class="filter" hidden>
+          <legend>Show severity</legend>
+          <i id="pill" class="pill"></i>
+          <label><input type="radio" name="severity" value="CRITICAL" checked><span>Critical</span></label>
+          <label><input type="radio" name="severity" value="HIGH"><span>High</span></label>
+          <label><input type="radio" name="severity" value="MEDIUM"><span>Medium</span></label>
+          <label><input type="radio" name="severity" value="LOW"><span>Low</span></label>
+        </fieldset>
+        <p id="nvd-shown" class="note" role="status"></p>
+        <ol id="nvd" class="rows" data-skeleton></ol>
+        <button id="nvd-more" class="more" type="button" hidden></button>
       </section>
     </div>
 
-    <section class="method" aria-labelledby="method-h">
+    <section class="tile w4" aria-labelledby="bots-h">
+      <h2 id="bots-h">Botnet control servers</h2>
+      <div id="bots" data-skeleton></div>
+    </section>
+    <section class="tile w4" aria-labelledby="urls-h">
+      <h2 id="urls-h">Malware URLs, last 24 hours</h2>
+      <div id="urls" data-skeleton></div>
+    </section>
+    <section class="tile w4" aria-labelledby="otx-h">
+      <h2 id="otx-h">Threat reports, last 24 hours</h2>
+      <div id="otx" data-skeleton></div>
+    </section>
+
+    <section id="status" class="tile w5" aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources</h2>
+      <ul id="sources" class="sources" data-skeleton></ul>
+    </section>
+    <section class="tile w7 method" aria-labelledby="method-h">
       <h2 id="method-h">How the score works</h2>
-      <div>
-        <p>The score compares current activity with its own recent average. 5 is normal. 10 is double the average or more. 0 is no activity.</p>
-        <dl id="inputs" class="inputs"></dl>
-        <p>70% is exploitation: vulnerabilities added to the CISA KEV catalogue in the last 30 days, against the average of the previous twelve 30-day periods. 30% is disclosure: CVEs published in the last 7 days, against the weekly average of the 4 weeks before. The weights are a judgement: proven exploitation matters more than volume.</p>
-        <p>The other panels are shown but not scored. Their feeds are capped, small or depend on account settings, so they have no fair baseline. If either scored input is missing, there is no score.</p>
-        <p>This is a measure of activity, not of the risk to any one organisation.</p>
-      </div>
+      <p>The score compares current activity with its own recent average. 5 is normal. 10 is double the average or more. 0 is no activity.</p>
+      <dl id="inputs" class="inputs"></dl>
+      <p>70% is exploitation: vulnerabilities added to the CISA KEV catalogue in the last 30 days, against the average of the previous twelve 30-day periods. 30% is disclosure: CVEs published in the last 7 days, against the weekly average of the 4 weeks before. The weights are a judgement: proven exploitation matters more than volume.</p>
+      <p>The other panels are shown but not scored. Their feeds are capped, small or depend on account settings, so they have no fair baseline. If either scored input is missing, there is no score.</p>
+      <p>This is a measure of activity, not of the risk to any one organisation.</p>
     </section>
   </main>
 
+  <div id="country" class="country glass" popover role="dialog" aria-labelledby="country-name" tabindex="-1">
+    <button id="country-close" type="button" popovertarget="country" popovertargetaction="hide" aria-label="Close">×</button>
+    <h3 id="country-name"></h3>
+    <div id="country-body"></div>
+  </div>
+
   <footer class="wrap">
-    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://www.abuseipdb.com/">AbuseIPDB</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://feodotracker.abuse.ch/">Feodo Tracker</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
-    <p>Port data from the <a href="https://isc.sans.edu/">SANS Internet Storm Center</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, reduced here to a daily top ten.</p>
+    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://feodotracker.abuse.ch/">Feodo Tracker</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+    <p>Port and attack source data from the <a href="https://isc.sans.edu/">SANS Internet Storm Center</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, reduced here to a daily top ten and country totals. <a href="https://db-ip.com">IP Geolocation by DB-IP</a>. Map outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
     <p><a href="daily_threat_data.json">Raw data</a> <a href="history.json">Daily history</a> <a href="https://github.com/wilfgrainger/gasi-dashboard">Source code</a></p>
   </footer>
 </body>

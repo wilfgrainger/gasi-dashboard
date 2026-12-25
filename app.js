@@ -1,16 +1,16 @@
 'use strict';
 
 const DAY = 864e5;
-const LISTED = 20;
+const LISTED = { kev: 6, nvd: 5 };
 const MIN_TREND_DAYS = 7;
 const SOURCES = {
   cisa_kev: 'CISA KEV',
   nvd: 'NIST NVD',
-  isc: 'SANS ISC',
+  isc: 'SANS ISC ports',
+  origins: 'SANS ISC attack sources, DB-IP',
   feodo: 'Feodo Tracker',
   urlhaus: 'URLhaus',
   otx: 'AlienVault OTX',
-  abuseipdb: 'AbuseIPDB',
 };
 const STATUS = { ok: 'OK', stale: 'Stale', failed: 'Failed', no_key: 'No key', unknown: 'Not yet fetched' };
 // What normally uses each port. The probes themselves may be after something else.
@@ -31,7 +31,7 @@ const num = n => (typeof n === 'number' && isFinite(n) ? n.toLocaleString('en-GB
 const time = iso => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC' : 'never');
 const dayMonth = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const defang = s => String(s ?? '').replace(/http(s?):\/\//gi, 'hxxp$1://').replace(/\.(?=\w)/g, '[.]');
-const isCountry = code => /^[A-Z]{2}$/.test(code);
+const countryName = code => (/^[A-Z]{2}$/.test(code) ? countries.of(code) : 'Unknown country');
 
 // Feed text only ever enters the page here, as text nodes.
 function el(tag, className, ...children) {
@@ -45,7 +45,12 @@ function el(tag, className, ...children) {
 function fill(id, ...children) {
   const node = $(id);
   node.replaceChildren(...children.map(c => c ?? ''));
+  arrive(node);
+}
+
+function arrive(node) {
   node.classList.add('arrive');
+  node.addEventListener('animationend', () => node.classList.remove('arrive'), { once: true });
 }
 
 function cveLink(id) {
@@ -127,6 +132,12 @@ function renderScore({ threat_score: score, sources, cisa_kev: kev }) {
   $('chart-note').textContent = `Thirteen 30-day periods, oldest first, current in white. ${staleNote(sources.cisa_kev)}`;
 }
 
+function svgNode(tag, attributes) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+  return node;
+}
+
 // A line through the recorded days. Days without a reading are left as gaps.
 function sparkline(points, label) {
   const values = points.map(p => p.value);
@@ -142,16 +153,11 @@ function sparkline(points, label) {
     const xy = `${((at - first) / span * 100).toFixed(2)} ${(38 - (p.value - low) / range * 36).toFixed(2)}`;
     return move === 'M' ? `M${xy}l0 0` : `L${xy}`;
   }).join('');
-  const make = (tag, attributes) => {
-    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
-    return node;
-  };
-  const svg = make('svg', {
+  const svg = svgNode('svg', {
     class: 'spark', viewBox: '0 0 100 40', preserveAspectRatio: 'none', role: 'img',
     'aria-label': `${label}: ${num(values[0])} to ${num(values.at(-1))}, lowest ${num(low)}, highest ${num(low + (values.some(v => v !== low) ? range : 0))}`,
   });
-  svg.append(make('path', { d }));
+  svg.append(svgNode('path', { d }));
   return svg;
 }
 
@@ -172,14 +178,171 @@ function renderTrends(history) {
       item.append(sparkline(points, label),
         el('p', 'ends', el('span', '', dayMonth(points[0].date)), el('span', '', dayMonth(points.at(-1).date))));
     }
+    follow(item);
     return item;
   }));
+}
+
+// A slight tilt and sheen that follow a mouse; CSS ignores both on touch and under reduced motion.
+function follow(tile) {
+  tile.addEventListener('pointermove', event => {
+    const box = tile.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    tile.style.setProperty('--px', x * 100 + '%');
+    tile.style.setProperty('--py', y * 100 + '%');
+    tile.style.setProperty('--rx', (0.5 - y) * 2.8 + 'deg');
+    tile.style.setProperty('--ry', (x - 0.5) * 2.8 + 'deg');
+  });
+  tile.addEventListener('pointerleave', () => {
+    tile.style.setProperty('--rx', '0deg');
+    tile.style.setProperty('--ry', '0deg');
+  });
 }
 
 function barRow(label, value, share, trend) {
   const bar = el('i');
   bar.style.width = Math.min(100, share * 100) + '%';
   return el('li', '', el('span', '', ...label), trend, el('span', 'num', value), el('div', 'bar', bar));
+}
+
+// Opens the country panel growing from a point in the viewport. The popover itself handles Escape,
+// outside clicks and returning focus.
+let openAtPress = null;
+document.addEventListener('pointerdown', () => {
+  openAtPress = $('country').matches(':popover-open') ? $('country').dataset.code : null;
+}, true);
+
+function openCountry(trigger, code, x, y, ...content) {
+  const panel = $('country');
+  const again = openAtPress === code;
+  openAtPress = null;
+  if (again) return trigger.focus({ preventScroll: true });
+  panel.dataset.code = code;
+  $('country-name').textContent = countryName(code);
+  $('country-body').replaceChildren(...content);
+  panel.showPopover();
+  const { offsetWidth: width, offsetHeight: height } = panel;
+  const { clientWidth, clientHeight } = document.documentElement;
+  const header = document.querySelector('.top').offsetHeight;
+  const inside = (value, low, high) => Math.max(low, Math.min(high, value));
+  const left = inside(x - width / 2, 8, clientWidth - width - 8);
+  const below = y + 12 + height < clientHeight - 8;
+  const top = inside(below ? y + 12 : y - 12 - height, header + 8, Math.max(header + 8, clientHeight - height - 8));
+  panel.style.left = left + scrollX + 'px';
+  panel.style.top = top + scrollY + 'px';
+  panel.style.transformOrigin = `${x - left}px ${y - top}px`;
+  panel.focus({ preventScroll: true });
+}
+
+function renderOrigins(origins, source, world, history) {
+  if (!world) $('map').append(el('p', 'note', 'The map outlines could not be loaded. The list has the same figures.'));
+  if (!origins) {
+    fill('origins', el('li', '', why(source)));
+    if (world) fill('map', drawMap(world, new Map()));
+    return;
+  }
+  const { network_count: total, countries: list } = origins;
+  const max = list[0].count;
+  const unit = n => (n === 1 ? 'network' : 'networks');
+  const share = n => (n / total < 0.001 ? 'under 0.1%' : (n / total * 100).toFixed(1) + '%');
+  $('origins-note').textContent = `${num(total)} networks, from the 10,000 most active attacking addresses in the SANS ISC 30-day summary that were seen between ${dayMonth(origins.since)} and ${time(source.last_success)}. `
+    + 'This is one volunteer sensor network, not all attacks. Each block of 256 addresses counts once, so one scanning company cannot swamp a country. Research scanners are still included. '
+    + `Countries are estimates from DB-IP${origins.unmatched_count ? `; ${num(origins.unmatched_count)} had no match` : ''}. ${staleNote(source)}`;
+
+  const detail = code => {
+    const rank = list.findIndex(c => c.code === code);
+    const points = (history ?? []).filter(d => d.origins).map(d => ({ date: d.date, value: d.origins[code] ?? 0 }));
+    return [el('p', 'count', num(list[rank].count)),
+      el('p', 'note', `${unit(list[rank].count)}, ${share(list[rank].count)} of ${num(total)}. Rank ${rank + 1} of ${list.length}.`),
+      points.length >= MIN_TREND_DAYS ? sparkline(points, `${countryName(code)} networks per day`)
+        : el('p', 'note', `${points.length} of ${MIN_TREND_DAYS} days recorded; the trend line starts at ${MIN_TREND_DAYS}.`),
+      el('p', 'note', 'Where the machines are, not who runs them.')];
+  };
+  // Keyboard clicks have no position, so those open from the element itself.
+  const pick = code => {
+    const button = el('button', 'pick', countryName(code));
+    button.type = 'button';
+    button.ariaHasPopup = 'dialog';
+    button.addEventListener('click', event => {
+      const box = button.getBoundingClientRect();
+      const mouse = event.detail > 0;
+      openCountry(button, code, mouse ? event.clientX : box.left + 24, mouse ? event.clientY : box.bottom - 4, ...detail(code));
+    });
+    return button;
+  };
+  const rows = new Map();
+  fill('origins', ...list.slice(0, 10).map(c => {
+    const row = barRow([pick(c.code)], `${num(c.count)} (${share(c.count)})`, c.count / max);
+    rows.set(c.code, row);
+    return row;
+  }));
+  const others = list.slice(10);
+  $('others').hidden = !others.length;
+  $('others-label').textContent = `${others.length} more countries`;
+  $('others-list').append(...others.map(c => el('li', '', el('span', '', pick(c.code)), el('span', 'num', `${num(c.count)} (${share(c.count)})`))));
+  if (!world) return;
+
+  const shapes = new Map();
+  const labels = new Map([...world.shapes.map(([code, , x, y]) => [code, x, y]), ...world.dots].map(([code, x, y]) => [code, [x, y]]));
+  let current;
+  const choose = code => {
+    for (const node of [shapes.get(current), rows.get(current)]) node?.classList.remove('on');
+    current = code;
+    for (const node of [shapes.get(code), rows.get(code)]) node?.classList.add('on');
+    const c = list.find(x => x.code === code);
+    $('readout').replaceChildren(countryName(code), el('span', 'num', `${num(c.count)} ${unit(c.count)}, ${share(c.count)}`));
+  };
+  fill('map', drawMap(world, shapes, list, max));
+  // One tab stop; arrow keys then move between countries in rank order.
+  const order = list.map(c => c.code).filter(code => shapes.has(code));
+  order.forEach((code, i) => {
+    const node = shapes.get(code);
+    const c = list.find(x => x.code === code);
+    for (const [k, v] of Object.entries({ role: 'button', 'aria-haspopup': 'dialog', tabindex: i ? -1 : 0, 'aria-label': `${countryName(code)}: ${num(c.count)} ${unit(c.count)}, ${share(c.count)}` })) node.setAttribute(k, v);
+    node.style.animationDelay = i * 30 + 'ms';
+    node.addEventListener('pointerenter', () => choose(code));
+    node.addEventListener('focus', () => choose(code));
+    node.addEventListener('click', event => openCountry(node, code, event.clientX, event.clientY, ...detail(code)));
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        const { x, y } = new DOMPoint(...labels.get(code)).matrixTransform(node.getScreenCTM());
+        return openCountry(node, code, x, y, ...detail(code));
+      }
+      const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: order.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = shapes.get(order[Math.min(order.length - 1, Math.max(0, next))]);
+      node.setAttribute('tabindex', -1);
+      target.setAttribute('tabindex', 0);
+      target.focus();
+    });
+  });
+  for (const [code, row] of rows) if (shapes.has(code)) row.addEventListener('pointerenter', () => choose(code));
+  $('mid').textContent = num(Math.round(Math.sqrt(max)));
+  $('max').textContent = num(max);
+  $('legend').hidden = false;
+  if (order.length) choose(order[0]);
+}
+
+// Draws every outline and records the ones with a count in shapes.
+function drawMap({ box, shapes: outlines, dots }, shapes, list = [], max = 1) {
+  const counts = new Map(list.map(c => [c.code, c.count]));
+  const svg = svgNode('svg', { viewBox: box.join(' '), role: 'group', 'aria-label': list.length ? 'World map. Arrow keys move between countries, highest count first. Enter opens details.' : 'World map, no data yet' });
+  const add = (code, node) => {
+    svg.append(node);
+    const count = counts.get(code);
+    if (!count) return;
+    const level = max > 1 ? Math.log(count) / Math.log(max) : 1;
+    const grey = Math.round(64 + 191 * level);
+    node.classList.add('lit');
+    node.style.fill = `rgb(${grey} ${grey} ${grey})`;
+    shapes.set(code, node);
+  };
+  for (const [code, d] of outlines) add(code, svgNode('path', { d, class: 'land' }));
+  for (const [code, cx, cy] of dots) if (counts.has(code)) add(code, svgNode('circle', { cx, cy, r: 9, class: 'land' }));
+  return svg;
 }
 
 function renderPorts(isc, source, history) {
@@ -209,7 +372,7 @@ function renderSources(sources) {
   fill('sources', ...Object.entries(SOURCES).map(([key, name]) => {
     const s = sources[key];
     return el('li', '', el('b', '', name), el('span', 'state ' + s.status, STATUS[s.status]),
-      el('p', 'note', s.status === 'unknown' ? 'Arrives with the next data update' : `Last success: ${time(s.last_success)}`),
+      el('p', 'note', s.status === 'unknown' ? 'Arrives with the next data update' : s.status === 'no_key' ? '' : `Last success: ${time(s.last_success)}`),
       el('p', 'note', s.error));
   }));
 }
@@ -219,9 +382,10 @@ const matches = (q, ...fields) => fields.join(' ').toLowerCase().includes(q);
 
 function renderKev(kev, source) {
   if (!kev) return fill('kev', el('li', '', why(source)));
+  let all = false;
   const show = () => {
     const q = query();
-    const found = q ? kev.recent.filter(v => matches(q, v.cve_id, v.name, v.vendor, v.product)) : kev.recent.slice(0, LISTED);
+    const found = q || all ? kev.recent.filter(v => matches(q, v.cve_id, v.name, v.vendor, v.product)) : kev.recent.slice(0, LISTED.kev);
     $('kev-note').textContent = (q
       ? `${found.length} of ${kev.recent.length} match.`
       : `Latest ${found.length} of ${num(kev.recent_30d_count)} added in 30 days. ${num(kev.total_catalog_count)} in the catalogue.`)
@@ -232,9 +396,12 @@ function renderKev(kev, source) {
       name.append(el('div', 'meta', `${v.vendor}, ${v.product}`));
       return el('li', '', cveLink(v.cve_id), name, el('div', 'meta end', `Added ${v.date_added}`, el('br'), `US fix deadline ${v.due_date}`));
     }));
+    $('kev-more').hidden = Boolean(q) || kev.recent.length <= LISTED.kev;
+    $('kev-more').textContent = all ? 'Show fewer' : `Show all ${kev.recent.length}`;
   };
+  $('kev-more').addEventListener('click', () => { all = !all; show(); });
   $('find').addEventListener('input', show);
-  $('kev').classList.add('arrive');
+  arrive($('kev'));
   show();
 }
 
@@ -245,6 +412,7 @@ function renderNvd(nvd, source) {
   const stat = (label, value, className) => el('div', '', el('dt', '', label), el('dd', className, counted(value)));
   $('nvd-stats').append(stat('Published', nvd.total), stat('Critical', counts.CRITICAL, 'critical'), stat('High', counts.HIGH),
     stat('Medium', counts.MEDIUM), stat('Low', counts.LOW), stat('Not yet rated', nvd.unrated_count));
+  let all = false;
   const radios = [...document.querySelectorAll('[name=severity]')];
   const show = () => {
     const q = query();
@@ -253,7 +421,10 @@ function renderNvd(nvd, source) {
     const label = severity.toLowerCase();
     $('pill').style.transform = `translateX(${picked * 100}%)`;
     const found = nvd.cves.filter(c => matches(q, c.cve_id, c.description));
-    const cves = found.filter(c => c.severity === severity);
+    const inSeverity = found.filter(c => c.severity === severity);
+    const cves = q || all ? inSeverity : inSeverity.slice(0, LISTED.nvd);
+    $('nvd-more').hidden = Boolean(q) || inSeverity.length <= LISTED.nvd;
+    $('nvd-more').textContent = all ? 'Show fewer' : `Show top ${inSeverity.length}`;
     $('nvd-shown').textContent = q
       ? `${cves.length} listed ${label} CVEs match, ${found.length - cves.length} in other severities. Up to 15 are listed per severity.`
       : `Showing ${cves.length} of ${num(counts[severity])} ${label} CVEs, highest score first.`;
@@ -261,9 +432,10 @@ function renderNvd(nvd, source) {
       el('div', 'meta end', el('span', severity === 'CRITICAL' ? 'critical' : '', `${label[0].toUpperCase()}${label.slice(1)} ${num(c.base_score)}`)))));
   };
   $('filter').hidden = false;
+  $('nvd-more').addEventListener('click', () => { all = !all; show(); });
   $('filter').addEventListener('change', show);
   $('find').addEventListener('input', show);
-  $('nvd').classList.add('arrive');
+  arrive($('nvd'));
   show();
 }
 
@@ -275,7 +447,7 @@ function renderPanel(id, data, source, view) {
     el('ul', 'list', ...items.map(([left, right]) => el('li', '', el('span', '', left), el('span', 'num', right)))));
 }
 
-function render([data, history]) {
+function render([data, history, world]) {
   if (data.schema !== 2) throw new Error('Unknown data format');
   const now = Date.now();
   const sources = {};
@@ -287,7 +459,12 @@ function render([data, history]) {
   $('updated').textContent = `Updated ${time(data.generated_at)}`;
   if (!(now - Date.parse(data.generated_at) < DAY)) notify('This data is more than 24 hours old. The updater may have stopped.');
 
+  const good = Object.values(sources).filter(s => s.status === 'ok').length;
+  $('health').textContent = `${good} of ${Object.keys(sources).length} sources OK`;
+  $('health').hidden = false;
+
   renderScore({ ...data, sources });
+  renderOrigins(data.origins, sources.origins, world, history);
   renderTrends(history);
   renderPorts(data.isc, sources.isc, history);
   renderVendors(data.cisa_kev, sources.cisa_kev);
@@ -305,15 +482,10 @@ function render([data, history]) {
     note: 'Reports updated by the authors this account follows. Right: indicators.',
     items: d.pulses.map(p => [defang(p.name), num(p.indicator_count)]),
   }));
-  renderPanel('ips', data.abuseipdb, sources.abuseipdb, d => ({
-    count: d.ips.length,
-    note: 'Top of the AbuseIPDB blacklist. Right: country and confidence.',
-    items: d.ips.map(i => [el('span', 'id', defang(i.ip)), `${isCountry(i.country) ? i.country : '??'} ${num(i.confidence)}%`]),
-  }));
   renderPanel('bots', data.feodo, sources.feodo, d => ({
     count: d.server_count,
     note: `The whole Feodo Tracker list, ${num(d.online_count)} online now. Too few to rank countries. The country is where the server is hosted, not who runs it.`,
-    items: d.countries.map(c => [isCountry(c.code) ? countries.of(c.code) : 'Unknown country', num(c.count)]),
+    items: d.countries.map(c => [countryName(c.code), num(c.count)]),
   }));
 }
 
@@ -324,10 +496,8 @@ function notify(text) {
 
 const load = file => fetch(file, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(`${file}: HTTP ${r.status}`))));
 
-for (const host of document.querySelectorAll('[data-skeleton]')) {
-  host.append(el(/^[OU]L$/.test(host.tagName) ? 'li' : 'div', 'skeleton'));
-}
-Promise.all([load('daily_threat_data.json'), load('history.json').catch(() => null)])
+const optional = file => load(file).catch(() => null);
+Promise.all([load('daily_threat_data.json'), optional('history.json'), optional('world.json')])
   .then(render)
   .catch(error => {
     console.error(error);
@@ -335,6 +505,6 @@ Promise.all([load('daily_threat_data.json'), load('history.json').catch(() => nu
     notify('The data could not be loaded or read. Nothing below is current. Try reloading the page.');
   })
   .finally(() => {
-    document.querySelectorAll('.skeleton').forEach(s => s.remove());
-    document.querySelectorAll('main > section').forEach(s => seen.observe(s));
+    document.querySelectorAll('[data-skeleton]').forEach(s => s.removeAttribute('data-skeleton'));
+    document.querySelectorAll('main section').forEach(s => seen.observe(s));
   });
