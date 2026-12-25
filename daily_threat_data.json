@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T22:57:23.115416+00:00",
+  "generated_at": "2026-12-25T04:28:54.890569+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-24T22:57:23.115416+00:00",
+      "last_success": "2026-12-25T04:28:54.890569+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-24T22:57:23.115416+00:00",
+      "last_success": "2026-12-25T04:28:54.890569+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-24T22:57:23.115416+00:00",
+      "last_success": "2026-12-25T04:28:54.890569+00:00",
+      "error": null
+    },
+    "origins": {
+      "status": "ok",
+      "last_success": "2026-12-25T04:28:54.890569+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-24T22:57:23.115416+00:00",
+      "last_success": "2026-12-25T04:28:54.890569+00:00",
       "error": null
-    },
-    "abuseipdb": {
-      "status": "no_key",
-      "last_success": null,
-      "error": "ABUSEIPDB_KEY is not set"
     },
     "urlhaus": {
       "status": "no_key",
@@ -39,49 +39,49 @@
     }
   },
   "threat_score": {
-    "score": 8.3,
+    "score": 8.2,
     "level": "Well above normal",
     "inputs": [
       {
         "source": "cisa_kev",
-        "current": 72,
-        "baseline": 27.6,
+        "current": 62,
+        "baseline": 28.4,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 4193,
-        "baseline": 4997.5,
+        "current": 4137,
+        "baseline": 5016.5,
         "weight": 0.3,
-        "score": 4.2
+        "score": 4.1
       }
     ]
   },
   "cisa_kev": {
     "total_catalog_count": 1867,
-    "recent_30d_count": 72,
+    "recent_30d_count": 62,
     "windows_30d": [
       20,
-      16,
-      29,
-      25,
-      31,
-      21,
-      23,
+      17,
+      28,
       26,
-      27,
-      44,
       30,
-      39,
-      72
+      22,
+      22,
+      26,
+      30,
+      41,
+      32,
+      47,
+      62
     ],
-    "baseline_30d": 27.6,
+    "baseline_30d": 28.4,
     "ransomware_30d_count": 1,
     "vendors_30d": [
       {
         "name": "Mitel",
-        "count": 13,
+        "count": 8,
         "ransomware": 0
       },
       {
@@ -110,11 +110,6 @@
         "ransomware": 0
       },
       {
-        "name": "Danfoss",
-        "count": 3,
-        "ransomware": 0
-      },
-      {
         "name": "Quantum",
         "count": 2,
         "ransomware": 0
@@ -126,6 +121,11 @@
       },
       {
         "name": "Drupal",
+        "count": 2,
+        "ransomware": 0
+      },
+      {
+        "name": "Veeam",
         "count": 2,
         "ransomware": 0
       }
@@ -688,129 +688,25 @@
         "date_added": "2026-11-27",
         "due_date": "2026-11-30",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-103406",
-        "vendor": "Hewlett Packard Enterprise (HPE)",
-        "product": "Juniper Session Smart Conductor and Session Smart Router",
-        "name": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133469",
-        "vendor": "Vates",
-        "product": "Xen Orchestra",
-        "name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2025-41450",
-        "vendor": "Danfoss",
-        "product": "AK-SM 800A Series",
-        "name": "Danfoss AK-SM 800A Series Improper Authentication Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-12-09",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2023-25914",
-        "vendor": "Danfoss",
-        "product": "AK-SM 800A Series",
-        "name": "Danfoss AK-SM 800A Series Path Traversal Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2023-25915",
-        "vendor": "Danfoss",
-        "product": "AK-SM 800A Series",
-        "name": "Danfoss AK-SM 800A Series Improper Input Validation Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133324",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Not Failing Securely Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133275",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133311",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Weak Authentication Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-12-09",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133303",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab XML Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-133323",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab OS Command Injection Vulnerability",
-        "date_added": "2026-11-25",
-        "due_date": "2026-11-28",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 352,
+    "total": 298,
     "severity_counts": {
-      "CRITICAL": 19,
-      "HIGH": 97,
-      "MEDIUM": 196,
-      "LOW": 16
+      "CRITICAL": 13,
+      "HIGH": 92,
+      "MEDIUM": 165,
+      "LOW": 12
     },
-    "unrated_count": 24,
+    "unrated_count": 16,
     "cves": [
-      {
-        "cve_id": "CVE-2026-159152",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "facileManager before 6.0.11 contains a missing authentication vulnerability in the client-installer branch of admin-servers.php that allows unauthenticated attackers to retrieve stored ssh_* options.\u2026",
-        "published": "2026-12-24T00:19:20.973"
-      },
       {
         "cve_id": "CVE-2026-159443",
         "severity": "CRITICAL",
         "base_score": 10.0,
         "description": "facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attacker\u2026",
         "published": "2026-12-24T14:19:41.143"
-      },
-      {
-        "cve_id": "CVE-2026-159194",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be crea\u2026",
-        "published": "2026-12-24T01:18:07.420"
       },
       {
         "cve_id": "CVE-2026-159562",
@@ -827,18 +723,11 @@
         "published": "2026-12-24T21:18:05.987"
       },
       {
-        "cve_id": "CVE-2026-159153",
+        "cve_id": "CVE-2026-159640",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Platypush before 1.4.2 contains a path traversal vulnerability in the unauthenticated GET /resources/<path> route that allows attackers to read files by bypassing an unnormalized startswith() check.\u2026",
-        "published": "2026-12-24T00:19:21.163"
-      },
-      {
-        "cve_id": "CVE-2026-159174",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Tanq16 local-content-share through 37 contains a path traversal vulnerability in the /raw/, /download/, /delete/, /edit/ and /rename/ handlers in main.go. Unauthenticated remote attackers can send en\u2026",
-        "published": "2026-12-24T00:19:25.260"
+        "base_score": 9.9,
+        "description": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanit\u2026",
+        "published": "2026-12-25T03:18:14.733"
       },
       {
         "cve_id": "CVE-2020-37295",
@@ -855,18 +744,11 @@
         "published": "2026-12-24T14:19:33.940"
       },
       {
-        "cve_id": "CVE-2026-154786",
+        "cve_id": "CVE-2026-159612",
         "severity": "CRITICAL",
         "base_score": 9.6,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.13.0 and prior to version 0.13.5, the Browser tab's terminal preview proxy nor\u2026",
-        "published": "2026-12-24T01:18:05.280"
-      },
-      {
-        "cve_id": "CVE-2026-102883",
-        "severity": "CRITICAL",
-        "base_score": 9.2,
-        "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 137_4 and earlier, when esm.sh builds a malicious npm package, its JSON-module resolver can use an unchecked packa\u2026",
-        "published": "2026-12-24T01:18:02.033"
+        "description": "An information exposure weakness in the Ops Manager public administrative backup API may cause backing-store connection credentials to be returned in API responses. This affects users who hold a glob\u2026",
+        "published": "2026-12-25T00:21:07.753"
       },
       {
         "cve_id": "CVE-2026-159263",
@@ -890,32 +772,25 @@
         "published": "2026-12-24T13:18:01.253"
       },
       {
-        "cve_id": "CVE-2026-159138",
+        "cve_id": "CVE-2026-159417",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "Kirschbaum-development eloquent-power-joins before 4.4.0 contains an sql injection vulnerability that allows attackers to inject SQL by supplying a crafted aggregation argument to orderByPowerJoins()\u2026",
-        "published": "2026-12-24T00:19:17.540"
+        "description": "Convex Auth before 0.0.99 contains an improper authentication vulnerability in createVerificationCodeImpl() that lets unauthenticated attackers take over accounts by supplying an email parameter to p\u2026",
+        "published": "2026-12-24T14:19:36.070"
       },
       {
-        "cve_id": "CVE-2026-159139",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Dagu before 2.29.0 contains an OS command injection vulnerability in internal/cmn/value/pipeline.go that allows operator-role attackers to execute commands by supplying command substitutions in expan\u2026",
-        "published": "2026-12-24T00:19:17.737"
+        "cve_id": "CVE-2026-159629",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "The ccsds CFDP module 0.4.0 through 1.0.8 contains a path traversal vulnerability in FilesystemBasedFilestore.constructTarget() that allows unauthenticated remote CFDP entities to escape the filestor\u2026",
+        "published": "2026-12-25T03:18:12.523"
       },
       {
-        "cve_id": "CVE-2026-159162",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "openDCIM 26.01 before 26.02 contains an sql injection vulnerability in PowerDistribution::UpdatePDU() that allows authenticated users with write access to inject SQL through the unquoted PanelPole2 p\u2026",
-        "published": "2026-12-24T00:19:22.937"
-      },
-      {
-        "cve_id": "CVE-2026-159182",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Heimdall 2.7.0 before 2.8.8 contains a missing authorization vulnerability in roles mode that allows users without the admin role to access admin routes in routes/web.php. Attackers can directly requ\u2026",
-        "published": "2026-12-24T00:19:26.860"
+        "cve_id": "CVE-2026-128953",
+        "severity": "CRITICAL",
+        "base_score": 9.0,
+        "description": "Dell System Update, versions prior to 2.3.0.2, contains an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability. An unauthenticated attacker with remote access\u2026",
+        "published": "2026-12-24T14:19:33.767"
       },
       {
         "cve_id": "CVE-2026-159444",
@@ -953,6 +828,13 @@
         "published": "2026-12-24T18:19:06.377"
       },
       {
+        "cve_id": "CVE-2026-159635",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "PGYER CodeFever before commit 2c86ec4 contains an OS command injection vulnerability in GitCommand::showTagCommit() that allows authenticated users with push permission to execute commands via unquot\u2026",
+        "published": "2026-12-25T03:18:13.677"
+      },
+      {
         "cve_id": "CVE-2026-159231",
         "severity": "HIGH",
         "base_score": 8.7,
@@ -981,13 +863,6 @@
         "published": "2026-12-24T21:18:06.773"
       },
       {
-        "cve_id": "CVE-2026-102545",
-        "severity": "HIGH",
-        "base_score": 8.6,
-        "description": "esm.sh is a no-build content delivery network (CDN) for web development. In versions 136 up to but not including 138, a self-hosted esm.sh server configured with private npm registry credentials can\u2026",
-        "published": "2026-12-24T01:18:01.830"
-      },
-      {
         "cve_id": "CVE-2026-159572",
         "severity": "HIGH",
         "base_score": 8.5,
@@ -1000,6 +875,27 @@
         "base_score": 8.5,
         "description": "Argo CD from 2.8.0 before 2.10.0 fails to enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators. Non-admin users who can manage ApplicationSets ca\u2026",
         "published": "2026-12-24T21:18:09.010"
+      },
+      {
+        "cve_id": "CVE-2026-154842",
+        "severity": "HIGH",
+        "base_score": 8.3,
+        "description": "A path traversal vulnerability exists in Simple Scanner Utility v1.0.3.1 and earlier, which allows an attacker to write arbitrary data to folders for which the executing user has permissions.",
+        "published": "2026-12-24T07:17:29.473"
+      },
+      {
+        "cve_id": "CVE-2026-107876",
+        "severity": "HIGH",
+        "base_score": 8.3,
+        "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 on macOS writes the title element of a server-supplied JNLP file to a JVM options file without neutralizing line breaks. A malicio\u2026",
+        "published": "2026-12-24T08:19:31.410"
+      },
+      {
+        "cve_id": "CVE-2026-155578",
+        "severity": "HIGH",
+        "base_score": 8.3,
+        "description": "Joomla Extension - joomcoder.com - Unauthenticated arbitrary file deletion through Image field in JoomCCK extension 1.0-6.4.8 - The stored file path of an Image field in upload mode was taken from th\u2026",
+        "published": "2026-12-24T13:18:01.507"
       },
       {
         "cve_id": "CVE-2026-159260",
@@ -1021,20 +917,6 @@
         "base_score": 6.9,
         "description": "Lookyloo's anonymous \"pull from another instance\" feature (website/web/__init__.py, __get_remote_capture) is intended to restrict outbound requests to a configured pull_allow_list of hostnames. The a\u2026",
         "published": "2026-12-24T09:18:11.200"
-      },
-      {
-        "cve_id": "CVE-2026-154674",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.27 and prior to version 0.12.4, Verify Connection in the direct tool server\u2026",
-        "published": "2026-12-24T00:19:12.347"
-      },
-      {
-        "cve_id": "CVE-2026-159156",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Aimeos 2023.04.1 before 2026.10.4 contains an insufficient session expiration vulnerability in PasswordController::update() and NewPasswordController::store() that fails to invalidate sessions or San\u2026",
-        "published": "2026-12-24T00:19:21.763"
       },
       {
         "cve_id": "CVE-2026-159434",
@@ -1065,60 +947,60 @@
         "published": "2026-12-24T21:18:07.900"
       },
       {
-        "cve_id": "CVE-2026-154673",
+        "cve_id": "CVE-2026-159641",
+        "severity": "MEDIUM",
+        "base_score": 6.8,
+        "description": "Swing Music 2.0.0 before 3.1.0 contains a permissive CORS policy with credentials enabled and CSRF disabled for the JWT cookie, allowing account takeover via /auth/getpaircode. Attackers controlling\u2026",
+        "published": "2026-12-25T03:18:14.940"
+      },
+      {
+        "cve_id": "CVE-2026-159690",
+        "severity": "MEDIUM",
+        "base_score": 6.8,
+        "description": "Pages CMS through 2.1.8 contains a path traversal vulnerability in the files and rename route handlers that confine requests using a startsWith prefix check without a directory separator. Authenticat\u2026",
+        "published": "2026-12-25T03:18:16.930"
+      },
+      {
+        "cve_id": "CVE-2026-152551",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.9.0 and prior to version 0.14.0, the calendar event-range handler expands user\u2026",
-        "published": "2026-12-23T23:18:49.873"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Store Locator WP Store Locator wp-store-locator allows Stored XSS.This issue affects WP Store\u2026",
+        "published": "2026-12-24T09:18:07.380"
       },
       {
-        "cve_id": "CVE-2026-154697",
+        "cve_id": "CVE-2026-152552",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.0 and prior to version 0.12.0, shared-folder updates and subfolder creation\u2026",
-        "published": "2026-12-24T00:19:13.957"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Store Locator WP Store Locator wp-store-locator allows Stored XSS.This issue affects WP Store\u2026",
+        "published": "2026-12-24T09:18:07.560"
       },
       {
-        "cve_id": "CVE-2026-154698",
+        "cve_id": "CVE-2026-158677",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.1.124 and prior to version 0.12.5, the retrieval web-page loader and remote-do\u2026",
-        "published": "2026-12-24T00:19:14.130"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CozyThemes Cozy Blocks cozy-addons allows Stored XSS.This issue affects Cozy Blocks: from n/a bef\u2026",
+        "published": "2026-12-24T09:18:09.223"
       },
       {
-        "cve_id": "CVE-2026-154714",
+        "cve_id": "CVE-2026-159112",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.1 and prior to version 0.13.1, chat search preview generation synchronously\u2026",
-        "published": "2026-12-24T00:19:14.633"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid Portfolio \u2013 WordPress Portfolio Plugin tlp-portfolio allows Stored XSS.This issue\u2026",
+        "published": "2026-12-24T09:18:10.543"
       },
       {
-        "cve_id": "CVE-2026-159135",
+        "cve_id": "CVE-2026-159306",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "one-mcp through 1.0.13 contains an information disclosure vulnerability that allows authenticated non-administrative users to read stored MCP service credentials via the GET /api/mcp_market/installed\u2026",
-        "published": "2026-12-24T00:19:16.917"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in BerqWP BerqWP searchpro allows Stored XSS.This issue affects BerqWP: from n/a before 5.0.8.",
+        "published": "2026-12-24T09:18:12.050"
       },
       {
-        "cve_id": "CVE-2026-159163",
+        "cve_id": "CVE-2026-154062",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Docspell 0.38.0 through 0.44.0 contains a path traversal vulnerability in ZipImpl.unzipZipFile() that allows authenticated users to write files outside the extraction directory via crafted ZIP entry\u2026",
-        "published": "2026-12-24T00:19:23.120"
-      },
-      {
-        "cve_id": "CVE-2026-154675",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. In 0.6.16 through versions before 0.12.0 and in 0.12.5 through versions before 0.13.1, the live coll\u2026",
-        "published": "2026-12-24T00:19:12.517"
-      },
-      {
-        "cve_id": "CVE-2026-159196",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a\u2026",
-        "published": "2026-12-24T01:18:07.880"
+        "description": "Dell SupportAssist for Aluminium OS, versions prior to 1.1.0, contain an Improper Input Validation vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnera\u2026",
+        "published": "2026-12-24T14:19:35.007"
       },
       {
         "cve_id": "CVE-2026-159505",
@@ -1135,11 +1017,11 @@
         "published": "2026-12-24T21:18:04.890"
       },
       {
-        "cve_id": "CVE-2026-154692",
+        "cve_id": "CVE-2026-159686",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.12.0 and prior to version 0.13.5, the single-message update and message-event\u2026",
-        "published": "2026-12-24T00:19:13.263"
+        "base_score": 3.6,
+        "description": "A flaw was found in GCC's implementation of Cortex-M Security Extensions (CMSE) for Armv8.0-M and Armv8.1-M architectures. When code compiled with -mcmse makes a non-secure function call (BLXNS) acro\u2026",
+        "published": "2026-12-25T02:19:18.187"
       },
       {
         "cve_id": "CVE-2026-159509",
@@ -1149,32 +1031,11 @@
         "published": "2026-12-24T16:19:06.483"
       },
       {
-        "cve_id": "CVE-2026-159186",
-        "severity": "LOW",
-        "base_score": 3.3,
-        "description": "ZipGenius X through 10.0.5.0 on Windows contains a protection mechanism failure that does not propagate the Zone.Identifier stream from downloaded archives to extracted files. Attackers can persuade\u2026",
-        "published": "2026-12-24T00:19:27.517"
-      },
-      {
         "cve_id": "CVE-2026-107883",
         "severity": "LOW",
         "base_score": 3.3,
         "description": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 stores its user truststore at a path relative to the working directory, typically the installation directory, and does not restric\u2026",
         "published": "2026-12-24T08:19:32.170"
-      },
-      {
-        "cve_id": "CVE-2026-154696",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.11.1 and prior to version 0.12.0, the channel automation runner checks the own\u2026",
-        "published": "2026-12-24T00:19:13.793"
-      },
-      {
-        "cve_id": "CVE-2026-154713",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.12.0 and prior to version 0.14.0, a live chat subscription can pass its access\u2026",
-        "published": "2026-12-24T00:19:14.467"
       },
       {
         "cve_id": "CVE-2026-107873",
@@ -1210,63 +1071,280 @@
         "base_score": 2.7,
         "description": "Group-Office 26.0.x before 26.0.52 contains a server-side request forgery vulnerability in Service::discover() that allows authenticated administrators to make the server request internal addresses b\u2026",
         "published": "2026-12-24T14:19:40.347"
+      },
+      {
+        "cve_id": "CVE-2026-159347",
+        "severity": "LOW",
+        "base_score": 2.4,
+        "description": "A vulnerability was found in Dominik-developer CorelyPHP 1.1.0/1.2.0. The affected element is the function all_articles/all/editArticle of the file public/handlers/functions.php. The manipulation of\u2026",
+        "published": "2026-12-25T03:18:10.473"
+      },
+      {
+        "cve_id": "CVE-2026-139945",
+        "severity": "LOW",
+        "base_score": 2.3,
+        "description": "Cross-site request forgery (CSRF) in the user message endpoints in Checkmk <2.5.0p25, <2.4.0p45 and 2.3.0 (EOL) allows an unauthenticated attacker to delete a user's messages or, in 2.5.0 only, mark\u2026",
+        "published": "2026-12-24T09:18:05.300"
       }
     ],
-    "last_7d_count": 4193,
-    "baseline_7d": 4997.5
+    "last_7d_count": 4137,
+    "baseline_7d": 5016.5
   },
   "isc": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "ports": [
       {
         "port": 443,
-        "records": 1576384,
-        "sources": 14373
+        "records": 1269750,
+        "sources": 9746
       },
       {
         "port": 80,
-        "records": 685755,
-        "sources": 14533
-      },
-      {
-        "port": 23,
-        "records": 622728,
-        "sources": 9993
+        "records": 401522,
+        "sources": 8623
       },
       {
         "port": 22,
-        "records": 472398,
-        "sources": 11510
+        "records": 362416,
+        "sources": 9898
+      },
+      {
+        "port": 23,
+        "records": 354887,
+        "sources": 8537
       },
       {
         "port": 2222,
-        "records": 289854,
-        "sources": 9607
-      },
-      {
-        "port": 2323,
-        "records": 155090,
-        "sources": 1382
-      },
-      {
-        "port": 16767,
-        "records": 144164,
-        "sources": 4021
+        "records": 331394,
+        "sources": 8580
       },
       {
         "port": 7680,
-        "records": 125244,
-        "sources": 2606
+        "records": 119296,
+        "sources": 2751
+      },
+      {
+        "port": 16767,
+        "records": 103279,
+        "sources": 3536
+      },
+      {
+        "port": 6881,
+        "records": 91373,
+        "sources": 3277
       },
       {
         "port": 8080,
-        "records": 108234,
-        "sources": 7212
+        "records": 87895,
+        "sources": 5047
       },
       {
         "port": 137,
-        "records": 103313,
-        "sources": 876
+        "records": 73327,
+        "sources": 813
+      }
+    ]
+  },
+  "origins": {
+    "since": "2026-12-24",
+    "network_count": 1616,
+    "unmatched_count": 0,
+    "countries": [
+      {
+        "code": "US",
+        "count": 881
+      },
+      {
+        "code": "BE",
+        "count": 179
+      },
+      {
+        "code": "HK",
+        "count": 85
+      },
+      {
+        "code": "DE",
+        "count": 58
+      },
+      {
+        "code": "NL",
+        "count": 57
+      },
+      {
+        "code": "GB",
+        "count": 53
+      },
+      {
+        "code": "CN",
+        "count": 41
+      },
+      {
+        "code": "SG",
+        "count": 27
+      },
+      {
+        "code": "JP",
+        "count": 26
+      },
+      {
+        "code": "KR",
+        "count": 23
+      },
+      {
+        "code": "IN",
+        "count": 16
+      },
+      {
+        "code": "BR",
+        "count": 15
+      },
+      {
+        "code": "TH",
+        "count": 12
+      },
+      {
+        "code": "VN",
+        "count": 12
+      },
+      {
+        "code": "FR",
+        "count": 12
+      },
+      {
+        "code": "AU",
+        "count": 11
+      },
+      {
+        "code": "ID",
+        "count": 10
+      },
+      {
+        "code": "RU",
+        "count": 10
+      },
+      {
+        "code": "BG",
+        "count": 10
+      },
+      {
+        "code": "CA",
+        "count": 9
+      },
+      {
+        "code": "PH",
+        "count": 9
+      },
+      {
+        "code": "TW",
+        "count": 9
+      },
+      {
+        "code": "NG",
+        "count": 7
+      },
+      {
+        "code": "BD",
+        "count": 4
+      },
+      {
+        "code": "AD",
+        "count": 4
+      },
+      {
+        "code": "MY",
+        "count": 3
+      },
+      {
+        "code": "AE",
+        "count": 3
+      },
+      {
+        "code": "SE",
+        "count": 3
+      },
+      {
+        "code": "LT",
+        "count": 2
+      },
+      {
+        "code": "IR",
+        "count": 2
+      },
+      {
+        "code": "SC",
+        "count": 2
+      },
+      {
+        "code": "LU",
+        "count": 2
+      },
+      {
+        "code": "TR",
+        "count": 2
+      },
+      {
+        "code": "KZ",
+        "count": 2
+      },
+      {
+        "code": "IT",
+        "count": 1
+      },
+      {
+        "code": "NO",
+        "count": 1
+      },
+      {
+        "code": "IL",
+        "count": 1
+      },
+      {
+        "code": "RO",
+        "count": 1
+      },
+      {
+        "code": "CL",
+        "count": 1
+      },
+      {
+        "code": "HU",
+        "count": 1
+      },
+      {
+        "code": "CH",
+        "count": 1
+      },
+      {
+        "code": "DK",
+        "count": 1
+      },
+      {
+        "code": "GH",
+        "count": 1
+      },
+      {
+        "code": "IQ",
+        "count": 1
+      },
+      {
+        "code": "MD",
+        "count": 1
+      },
+      {
+        "code": "MU",
+        "count": 1
+      },
+      {
+        "code": "AM",
+        "count": 1
+      },
+      {
+        "code": "UA",
+        "count": 1
+      },
+      {
+        "code": "CM",
+        "count": 1
       }
     ]
   },
@@ -1298,7 +1376,6 @@
       }
     ]
   },
-  "abuseipdb": null,
   "urlhaus": null,
   "otx": null
 }
