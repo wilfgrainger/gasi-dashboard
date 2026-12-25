@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T13:49:28.790257+00:00",
+  "generated_at": "2026-12-25T22:57:22.461755+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-25T13:49:28.790257+00:00",
+      "last_success": "2026-12-25T22:57:22.461755+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-25T13:49:28.790257+00:00",
+      "last_success": "2026-12-25T22:57:22.461755+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-25T13:49:28.790257+00:00",
+      "last_success": "2026-12-25T22:57:22.461755+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-25T13:49:28.790257+00:00",
+      "last_success": "2026-12-25T22:57:22.461755+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-25T13:49:28.790257+00:00",
+      "last_success": "2026-12-25T22:57:22.461755+00:00",
       "error": null
     },
     "urlhaus": {
@@ -39,7 +39,7 @@
     }
   },
   "threat_score": {
-    "score": 8.2,
+    "score": 8.1,
     "level": "Well above normal",
     "inputs": [
       {
@@ -51,10 +51,10 @@
       },
       {
         "source": "nvd",
-        "current": 3966,
-        "baseline": 4959.5,
+        "current": 3784,
+        "baseline": 4967.2,
         "weight": 0.3,
-        "score": 4.0
+        "score": 3.8
       }
     ]
   },
@@ -692,56 +692,21 @@
     ]
   },
   "nvd": {
-    "total": 328,
+    "total": 214,
     "severity_counts": {
-      "CRITICAL": 12,
-      "HIGH": 105,
-      "MEDIUM": 172,
-      "LOW": 10
+      "CRITICAL": 5,
+      "HIGH": 78,
+      "MEDIUM": 113,
+      "LOW": 5
     },
-    "unrated_count": 29,
+    "unrated_count": 13,
     "cves": [
-      {
-        "cve_id": "CVE-2026-159443",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "facileManager before 6.0.11 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through POST parameter names in admin-servers.php client registration. Attacker\u2026",
-        "published": "2026-12-24T14:19:41.143"
-      },
-      {
-        "cve_id": "CVE-2026-159562",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their cl\u2026",
-        "published": "2026-12-24T21:18:05.800"
-      },
-      {
-        "cve_id": "CVE-2026-159564",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "Argo CD 2.1.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute comma\u2026",
-        "published": "2026-12-24T21:18:05.987"
-      },
       {
         "cve_id": "CVE-2026-159640",
         "severity": "CRITICAL",
         "base_score": 9.9,
         "description": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanit\u2026",
         "published": "2026-12-25T03:18:14.733"
-      },
-      {
-        "cve_id": "CVE-2020-37295",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value\u2026",
-        "published": "2026-12-24T14:19:32.363"
-      },
-      {
-        "cve_id": "CVE-2026-128955",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Dell System Update, versions prior to 2.3.0.2, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability to exe\u2026",
-        "published": "2026-12-24T14:19:33.940"
       },
       {
         "cve_id": "CVE-2026-159612",
@@ -765,60 +730,11 @@
         "published": "2026-12-25T07:18:27.903"
       },
       {
-        "cve_id": "CVE-2026-159417",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "Convex Auth before 0.0.99 contains an improper authentication vulnerability in createVerificationCodeImpl() that lets unauthenticated attackers take over accounts by supplying an email parameter to p\u2026",
-        "published": "2026-12-24T14:19:36.070"
-      },
-      {
         "cve_id": "CVE-2026-159629",
         "severity": "CRITICAL",
         "base_score": 9.1,
         "description": "The ccsds CFDP module 0.4.0 through 1.0.8 contains a path traversal vulnerability in FilesystemBasedFilestore.constructTarget() that allows unauthenticated remote CFDP entities to escape the filestor\u2026",
         "published": "2026-12-25T03:18:12.523"
-      },
-      {
-        "cve_id": "CVE-2026-128953",
-        "severity": "CRITICAL",
-        "base_score": 9.0,
-        "description": "Dell System Update, versions prior to 2.3.0.2, contains an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability. An unauthenticated attacker with remote access\u2026",
-        "published": "2026-12-24T14:19:33.767"
-      },
-      {
-        "cve_id": "CVE-2026-159444",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Platypush before 1.4.2 contains a stored cross-site scripting vulnerability that allows unauthenticated attackers to inject script by embedding HTML in track artist and title metadata rendered with v\u2026",
-        "published": "2026-12-24T14:19:41.333"
-      },
-      {
-        "cve_id": "CVE-2026-143923",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Dell Unisphere for PowerMax contains an SQL injection vulnerability in the system database backup REST API. An authenticated remote attacker could potentially exploit this vulnerability by supplying\u2026",
-        "published": "2026-12-24T15:18:05.567"
-      },
-      {
-        "cve_id": "CVE-2026-157950",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A flaw was found in the Model Context Protocol (MCP) server implementation within the Quarkus MCP extension. The issue occurs because transient notification connections use predictable sequential ide\u2026",
-        "published": "2026-12-24T15:18:06.620"
-      },
-      {
-        "cve_id": "CVE-2026-159510",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "treg (tools-registry) 0.1.0 before 0.28.0 contains an argument injection vulnerability in run_tool_server() that allows authenticated org members to execute commands by bypassing catalog deny pattern\u2026",
-        "published": "2026-12-24T16:19:06.710"
-      },
-      {
-        "cve_id": "CVE-2026-159548",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A flaw was found in the OpenShift PTP Operator. When OLMv0 role aggregation is enabled, a user with namespace edit or admin can create or update PTP custom resources that the operator reconciles with\u2026",
-        "published": "2026-12-24T18:19:06.377"
       },
       {
         "cve_id": "CVE-2026-159635",
@@ -856,11 +772,53 @@
         "published": "2026-12-25T13:18:10.443"
       },
       {
-        "cve_id": "CVE-2026-159568",
+        "cve_id": "CVE-2026-152469",
         "severity": "HIGH",
-        "base_score": 8.7,
-        "description": "Argo CD from 1.2.0 before 3.4.19, 3.5.x before 3.5.13, and 3.6.x before 3.6.7 contains a stored cross-site scripting vulnerability in the unauthenticated /api/badge endpoint, which inserts Applicatio\u2026",
-        "published": "2026-12-24T21:18:06.773"
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Tyche software Abandoned Cart Lite for WooCommerce woocommerce-abandoned-cart allows Cross Site Request Forgery.This issue affects Abandoned Cart Li\u2026",
+        "published": "2026-12-25T14:19:00.480"
+      },
+      {
+        "cve_id": "CVE-2026-152531",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Noptin Newsletter Team Noptin newsletter-optin-box allows Cross Site Request Forgery.This issue affects Noptin: from n/a before 4.5.2.",
+        "published": "2026-12-25T14:19:01.047"
+      },
+      {
+        "cve_id": "CVE-2026-157153",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in LeadConnector LeadConnector leadconnector allows Cross Site Request Forgery.This issue affects LeadConnector: from n/a before 4.0.10.",
+        "published": "2026-12-25T14:19:03.340"
+      },
+      {
+        "cve_id": "CVE-2026-160023",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Magnitude CLI before 0.1.4 contains a permissive cross-domain policy vulnerability in isAllowedCorsOrigin() of the ACN local service that accepts null and file:// origins. Malicious web pages can sen\u2026",
+        "published": "2026-12-25T16:18:29.883"
+      },
+      {
+        "cve_id": "CVE-2026-160024",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Websoft9 before 2.4.7 contains a missing authentication vulnerability in the apphub control-plane API that skips API key checks for /integrations/, /apps/, /settings/ and /host-access/terminal/ws rou\u2026",
+        "published": "2026-12-25T16:18:30.057"
+      },
+      {
+        "cve_id": "CVE-2026-160025",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Websoft9 before 2.4.7 contains a hard-coded credential vulnerability that allows attackers to authenticate to the apphub control-plane API using a publicly known x-api-key shipped in config.ini. Atta\u2026",
+        "published": "2026-12-25T16:18:30.233"
+      },
+      {
+        "cve_id": "CVE-2026-160039",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "The HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL executes jobs under an unintended identity because, for example, a RESET ROLE within a job can cause superuser execution of SQL.",
+        "published": "2026-12-25T18:18:59.153"
       },
       {
         "cve_id": "CVE-2026-94234",
@@ -884,13 +842,6 @@
         "published": "2026-12-25T07:18:31.253"
       },
       {
-        "cve_id": "CVE-2026-158621",
-        "severity": "HIGH",
-        "base_score": 8.6,
-        "description": "This vulnerability exists in the UX4G context alert component due to improper sanitization of untrusted input supplied through component attributes and file-upload error messages before insertion int\u2026",
-        "published": "2026-12-25T07:18:31.483"
-      },
-      {
         "cve_id": "CVE-2026-158625",
         "severity": "MEDIUM",
         "base_score": 6.9,
@@ -903,34 +854,6 @@
         "base_score": 6.9,
         "description": "An authorization bypass in the getNotes WebSocket command handler (meshuser.js) in MeshCentral before 1.3.3 allows a remote authenticated user who has the \"Manage Users\" permission and is restricted\u2026",
         "published": "2026-12-25T08:19:06.550"
-      },
-      {
-        "cve_id": "CVE-2026-159434",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "OpenClaw mcporter 0.11.0 before 0.20.1 contains an origin validation error in serveHttp() that routes /mcp requests without checking Host or Origin headers or requiring authentication. Attackers can\u2026",
-        "published": "2026-12-24T14:19:39.390"
-      },
-      {
-        "cve_id": "CVE-2026-159033",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "In the cases below the driver dropped or cut a connection setting without an error, or wrote a secret into its debug log. A connection that was meant to verify the server could be made without TLS, s\u2026",
-        "published": "2026-12-24T15:18:07.017"
-      },
-      {
-        "cve_id": "CVE-2026-159034",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "In the cases below a row referred to a large object other than the one the application sent, or a large object was read in place of a column's value, while every call reported success. In an applicat\u2026",
-        "published": "2026-12-24T15:18:07.217"
-      },
-      {
-        "cve_id": "CVE-2026-159574",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Argo CD 3.1.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 contains a credential exposure vulnerability that allows unauthenticated attackers to steal stored repository credentials by fo\u2026",
-        "published": "2026-12-24T21:18:07.900"
       },
       {
         "cve_id": "CVE-2026-159641",
@@ -947,67 +870,81 @@
         "published": "2026-12-25T03:18:16.930"
       },
       {
-        "cve_id": "CVE-2026-154062",
+        "cve_id": "CVE-2026-160028",
+        "severity": "MEDIUM",
+        "base_score": 6.8,
+        "description": "barebox before 2026.04.3 and 2026.05.0 before 2026.11.0 contains an out-of-bounds write vulnerability in usb_parse_config() caused by off-by-one interface and endpoint bounds checks. Physically prese\u2026",
+        "published": "2026-12-25T16:18:30.787"
+      },
+      {
+        "cve_id": "CVE-2026-132811",
+        "severity": "MEDIUM",
+        "base_score": 6.8,
+        "description": "In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of IKE_AUTH responses without an AUTH payload in EAP scenarios can result in leaking the client's password.",
+        "published": "2026-12-25T20:18:17.443"
+      },
+      {
+        "cve_id": "CVE-2026-155565",
+        "severity": "MEDIUM",
+        "base_score": 6.6,
+        "description": "Interpretation Conflict vulnerability in T\u00dcB\u0130TAK B\u0130LGEM Pardus Certificate Manager allows Malicious Root Certificate.\n\nThis issue affects Pardus Certificate Manager: from 1.0.3 before 1.0.4.",
+        "published": "2026-12-25T15:17:58.073"
+      },
+      {
+        "cve_id": "CVE-2026-159330",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Dell SupportAssist for Aluminium OS, versions prior to 1.1.0, contain an Improper Input Validation vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnera\u2026",
-        "published": "2026-12-24T14:19:35.007"
+        "description": "A vulnerability was determined in sheredom json.h up to 079e22385c1b98cb0a9fc733c19e4023eaa4e2b8. Affected by this vulnerability is the function json_write_get_number_size json_write_number in the li\u2026",
+        "published": "2026-12-25T00:21:06.610"
       },
       {
-        "cve_id": "CVE-2026-154063",
+        "cve_id": "CVE-2026-159343",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Dell SupportAssist for Aluminium OS, versions prior to 1.1.0, contain an Improper Input Validation vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnera\u2026",
-        "published": "2026-12-24T14:19:35.173"
+        "description": "A security vulnerability has been detected in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This affects an unknown part of the file project_delete.php. Such manipulation\u2026",
+        "published": "2026-12-25T02:19:17.920"
       },
       {
-        "cve_id": "CVE-2026-128937",
+        "cve_id": "CVE-2026-159344",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Dell System Update, versions prior to 2.3.0.2, contains a Heap-based Buffer Overflow vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability to execute\u2026",
-        "published": "2026-12-24T15:18:04.893"
+        "description": "A vulnerability was detected in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This vulnerability affects unknown code of the file project_file_delete.php. Performing a ma\u2026",
+        "published": "2026-12-25T03:18:09.707"
       },
       {
-        "cve_id": "CVE-2026-159399",
+        "cve_id": "CVE-2026-159636",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in RelyWP AI Text to Speech ai-text-to-speech allows Stored XSS.This issue affects AI Text to Speech\u2026",
-        "published": "2026-12-24T17:18:06.337"
+        "description": "PGYER CodeFever before commit 68466e4 contains a privilege escalation vulnerability that allows authenticated Maintainers to assign themselves the Owner role via changeMemberRole handlers. Attackers\u2026",
+        "published": "2026-12-25T03:18:13.860"
       },
       {
-        "cve_id": "CVE-2026-159599",
+        "cve_id": "CVE-2026-159642",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Ops Manager's webhook alert templating does not limit the CPU time, iterations, or output a user-supplied notification template can use when the server renders it. A user with the project-level Monit\u2026",
-        "published": "2026-12-24T19:18:31.780"
+        "description": "GO Feature Flag relay proxy 1.46.0 before 1.59.1 contains an incorrect authorization vulnerability that allows API key holders to receive other flagsets' changes via a shared WebSocket notifier. Atta\u2026",
+        "published": "2026-12-25T03:18:15.127"
       },
       {
-        "cve_id": "CVE-2026-159555",
+        "cve_id": "CVE-2026-159644",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 contains a resource exhaustion vulnerability in ReceiveEvent, which creates a never-released Kubernetes event broadcaster for each requested\u2026",
-        "published": "2026-12-24T21:18:04.490"
+        "description": "Huginn before 2026.12.25 contains an external control of file path vulnerability in WebRequestConcern#faraday that allows authenticated users to write local files by abusing unrestricted redirect sch\u2026",
+        "published": "2026-12-25T03:18:15.517"
       },
       {
-        "cve_id": "CVE-2026-159556",
+        "cve_id": "CVE-2026-157056",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Argo Workflows 3.x from 3.0.0, 4.0.0 before 4.0.17, and 4.1.0 before 4.1.8 contains a nil pointer dereference in WorkflowLogs, where the log goroutine dereferences the original nil logOptions outside\u2026",
-        "published": "2026-12-24T21:18:04.703"
+        "description": "JPKI\u5229\u7528\u8005\u30bd\u30d5\u30c8 for Android provided by Japan Agency for Local Authority Information Systems contains a permissive list of allowed inputs vulnerability. The browser integration feature of this application\u2026",
+        "published": "2026-12-25T04:18:08.927"
       },
       {
-        "cve_id": "CVE-2026-159505",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Teable before 2026-12-08T14-03-22Z.4257 contains an authorization bypass vulnerability in ShareSocketService.validRecordSnapshotPermission() that checks record ids only against the undefined view fil\u2026",
-        "published": "2026-12-24T16:19:05.530"
-      },
-      {
-        "cve_id": "CVE-2026-159557",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 contains an information disclosure vulnerability in getArtifactByUID in server/artifacts/artifact_server.go, which queries the workflow archi\u2026",
-        "published": "2026-12-24T21:18:04.890"
+        "cve_id": "CVE-2026-159312",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force SureDash suredash allows Stored XSS.This issue affects SureDash: from n/a before\u2026",
+        "published": "2026-12-25T08:19:04.387"
       },
       {
         "cve_id": "CVE-2026-159686",
@@ -1015,13 +952,6 @@
         "base_score": 3.6,
         "description": "A flaw was found in GCC's implementation of Cortex-M Security Extensions (CMSE) for Armv8.0-M and Armv8.1-M architectures. When code compiled with -mcmse makes a non-secure function call (BLXNS) acro\u2026",
         "published": "2026-12-25T02:19:18.187"
-      },
-      {
-        "cve_id": "CVE-2026-159509",
-        "severity": "LOW",
-        "base_score": 3.5,
-        "description": "qm 0.1.2 before 0.1.15 contains an incorrect authorization vulnerability in isAdminContentRead() that fails to restrict agent-initiated admin reads of GET /v1/admin/scopes. When an org admin asks the\u2026",
-        "published": "2026-12-24T16:19:06.483"
       },
       {
         "cve_id": "CVE-2026-159356",
@@ -1038,25 +968,11 @@
         "published": "2026-12-25T13:18:08.713"
       },
       {
-        "cve_id": "CVE-2026-159549",
+        "cve_id": "CVE-2026-132812",
         "severity": "LOW",
         "base_score": 3.1,
-        "description": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, mod_sftp's SCP download (send_data() in contrib/mod_sftp/scp.c) loops forever when the file being sent is truncated during the transfer: the\u2026",
-        "published": "2026-12-24T17:18:06.817"
-      },
-      {
-        "cve_id": "CVE-2026-159600",
-        "severity": "LOW",
-        "base_score": 3.1,
-        "description": "A missing authorization check in the Ops Manager Performance Advisor component may allow an authenticated user with read-only access to one project to view stored Performance Advisor results that bel\u2026",
-        "published": "2026-12-24T20:19:31.063"
-      },
-      {
-        "cve_id": "CVE-2026-159439",
-        "severity": "LOW",
-        "base_score": 2.7,
-        "description": "Group-Office 26.0.x before 26.0.52 contains a server-side request forgery vulnerability in Service::discover() that allows authenticated administrators to make the server request internal addresses b\u2026",
-        "published": "2026-12-24T14:19:40.347"
+        "description": "In strongSwan before 6.2.0, a vulnerability in libcharon, libstrongswan, and the revocation plugin related to the handling of received CRLs can prevent a revoked peer's certificate from being rejecte\u2026",
+        "published": "2026-12-25T20:18:17.617"
       },
       {
         "cve_id": "CVE-2026-159347",
@@ -1066,8 +982,8 @@
         "published": "2026-12-25T03:18:10.473"
       }
     ],
-    "last_7d_count": 3966,
-    "baseline_7d": 4959.5
+    "last_7d_count": 3784,
+    "baseline_7d": 4967.2
   },
   "isc": {
     "date": "2026-12-24",
@@ -1126,28 +1042,28 @@
   },
   "origins": {
     "since": "2026-12-24",
-    "network_count": 1623,
+    "network_count": 1627,
     "unmatched_count": 4,
     "countries": [
       {
         "code": "US",
-        "count": 823
+        "count": 817
       },
       {
         "code": "BE",
-        "count": 243
+        "count": 245
       },
       {
         "code": "HK",
-        "count": 82
+        "count": 84
       },
       {
         "code": "NL",
-        "count": 59
+        "count": 61
       },
       {
         "code": "DE",
-        "count": 57
+        "count": 58
       },
       {
         "code": "GB",
@@ -1171,7 +1087,7 @@
       },
       {
         "code": "IN",
-        "count": 16
+        "count": 17
       },
       {
         "code": "BR",
@@ -1183,6 +1099,10 @@
       },
       {
         "code": "FR",
+        "count": 13
+      },
+      {
+        "code": "AU",
         "count": 12
       },
       {
@@ -1190,31 +1110,27 @@
         "count": 12
       },
       {
-        "code": "AU",
-        "count": 11
-      },
-      {
-        "code": "ID",
-        "count": 10
-      },
-      {
         "code": "BG",
-        "count": 10
-      },
-      {
-        "code": "TW",
-        "count": 9
+        "count": 11
       },
       {
         "code": "PH",
         "count": 9
       },
       {
-        "code": "CA",
-        "count": 8
+        "code": "ID",
+        "count": 9
+      },
+      {
+        "code": "TW",
+        "count": 9
       },
       {
         "code": "RU",
+        "count": 9
+      },
+      {
+        "code": "CA",
         "count": 8
       },
       {
@@ -1223,18 +1139,18 @@
       },
       {
         "code": "BD",
-        "count": 5
+        "count": 4
       },
       {
         "code": "AD",
         "count": 4
       },
       {
-        "code": "SE",
+        "code": "AE",
         "count": 3
       },
       {
-        "code": "AE",
+        "code": "SE",
         "count": 3
       },
       {
@@ -1246,6 +1162,18 @@
         "count": 3
       },
       {
+        "code": "LU",
+        "count": 2
+      },
+      {
+        "code": "CL",
+        "count": 2
+      },
+      {
+        "code": "SC",
+        "count": 2
+      },
+      {
         "code": "KZ",
         "count": 2
       },
@@ -1254,47 +1182,7 @@
         "count": 2
       },
       {
-        "code": "CL",
-        "count": 2
-      },
-      {
-        "code": "LT",
-        "count": 2
-      },
-      {
-        "code": "SC",
-        "count": 2
-      },
-      {
-        "code": "LU",
-        "count": 2
-      },
-      {
-        "code": "CH",
-        "count": 1
-      },
-      {
         "code": "MD",
-        "count": 1
-      },
-      {
-        "code": "AM",
-        "count": 1
-      },
-      {
-        "code": "NO",
-        "count": 1
-      },
-      {
-        "code": "RO",
-        "count": 1
-      },
-      {
-        "code": "GH",
-        "count": 1
-      },
-      {
-        "code": "DK",
         "count": 1
       },
       {
@@ -1302,11 +1190,7 @@
         "count": 1
       },
       {
-        "code": "HU",
-        "count": 1
-      },
-      {
-        "code": "IT",
+        "code": "AT",
         "count": 1
       },
       {
@@ -1314,7 +1198,7 @@
         "count": 1
       },
       {
-        "code": "IL",
+        "code": "GH",
         "count": 1
       },
       {
@@ -1322,7 +1206,43 @@
         "count": 1
       },
       {
+        "code": "CH",
+        "count": 1
+      },
+      {
+        "code": "IT",
+        "count": 1
+      },
+      {
+        "code": "AM",
+        "count": 1
+      },
+      {
+        "code": "RO",
+        "count": 1
+      },
+      {
         "code": "IQ",
+        "count": 1
+      },
+      {
+        "code": "HU",
+        "count": 1
+      },
+      {
+        "code": "NO",
+        "count": 1
+      },
+      {
+        "code": "IL",
+        "count": 1
+      },
+      {
+        "code": "DK",
+        "count": 1
+      },
+      {
+        "code": "LT",
         "count": 1
       }
     ]
