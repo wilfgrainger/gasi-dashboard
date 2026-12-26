@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-26T05:55:05.939998+00:00",
+  "generated_at": "2026-12-26T13:06:46.848715+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-26T05:55:05.939998+00:00",
+      "last_success": "2026-12-26T13:06:46.848715+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-26T05:55:05.939998+00:00",
+      "last_success": "2026-12-26T13:06:46.848715+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-26T05:55:05.939998+00:00",
+      "last_success": "2026-12-26T13:06:46.848715+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-26T05:55:05.939998+00:00",
+      "last_success": "2026-12-26T13:06:46.848715+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-26T05:55:05.939998+00:00",
+      "last_success": "2026-12-26T13:06:46.848715+00:00",
       "error": null
     },
     "urlhaus": {
@@ -51,10 +51,10 @@
       },
       {
         "source": "nvd",
-        "current": 3875,
-        "baseline": 4960.0,
+        "current": 3903,
+        "baseline": 4933.5,
         "weight": 0.3,
-        "score": 3.9
+        "score": 4.0
       }
     ]
   },
@@ -692,14 +692,14 @@
     ]
   },
   "nvd": {
-    "total": 239,
+    "total": 193,
     "severity_counts": {
-      "CRITICAL": 13,
-      "HIGH": 89,
-      "MEDIUM": 117,
-      "LOW": 7
+      "CRITICAL": 15,
+      "HIGH": 81,
+      "MEDIUM": 91,
+      "LOW": 6
     },
-    "unrated_count": 13,
+    "unrated_count": 0,
     "cves": [
       {
         "cve_id": "CVE-2026-146900",
@@ -730,6 +730,13 @@
         "published": "2026-12-26T04:18:14.210"
       },
       {
+        "cve_id": "CVE-2026-160191",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass.\n\nThis issue affects Apinizer API GW: before 2027.01.02.",
+        "published": "2026-12-26T12:18:31.300"
+      },
+      {
         "cve_id": "CVE-2026-108172",
         "severity": "CRITICAL",
         "base_score": 9.6,
@@ -737,18 +744,11 @@
         "published": "2026-12-25T23:18:12.170"
       },
       {
-        "cve_id": "CVE-2026-113346",
+        "cve_id": "CVE-2026-160190",
         "severity": "CRITICAL",
-        "base_score": 9.3,
-        "description": "Missing Critical Step in Authentication in NEC Platforms,Ltd UNIVERGE SV9100 UC Suite V7.7.3 and earlier allows an unauthenticated third party to gain unauthorized access to information on the server\u2026",
-        "published": "2026-12-25T06:18:20.670"
-      },
-      {
-        "cve_id": "CVE-2026-143802",
-        "severity": "CRITICAL",
-        "base_score": 9.3,
-        "description": "Authorization Bypass Through User-Controlled Key vulnerability in the Vestel Smart Life API, part of the vendor-hosted Vestel Smart Life cloud backend, allows an authenticated attacker to take contro\u2026",
-        "published": "2026-12-25T07:18:27.903"
+        "base_score": 9.4,
+        "description": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass.\n\nThis issue affects Apinizer API GW: before 2027.01.02.",
+        "published": "2026-12-26T12:18:31.133"
       },
       {
         "cve_id": "CVE-2026-112890",
@@ -793,32 +793,25 @@
         "published": "2026-12-26T02:18:55.650"
       },
       {
+        "cve_id": "CVE-2026-105084",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "translate5 before 7.40.6 enables an obsolete worker API endpoint for background processing.",
+        "published": "2026-12-26T06:17:20.190"
+      },
+      {
+        "cve_id": "CVE-2026-160189",
+        "severity": "CRITICAL",
+        "base_score": 9.1,
+        "description": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass.\n\nThis issue affects Apinizer API GW: before 2027.01.02.",
+        "published": "2026-12-26T12:18:30.337"
+      },
+      {
         "cve_id": "CVE-2026-111796",
         "severity": "HIGH",
         "base_score": 8.9,
         "description": "SPIP 4.4.25 contains an unauthenticated stored (persistent) cross-site scripting (XSS) vulnerability in its forum component. The forum message \"site reference URL\" field (url_site) is not validated a\u2026",
         "published": "2026-12-26T01:18:00.840"
-      },
-      {
-        "cve_id": "CVE-2026-159697",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "NocoBase @nocobase/plugin-file-manager before 2.2.65 contains an incorrect authorization vulnerability in the attachments:create action that allows authenticated users to modify storage configuration\u2026",
-        "published": "2026-12-25T11:18:02.863"
-      },
-      {
-        "cve_id": "CVE-2026-159702",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "TastyIgniter ti-ext-user 4.0.0 before 4.4.3 and core 4.0.0 before 4.6.5 contain a mass assignment privilege escalation vulnerability in the staff account form. Any authenticated staff member can post\u2026",
-        "published": "2026-12-25T11:18:03.847"
-      },
-      {
-        "cve_id": "CVE-2026-159714",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In JetBrains Hub before 2026.3.2121 group synchronization identified Google Workspace groups by name instead of ID, enabling privilege escalation.",
-        "published": "2026-12-25T12:19:40.897"
       },
       {
         "cve_id": "CVE-2026-150905",
@@ -891,25 +884,32 @@
         "published": "2026-12-26T04:18:13.650"
       },
       {
-        "cve_id": "CVE-2026-94234",
+        "cve_id": "CVE-2026-158759",
         "severity": "HIGH",
-        "base_score": 8.7,
-        "description": "The EMMA APP has an identity authentication bypass vulnerability. Successful exploitation of this vulnerability may allow an attacker to change the password without authentication.",
-        "published": "2026-12-25T09:18:02.433"
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Cross Site Request Forgery.This issue affects VikBooking Hotel Booking Engine & PMS\u2026",
+        "published": "2026-12-26T08:17:21.750"
       },
       {
-        "cve_id": "CVE-2026-158625",
-        "severity": "MEDIUM",
-        "base_score": 6.9,
-        "description": "This vulnerability exists in UX4G OTP component due to inadequate re-evaluation of the lockout state when it changes at runtime. A remote attacker could exploit this vulnerability by continuing to su\u2026",
-        "published": "2026-12-25T07:18:32.330"
+        "cve_id": "CVE-2026-159023",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Xfinitysoft Order Limit for WooCommerce wc-order-limit-lite allows Cross Site Request Forgery.This issue affects Order Limit for WooCommerce: from n\u2026",
+        "published": "2026-12-26T09:17:19.173"
       },
       {
-        "cve_id": "CVE-2026-159710",
-        "severity": "MEDIUM",
-        "base_score": 6.9,
-        "description": "An authorization bypass in the getNotes WebSocket command handler (meshuser.js) in MeshCentral before 1.3.3 allows a remote authenticated user who has the \"Manage Users\" permission and is restricted\u2026",
-        "published": "2026-12-25T08:19:06.550"
+        "cve_id": "CVE-2026-152341",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in ThemeGrill Masteriyo - LMS learning-management-system allows Cross Site Request Forgery.This issue affects Masteriyo - LMS: from n/a before 3.5.3.",
+        "published": "2026-12-26T10:17:50.473"
+      },
+      {
+        "cve_id": "CVE-2026-158772",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Deserialization of Untrusted Data vulnerability in AtlasAiDev Text To Speech TTS Accessibility text-to-audio allows Object Injection.This issue affects Text To Speech TTS Accessibility: from n/a befo\u2026",
+        "published": "2026-12-26T10:17:51.887"
       },
       {
         "cve_id": "CVE-2026-146898",
@@ -954,60 +954,67 @@
         "published": "2026-12-25T15:17:58.073"
       },
       {
-        "cve_id": "CVE-2026-159312",
+        "cve_id": "CVE-2026-157001",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force SureDash suredash allows Stored XSS.This issue affects SureDash: from n/a before\u2026",
-        "published": "2026-12-25T08:19:04.387"
+        "description": "Authorization Bypass Through User-Controlled Key vulnerability in xnau webdesign Participants Database participants-database allows Exploiting Incorrectly Configured Access Control Security Levels.Th\u2026",
+        "published": "2026-12-25T13:18:11.200"
       },
       {
-        "cve_id": "CVE-2026-159668",
+        "cve_id": "CVE-2026-157007",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Podlove org Podlove Podcast Publisher podlove-podcasting-plugin-for-wordpress allows Stored XSS.T\u2026",
-        "published": "2026-12-25T08:19:06.013"
+        "description": "Missing Authorization vulnerability in Patterns In The Cloud Autoship Cloud for WooCommerce Subscription Products autoship-cloud allows Exploiting Incorrectly Configured Access Control Security Level\u2026",
+        "published": "2026-12-25T13:18:11.390"
       },
       {
-        "cve_id": "CVE-2026-159313",
+        "cve_id": "CVE-2026-158663",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in AtlasAiDev MCP Server for WordPress ai-workflow-automation-ai-agent-hub allows Stored XSS.This is\u2026",
-        "published": "2026-12-25T09:18:00.523"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in g5theme Essential Real Estate essential-real-estate allows Stored XSS.This issue affects Essentia\u2026",
+        "published": "2026-12-25T13:18:11.773"
       },
       {
-        "cve_id": "CVE-2026-159653",
+        "cve_id": "CVE-2026-152559",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "A flaw has been found in OpenAirInterface oai-cn5g-amf up to 2.2.2. The affected element is the function handle_itti_message of the file src/amf-app/amf_app.cpp of the component Namf_Communication SB\u2026",
-        "published": "2026-12-25T09:18:01.807"
+        "description": "Missing Authorization vulnerability in WP Desk Custom Price for WooCommerce custom-price-for-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Cus\u2026",
+        "published": "2026-12-25T14:19:01.643"
       },
       {
-        "cve_id": "CVE-2026-159318",
+        "cve_id": "CVE-2026-152573",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in TMS Booking System Trafft booking-system-trafft allows Stored XSS.This issue affects Booking Syst\u2026",
-        "published": "2026-12-25T10:18:02.387"
+        "description": "Missing Authorization vulnerability in WP Desk Flexible PDF Coupons flexible-coupons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Flexible PDF Coupons: f\u2026",
+        "published": "2026-12-25T14:19:02.203"
       },
       {
-        "cve_id": "CVE-2026-159654",
+        "cve_id": "CVE-2026-152580",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "A vulnerability has been found in OpenAirInterface oai-cn5g-udr 2.2.0/2.2.1/2.2.2. The impacted element is the function update_authentication_subscription of the file src/udr_app/database/mysql_db.cp\u2026",
-        "published": "2026-12-25T10:18:02.577"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Codepeople Appointment Hour Booking appointment-hour-booking allows Stored XSS.This issue affects\u2026",
+        "published": "2026-12-25T14:19:02.570"
       },
       {
-        "cve_id": "CVE-2026-159682",
+        "cve_id": "CVE-2026-156995",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPKoi WordPress Themes WPKoi Templates for Elementor wpkoi-templates-for-elementor allows Stored\u2026",
-        "published": "2026-12-25T10:18:03.807"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in g5theme Essential Real Estate essential-real-estate allows Stored XSS.This issue affects Essentia\u2026",
+        "published": "2026-12-25T14:19:02.773"
       },
       {
-        "cve_id": "CVE-2026-159356",
-        "severity": "LOW",
-        "base_score": 3.3,
-        "description": "A vulnerability has been found in libsndfile up to 1.2.2. This vulnerability affects the function aiff_rewrite_header of the file src/aiff.c of the component AIFF File Handler. Such manipulation lead\u2026",
-        "published": "2026-12-25T06:18:22.160"
+        "cve_id": "CVE-2026-157138",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Missing Authorization vulnerability in Rometheme RomethemeForm For Elementor romethemeform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects RomethemeForm For\u2026",
+        "published": "2026-12-25T14:19:02.967"
+      },
+      {
+        "cve_id": "CVE-2026-157194",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wp Directory Kit WP Directory Kit wpdirectorykit allows Stored XSS.This issue affects WP Director\u2026",
+        "published": "2026-12-25T14:19:03.710"
       },
       {
         "cve_id": "CVE-2026-132134",
@@ -1052,8 +1059,8 @@
         "published": "2026-12-25T23:18:13.683"
       }
     ],
-    "last_7d_count": 3875,
-    "baseline_7d": 4960.0
+    "last_7d_count": 3903,
+    "baseline_7d": 4933.5
   },
   "isc": {
     "date": "2026-12-25",
@@ -1112,20 +1119,20 @@
   },
   "origins": {
     "since": "2026-12-25",
-    "network_count": 1600,
-    "unmatched_count": 0,
+    "network_count": 1622,
+    "unmatched_count": 1,
     "countries": [
       {
         "code": "US",
-        "count": 829
+        "count": 828
       },
       {
         "code": "BE",
-        "count": 221
+        "count": 240
       },
       {
         "code": "HK",
-        "count": 83
+        "count": 84
       },
       {
         "code": "NL",
@@ -1133,7 +1140,7 @@
       },
       {
         "code": "DE",
-        "count": 57
+        "count": 58
       },
       {
         "code": "GB",
@@ -1141,7 +1148,7 @@
       },
       {
         "code": "CN",
-        "count": 40
+        "count": 39
       },
       {
         "code": "SG",
@@ -1168,11 +1175,11 @@
         "count": 13
       },
       {
-        "code": "VN",
+        "code": "FR",
         "count": 12
       },
       {
-        "code": "FR",
+        "code": "VN",
         "count": 12
       },
       {
@@ -1185,14 +1192,14 @@
       },
       {
         "code": "ID",
+        "count": 10
+      },
+      {
+        "code": "PH",
         "count": 9
       },
       {
         "code": "RU",
-        "count": 9
-      },
-      {
-        "code": "PH",
         "count": 9
       },
       {
@@ -1208,15 +1215,19 @@
         "count": 7
       },
       {
-        "code": "BD",
-        "count": 4
-      },
-      {
         "code": "AD",
         "count": 4
       },
       {
-        "code": "TR",
+        "code": "BD",
+        "count": 4
+      },
+      {
+        "code": "MY",
+        "count": 3
+      },
+      {
+        "code": "SC",
         "count": 3
       },
       {
@@ -1224,16 +1235,12 @@
         "count": 3
       },
       {
-        "code": "MY",
-        "count": 3
-      },
-      {
         "code": "SE",
         "count": 3
       },
       {
-        "code": "SC",
-        "count": 2
+        "code": "TR",
+        "count": 3
       },
       {
         "code": "LU",
@@ -1244,47 +1251,15 @@
         "count": 2
       },
       {
-        "code": "LT",
-        "count": 2
-      },
-      {
         "code": "IR",
         "count": 2
-      },
-      {
-        "code": "UA",
-        "count": 1
-      },
-      {
-        "code": "IQ",
-        "count": 1
-      },
-      {
-        "code": "HU",
-        "count": 1
-      },
-      {
-        "code": "MU",
-        "count": 1
-      },
-      {
-        "code": "MD",
-        "count": 1
       },
       {
         "code": "IL",
         "count": 1
       },
       {
-        "code": "GH",
-        "count": 1
-      },
-      {
-        "code": "NO",
-        "count": 1
-      },
-      {
-        "code": "CM",
+        "code": "UA",
         "count": 1
       },
       {
@@ -1292,7 +1267,43 @@
         "count": 1
       },
       {
-        "code": "IT",
+        "code": "CL",
+        "count": 1
+      },
+      {
+        "code": "GH",
+        "count": 1
+      },
+      {
+        "code": "MU",
+        "count": 1
+      },
+      {
+        "code": "LT",
+        "count": 1
+      },
+      {
+        "code": "DK",
+        "count": 1
+      },
+      {
+        "code": "NO",
+        "count": 1
+      },
+      {
+        "code": "MD",
+        "count": 1
+      },
+      {
+        "code": "CH",
+        "count": 1
+      },
+      {
+        "code": "CM",
+        "count": 1
+      },
+      {
+        "code": "HU",
         "count": 1
       },
       {
@@ -1300,11 +1311,11 @@
         "count": 1
       },
       {
-        "code": "CL",
+        "code": "IT",
         "count": 1
       },
       {
-        "code": "DK",
+        "code": "IQ",
         "count": 1
       }
     ]
