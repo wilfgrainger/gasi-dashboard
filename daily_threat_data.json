@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-27T22:18:02.693021+00:00",
+  "generated_at": "2026-12-28T06:38:49.438738+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-27T22:18:02.693021+00:00",
+      "last_success": "2026-12-28T06:38:49.438738+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-27T22:18:02.693021+00:00",
+      "last_success": "2026-12-28T06:38:49.438738+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-27T22:18:02.693021+00:00",
+      "last_success": "2026-12-28T06:38:49.438738+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-27T22:18:02.693021+00:00",
+      "last_success": "2026-12-28T06:38:49.438738+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-27T22:18:02.693021+00:00",
+      "last_success": "2026-12-28T06:38:49.438738+00:00",
       "error": null
     },
     "urlhaus": {
@@ -45,16 +45,16 @@
       {
         "source": "cisa_kev",
         "current": 59,
-        "baseline": 28.5,
+        "baseline": 28.4,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 3849,
-        "baseline": 4951.8,
+        "current": 3988,
+        "baseline": 4950.5,
         "weight": 0.3,
-        "score": 3.9
+        "score": 4.0
       }
     ]
   },
@@ -62,21 +62,21 @@
     "total_catalog_count": 1867,
     "recent_30d_count": 59,
     "windows_30d": [
-      18,
       17,
-      28,
-      27,
-      31,
-      20,
-      23,
+      17,
+      30,
       26,
+      30,
+      21,
+      23,
+      25,
       29,
-      43,
-      34,
-      46,
+      44,
+      35,
+      44,
       59
     ],
-    "baseline_30d": 28.5,
+    "baseline_30d": 28.4,
     "ransomware_30d_count": 1,
     "vendors_30d": [
       {
@@ -665,14 +665,14 @@
     ]
   },
   "nvd": {
-    "total": 354,
+    "total": 369,
     "severity_counts": {
-      "CRITICAL": 15,
-      "HIGH": 83,
-      "MEDIUM": 152,
+      "CRITICAL": 28,
+      "HIGH": 117,
+      "MEDIUM": 169,
       "LOW": 10
     },
-    "unrated_count": 94,
+    "unrated_count": 45,
     "cves": [
       {
         "cve_id": "CVE-2026-160176",
@@ -687,6 +687,27 @@
         "base_score": 10.0,
         "description": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The\u2026",
         "published": "2026-12-27T14:19:39.937"
+      },
+      {
+        "cve_id": "CVE-2026-160317",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A vulnerability was detected in Tektronix Series DPO up to 2.24.4/2.26.13/2.28.19. Affected is an unknown function of the component SetSFPAdapterInfo daemon. Performing a manipulation results in os c\u2026",
+        "published": "2026-12-27T22:19:00.697"
+      },
+      {
+        "cve_id": "CVE-2026-160651",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Un\u2026",
+        "published": "2026-12-28T02:19:19.840"
+      },
+      {
+        "cve_id": "CVE-2026-160487",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "A security vulnerability has been detected in TRENDnet TEW-632BRP 1.10B32. Impacted is the function httpd_main of the file /sbin/httpd of the component HNAP Handler. Such manipulation leads to missin\u2026",
+        "published": "2026-12-28T03:18:03.160"
       },
       {
         "cve_id": "CVE-2026-160185",
@@ -724,11 +745,18 @@
         "published": "2026-12-27T21:18:01.777"
       },
       {
-        "cve_id": "CVE-2026-160415",
+        "cve_id": "CVE-2026-160325",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated attackers to invoke plugin methods through the Socket.IO callMethod event handler. Attackers reaching p\u2026",
-        "published": "2026-12-26T22:18:40.837"
+        "base_score": 9.9,
+        "description": "A vulnerability was identified in Easypanel up to 2.32.0. This issue affects the function services.wordpress.activatePlugin/services.wordpress.createUser/services.wordpress.optionAdd/services.wordpre\u2026",
+        "published": "2026-12-27T23:18:03.283"
+      },
+      {
+        "cve_id": "CVE-2026-160464",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "A security flaw has been discovered in GL.iNet AR150, SF1200, S1300 and USB150 3.216/3.218. Impacted is an unknown function of the file /api/internet/ping of the component Ping/Traceroute. Performing\u2026",
+        "published": "2026-12-28T00:19:08.253"
       },
       {
         "cve_id": "CVE-2026-160551",
@@ -745,39 +773,11 @@
         "published": "2026-12-27T14:19:41.713"
       },
       {
-        "cve_id": "CVE-2026-160196",
+        "cve_id": "CVE-2026-138599",
         "severity": "CRITICAL",
-        "base_score": 9.6,
-        "description": "A vulnerability was found in OrchestratorInc agent-orchestrator up to 0.14.5. This impacts the function terminalMuxHandler of the file backend/internal/httpd/terminal_mux.go of the component Terminal\u2026",
-        "published": "2026-12-27T17:18:00.140"
-      },
-      {
-        "cve_id": "CVE-2026-160242",
-        "severity": "CRITICAL",
-        "base_score": 9.6,
-        "description": "A security vulnerability has been detected in GoYourLife GOLiFE CARE X 2.02.05. Affected is an unknown function of the component BLE Firmware Command Handler. Such manipulation leads to out-of-bounds\u2026",
-        "published": "2026-12-27T18:19:23.960"
-      },
-      {
-        "cve_id": "CVE-2026-160414",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in as contacts by using the contact's email address as both username and password.\u2026",
-        "published": "2026-12-26T22:18:40.553"
-      },
-      {
-        "cve_id": "CVE-2026-160556",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "omxremote through 0.2.0 contains a path traversal vulnerability in httpRemoveFile() that allows unauthenticated attackers to delete files outside the media directory by injecting ../ sequences. Attac\u2026",
-        "published": "2026-12-27T14:19:41.893"
-      },
-      {
-        "cve_id": "CVE-2026-160567",
-        "severity": "CRITICAL",
-        "base_score": 9.1,
-        "description": "OpenCOOP opencode-plugin before 1.15.0 contains a missing authentication vulnerability in host mode that allows remote attackers to dispatch MCP tool calls on /mcp, /sse and /messages without authent\u2026",
-        "published": "2026-12-27T14:19:44.177"
+        "base_score": 9.8,
+        "description": "Pexip Infinity before 41.2, plus 42.0, is affected by improper input validation that allows a remote attacker to execute code remotely as an unprivileged user on a Pexip Infinity Conferencing Node.",
+        "published": "2026-12-28T02:19:18.320"
       },
       {
         "cve_id": "CVE-2026-152549",
@@ -829,88 +829,74 @@
         "published": "2026-12-27T15:18:07.733"
       },
       {
-        "cve_id": "CVE-2026-55802",
+        "cve_id": "CVE-2026-160320",
         "severity": "HIGH",
-        "base_score": 8.7,
-        "description": "MinIO AIStor from RELEASE.2022-04-29T01-27-09Z and before RELEASE.2026-05-28T20-50-32Z does not validate the iss (issuer) claim of a JWT presented to the STS AssumeRoleWithWebIdentity and AssumeRoleW\u2026",
-        "published": "2026-12-27T06:18:08.137"
+        "base_score": 8.8,
+        "description": "A flaw has been found in QiYou iYouInstaller 7.2.0.187. Affected by this vulnerability is the function sub_140001754 in the library JYWinRing0.sys of the component Kernel-Mode Driver. Executing a man\u2026",
+        "published": "2026-12-27T22:19:00.970"
       },
       {
-        "cve_id": "CVE-2026-160591",
+        "cve_id": "CVE-2026-160635",
         "severity": "HIGH",
-        "base_score": 8.5,
-        "description": "Vim is an open source, command line text editor. Prior to 9.2.1608, a key code (t_xx or a <key> name) can be set from a modeline or in the sandbox, even with 'modelinestrict', so a crafted file can t\u2026",
-        "published": "2026-12-27T20:19:40.590"
+        "base_score": 8.8,
+        "description": "facileManager before 6.0.11 contains an incorrect authorization vulnerability in fm_users::editUser() that allows authenticated non-admin users to modify authorization columns like user_group and acc\u2026",
+        "published": "2026-12-28T00:19:11.780"
       },
       {
-        "cve_id": "CVE-2026-159221",
+        "cve_id": "CVE-2026-160666",
         "severity": "HIGH",
-        "base_score": 8.4,
-        "description": "DBMail before 3.5.7 is vulnerable to an unauthenticated IMAP client sending an empty CRAM-MD5 response to log into any active account stored with cleartext passwords. Only configurations allowing AUT\u2026",
-        "published": "2026-12-27T04:18:04.130"
+        "base_score": 8.8,
+        "description": "Magic before 24.5.19 contains an insufficient session expiration vulnerability in the refresh-ticket endpoint that allows users to renew tokens without database validation. Attackers with revoked rol\u2026",
+        "published": "2026-12-28T02:19:22.810"
       },
       {
-        "cve_id": "CVE-2026-160412",
+        "cve_id": "CVE-2026-160672",
         "severity": "HIGH",
-        "base_score": 8.3,
-        "description": "Kan before 0.9.0 contains an authorization bypass vulnerability that allows workspace members to hijack other memberships by supplying a memberPublicId in an invite magic-link callbackURL. Attackers\u2026",
-        "published": "2026-12-26T22:18:40.093"
+        "base_score": 8.8,
+        "description": "Magic before 24.5.19 contains a credential disclosure vulnerability that allows sandboxed Hyperlambda to set arbitrary response headers through the response.headers.set slot in SetHeader.cs. Remote a\u2026",
+        "published": "2026-12-28T02:19:23.897"
       },
       {
-        "cve_id": "CVE-2026-160445",
+        "cve_id": "CVE-2026-86559",
         "severity": "HIGH",
-        "base_score": 8.2,
-        "description": "Mouthful 1.1.1 through 1.2.0 contains an authentication bypass vulnerability in Router.Login() that ignores the disablePasswordLogin setting on OAuth-only instances. Unauthenticated attackers can sen\u2026",
-        "published": "2026-12-27T04:18:05.563"
+        "base_score": 8.8,
+        "description": "The ZTE ZXSCP 1.0 product contains an unauthenticated interface, enabling attackers to spoof certain camera models to access the system.",
+        "published": "2026-12-28T04:18:04.737"
       },
       {
-        "cve_id": "CVE-2026-160553",
+        "cve_id": "CVE-2026-137692",
         "severity": "HIGH",
-        "base_score": 8.2,
-        "description": "Gossa through 1.1.2 contains an improper path equivalence resolution vulnerability in enforcePath() that allows unauthenticated attackers to bypass hidden-file restrictions by omitting the leading sl\u2026",
-        "published": "2026-12-27T14:19:41.297"
+        "base_score": 8.8,
+        "description": "TTSSH2 provided by TeraTerm Project contains an integer underflow vulnerability in an error handler. If a user connects to a malicious server, Tera Term may crash, or arbitrary code may be executed.",
+        "published": "2026-12-28T05:19:36.640"
       },
       {
-        "cve_id": "CVE-2026-160575",
+        "cve_id": "CVE-2026-137693",
         "severity": "HIGH",
-        "base_score": 8.2,
-        "description": "istanbul-middleware-ts before 1.1.5 contains a path traversal vulnerability that allows unauthenticated remote attackers to read and write files by supplying unvalidated coverage file paths to the PO\u2026",
-        "published": "2026-12-27T14:19:50.460"
+        "base_score": 8.8,
+        "description": "Tera Term and UTF-8 TeraTerm Pro provided by TeraTerm Project contain an out-of-bounds write vulnerability. If a user connects to a malicious server, the affected product may crash, or arbitrary code\u2026",
+        "published": "2026-12-28T05:19:36.907"
       },
       {
-        "cve_id": "CVE-2026-160578",
+        "cve_id": "CVE-2026-160695",
         "severity": "HIGH",
-        "base_score": 8.2,
-        "description": "NASA CryptoLib through 1.5.2 contains an out-of-bounds read vulnerability in Crypto_TC_ProcessSecurity_Cam() that copies IV, sequence number and pad length fields without validating frame length. Att\u2026",
-        "published": "2026-12-27T14:19:51.050"
+        "base_score": 8.8,
+        "description": "The local API server in BloopAI Vibe Kanban (npm package vibe-kanban) before 0.1.47 listens on 127.0.0.1 without authentication and relied only on an Origin check, which also accepted any request who\u2026",
+        "published": "2026-12-28T05:19:40.560"
       },
       {
-        "cve_id": "CVE-2026-159222",
+        "cve_id": "CVE-2026-103637",
         "severity": "MEDIUM",
         "base_score": 6.9,
-        "description": "DBMail before 3.5.7 has an integer overflow that leads to an out-of-bounds write in memcpy, and a dbmail-imapd process crash.",
-        "published": "2026-12-27T04:18:04.343"
+        "description": "Server-Side request forgery (SSRF) vulnerability in JiranSoft CrossEditor4 allows Server Side Request Forgery.\n\nThis issue affects CrossEditor4: from 4.0.0.01 through 4.6.1.06.",
+        "published": "2026-12-28T05:19:34.067"
       },
       {
-        "cve_id": "CVE-2026-55815",
+        "cve_id": "CVE-2026-157207",
         "severity": "MEDIUM",
         "base_score": 6.9,
-        "description": "MinIO AIStor from RELEASE.2023-07-07T07-13-57Z and before RELEASE.2026-05-28T20-50-32Z performs no authentication or authorization check on the site-replication network performance test endpoints POS\u2026",
-        "published": "2026-12-27T06:18:08.450"
-      },
-      {
-        "cve_id": "CVE-2026-160447",
-        "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "VaulTLS 1.2.0 before 1.5.0 contains an improper certificate validation vulnerability in the ACME revoke_cert handler that allows unauthenticated attackers to revoke other parties' certificates by ser\u2026",
-        "published": "2026-12-27T04:18:05.940"
-      },
-      {
-        "cve_id": "CVE-2026-160452",
-        "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "Yunion Cloudpods through 4.1.0-rc.4 contains an external control of file name vulnerability in the image service because SQemuImage.CheckNoBackingFile() ignores VMDK extent and qcow2 data-file refere\u2026",
-        "published": "2026-12-27T04:18:06.967"
+        "description": "Relative path traversal and External control of file name or path vulnerability in bizwell xClick allows Path Traversal and Accessing Functionality Not Properly Constrained by ACLs.\n\nThis issue affec\u2026",
+        "published": "2026-12-28T05:19:38.643"
       },
       {
         "cve_id": "CVE-2026-159403",
@@ -990,18 +976,18 @@
         "published": "2026-12-27T18:19:14.937"
       },
       {
-        "cve_id": "CVE-2026-160416",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Bazarr 1.3.1 before 1.6.3-beta.11 contains a path traversal vulnerability in backup_download() that allows unauthenticated attackers to read files outside the backup folder. Attackers can request /sy\u2026",
-        "published": "2026-12-26T22:18:41.133"
+        "cve_id": "CVE-2026-157004",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in David Lingren Media LIbrary Assistant media-library-assistant allows Stored XSS.This issue affect\u2026",
+        "published": "2026-12-27T18:19:17.043"
       },
       {
-        "cve_id": "CVE-2026-160141",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "A weakness has been identified in doramart DoraCMS up to 1.1.1. Impacted is an unknown function of the file routes/users.js. Executing a manipulation can lead to improper restriction of excessive aut\u2026",
-        "published": "2026-12-27T03:17:39.323"
+        "cve_id": "CVE-2026-157005",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in David Lingren Media LIbrary Assistant media-library-assistant allows Stored XSS.This issue affect\u2026",
+        "published": "2026-12-27T18:19:17.230"
       },
       {
         "cve_id": "CVE-2026-160174",
@@ -1032,11 +1018,11 @@
         "published": "2026-12-27T18:19:23.273"
       },
       {
-        "cve_id": "CVE-2026-160148",
+        "cve_id": "CVE-2026-160498",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "A vulnerability has been found in ggml-org llama.cpp up to b13235. The impacted element is the function get_arr of the file src/llama-model-loader.cpp. The manipulation leads to numeric truncation er\u2026",
-        "published": "2026-12-27T05:19:28.980"
+        "base_score": 3.5,
+        "description": "A flaw has been found in MasterKale SimpleWebAuthn up to 13.3.1. Impacted is the function validateCertificatePath of the file packages/server/src/helpers/validateCertificatePath.ts of the component C\u2026",
+        "published": "2026-12-28T05:19:40.040"
       },
       {
         "cve_id": "CVE-2026-160245",
@@ -1046,177 +1032,307 @@
         "published": "2026-12-27T19:18:11.573"
       },
       {
-        "cve_id": "CVE-2026-160143",
+        "cve_id": "CVE-2026-160497",
         "severity": "LOW",
-        "base_score": 2.7,
-        "description": "A vulnerability was detected in doramart DoraCMS up to 1.1.1. The impacted element is an unknown function of the file routes/admin.js of the component Admin Panel Content Template Management. The man\u2026",
-        "published": "2026-12-27T04:18:04.763"
+        "base_score": 3.3,
+        "description": "A vulnerability was detected in humanwhocodes humanfs up to 0.16.7. This issue affects the function copy/copyAll of the file packages/node/src/node-hfs.js of the component humanfs-node. The manipulat\u2026",
+        "published": "2026-12-28T05:19:39.750"
       },
       {
-        "cve_id": "CVE-2026-154312",
+        "cve_id": "CVE-2026-160638",
         "severity": "LOW",
-        "base_score": 2.1,
-        "description": "Incorrect Authorization vulnerability in Ash.Type.Struct in ash-project ash allows an actor who runs a generic action, calculation or load that returns resource records to read private fields of thos\u2026",
-        "published": "2026-12-26T23:18:01.930"
+        "base_score": 3.1,
+        "description": "oc through 0.5.10 contains a cookie disclosure vulnerability that allows subdomain-controlling attackers to receive session cookies because its cookie jar does not mark Domain-less cookies as host-on\u2026",
+        "published": "2026-12-28T00:19:12.520"
+      },
+      {
+        "cve_id": "CVE-2026-160326",
+        "severity": "LOW",
+        "base_score": 2.3,
+        "description": "A security flaw has been discovered in Easypanel up to 2.32.2. Impacted is the function users.createUser/users.destroyUser/users.updateUser of the file backend.js of the component License Seat Enforc\u2026",
+        "published": "2026-12-28T00:19:07.673"
+      },
+      {
+        "cve_id": "CVE-2026-118872",
+        "severity": "LOW",
+        "base_score": 2.0,
+        "description": "An improper access control vulnerability exists in the Third-Party Proxy Service Module of the ZTE Z80 Ultra App Center. Successful exploitation may compromise integrity.",
+        "published": "2026-12-28T03:18:02.453"
       }
     ],
-    "last_7d_count": 3849,
-    "baseline_7d": 4951.8
+    "last_7d_count": 3988,
+    "baseline_7d": 4950.5
   },
   "isc": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "ports": [
       {
         "port": 443,
-        "records": 2881314,
-        "sources": 17912
+        "records": 23057,
+        "sources": 569
       },
       {
         "port": 2222,
-        "records": 1373415,
-        "sources": 10961
-      },
-      {
-        "port": 22,
-        "records": 1109397,
-        "sources": 16401
+        "records": 11517,
+        "sources": 952
       },
       {
         "port": 80,
-        "records": 986972,
-        "sources": 14543
+        "records": 11100,
+        "sources": 1379
+      },
+      {
+        "port": 22,
+        "records": 7380,
+        "sources": 912
       },
       {
         "port": 23,
-        "records": 814657,
-        "sources": 15243
+        "records": 6364,
+        "sources": 474
       },
       {
-        "port": 16881,
-        "records": 286165,
-        "sources": 3741
+        "port": 51413,
+        "records": 2351,
+        "sources": 181
       },
       {
-        "port": 8080,
-        "records": 256881,
-        "sources": 10164
+        "port": 7680,
+        "records": 1959,
+        "sources": 277
       },
       {
-        "port": 16767,
-        "records": 198166,
-        "sources": 4939
-      },
-      {
-        "port": 34863,
-        "records": 186281,
-        "sources": 8870
+        "port": 6881,
+        "records": 1606,
+        "sources": 122
       },
       {
         "port": 137,
-        "records": 162809,
-        "sources": 1417
+        "records": 1536,
+        "sources": 52
+      },
+      {
+        "port": 8080,
+        "records": 1253,
+        "sources": 357
       }
     ]
   },
   "origins": {
-    "since": "2026-12-26",
-    "network_count": 1634,
-    "unmatched_count": 2,
+    "since": "2026-12-27",
+    "network_count": 3558,
+    "unmatched_count": 0,
     "countries": [
       {
         "code": "US",
-        "count": 823
-      },
-      {
-        "code": "BE",
-        "count": 248
-      },
-      {
-        "code": "HK",
-        "count": 85
-      },
-      {
-        "code": "DE",
-        "count": 62
-      },
-      {
-        "code": "NL",
-        "count": 59
-      },
-      {
-        "code": "GB",
-        "count": 53
+        "count": 1339
       },
       {
         "code": "CN",
-        "count": 39
+        "count": 335
+      },
+      {
+        "code": "DE",
+        "count": 181
       },
       {
         "code": "SG",
-        "count": 25
+        "count": 164
       },
       {
-        "code": "JP",
-        "count": 25
+        "code": "BE",
+        "count": 146
       },
       {
-        "code": "KR",
-        "count": 23
+        "code": "NL",
+        "count": 114
+      },
+      {
+        "code": "HK",
+        "count": 101
       },
       {
         "code": "IN",
-        "count": 17
+        "count": 99
+      },
+      {
+        "code": "KR",
+        "count": 96
+      },
+      {
+        "code": "JP",
+        "count": 93
+      },
+      {
+        "code": "GB",
+        "count": 88
       },
       {
         "code": "BR",
-        "count": 15
+        "count": 87
       },
       {
-        "code": "FR",
-        "count": 14
-      },
-      {
-        "code": "TH",
-        "count": 13
-      },
-      {
-        "code": "AU",
-        "count": 12
-      },
-      {
-        "code": "ID",
-        "count": 11
-      },
-      {
-        "code": "BG",
-        "count": 11
-      },
-      {
-        "code": "VN",
-        "count": 10
-      },
-      {
-        "code": "TW",
-        "count": 9
-      },
-      {
-        "code": "CA",
-        "count": 9
+        "code": "MY",
+        "count": 77
       },
       {
         "code": "RU",
-        "count": 8
+        "count": 59
       },
       {
-        "code": "PH",
-        "count": 8
+        "code": "ID",
+        "count": 51
       },
       {
-        "code": "NG",
-        "count": 7
+        "code": "VN",
+        "count": 50
+      },
+      {
+        "code": "FR",
+        "count": 44
+      },
+      {
+        "code": "CA",
+        "count": 32
+      },
+      {
+        "code": "PK",
+        "count": 19
+      },
+      {
+        "code": "TW",
+        "count": 19
+      },
+      {
+        "code": "IR",
+        "count": 18
       },
       {
         "code": "SE",
+        "count": 18
+      },
+      {
+        "code": "AU",
+        "count": 16
+      },
+      {
+        "code": "MX",
+        "count": 14
+      },
+      {
+        "code": "BG",
+        "count": 14
+      },
+      {
+        "code": "CO",
+        "count": 13
+      },
+      {
+        "code": "BD",
+        "count": 13
+      },
+      {
+        "code": "PL",
+        "count": 12
+      },
+      {
+        "code": "UA",
+        "count": 11
+      },
+      {
+        "code": "TH",
+        "count": 11
+      },
+      {
+        "code": "NG",
+        "count": 9
+      },
+      {
+        "code": "CH",
+        "count": 9
+      },
+      {
+        "code": "KZ",
+        "count": 9
+      },
+      {
+        "code": "AR",
+        "count": 9
+      },
+      {
+        "code": "FI",
+        "count": 9
+      },
+      {
+        "code": "PH",
+        "count": 9
+      },
+      {
+        "code": "IT",
+        "count": 9
+      },
+      {
+        "code": "TR",
+        "count": 8
+      },
+      {
+        "code": "ZA",
+        "count": 8
+      },
+      {
+        "code": "ES",
+        "count": 7
+      },
+      {
+        "code": "LT",
+        "count": 7
+      },
+      {
+        "code": "KE",
+        "count": 6
+      },
+      {
+        "code": "EG",
+        "count": 6
+      },
+      {
+        "code": "IQ",
+        "count": 5
+      },
+      {
+        "code": "AE",
+        "count": 5
+      },
+      {
+        "code": "ET",
+        "count": 4
+      },
+      {
+        "code": "IE",
+        "count": 4
+      },
+      {
+        "code": "SC",
+        "count": 4
+      },
+      {
+        "code": "UZ",
+        "count": 4
+      },
+      {
+        "code": "AT",
+        "count": 4
+      },
+      {
+        "code": "CL",
+        "count": 4
+      },
+      {
+        "code": "RO",
+        "count": 4
+      },
+      {
+        "code": "BO",
         "count": 4
       },
       {
@@ -1224,75 +1340,75 @@
         "count": 4
       },
       {
-        "code": "SC",
+        "code": "PT",
         "count": 3
       },
       {
-        "code": "BD",
+        "code": "PE",
         "count": 3
       },
       {
-        "code": "AE",
+        "code": "ZM",
         "count": 3
       },
       {
-        "code": "MY",
+        "code": "SI",
         "count": 3
       },
       {
-        "code": "TR",
-        "count": 2
+        "code": "HU",
+        "count": 3
       },
       {
-        "code": "KZ",
-        "count": 2
+        "code": "PY",
+        "count": 3
+      },
+      {
+        "code": "DO",
+        "count": 3
+      },
+      {
+        "code": "MM",
+        "count": 3
       },
       {
         "code": "LU",
         "count": 2
       },
       {
-        "code": "AT",
+        "code": "IL",
         "count": 2
       },
       {
-        "code": "IL",
-        "count": 1
+        "code": "PA",
+        "count": 2
       },
       {
-        "code": "CH",
-        "count": 1
+        "code": "TZ",
+        "count": 2
       },
       {
-        "code": "HU",
-        "count": 1
+        "code": "NO",
+        "count": 2
       },
       {
-        "code": "MU",
-        "count": 1
+        "code": "UG",
+        "count": 2
       },
       {
-        "code": "FI",
-        "count": 1
-      },
-      {
-        "code": "AM",
-        "count": 1
-      },
-      {
-        "code": "RO",
-        "count": 1
-      },
-      {
-        "code": "DK",
-        "count": 1
+        "code": "VE",
+        "count": 2
       },
       {
         "code": "CM",
+        "count": 2
+      },
+      {
+        "code": "AO",
         "count": 1
       },
       {
-        "code": "IQ",
+        "code": "TM",
         "count": 1
       },
       {
@@ -1304,27 +1420,119 @@
         "count": 1
       },
       {
-        "code": "NO",
+        "code": "DK",
         "count": 1
       },
       {
-        "code": "UA",
+        "code": "MU",
         "count": 1
       },
       {
-        "code": "LT",
+        "code": "DZ",
         "count": 1
       },
       {
-        "code": "IT",
+        "code": "MA",
         "count": 1
       },
       {
-        "code": "CL",
+        "code": "LY",
         "count": 1
       },
       {
-        "code": "IR",
+        "code": "AM",
+        "count": 1
+      },
+      {
+        "code": "GR",
+        "count": 1
+      },
+      {
+        "code": "TN",
+        "count": 1
+      },
+      {
+        "code": "MK",
+        "count": 1
+      },
+      {
+        "code": "XK",
+        "count": 1
+      },
+      {
+        "code": "GE",
+        "count": 1
+      },
+      {
+        "code": "SN",
+        "count": 1
+      },
+      {
+        "code": "MN",
+        "count": 1
+      },
+      {
+        "code": "ZW",
+        "count": 1
+      },
+      {
+        "code": "HN",
+        "count": 1
+      },
+      {
+        "code": "RW",
+        "count": 1
+      },
+      {
+        "code": "GT",
+        "count": 1
+      },
+      {
+        "code": "PR",
+        "count": 1
+      },
+      {
+        "code": "MR",
+        "count": 1
+      },
+      {
+        "code": "KN",
+        "count": 1
+      },
+      {
+        "code": "OM",
+        "count": 1
+      },
+      {
+        "code": "BW",
+        "count": 1
+      },
+      {
+        "code": "MZ",
+        "count": 1
+      },
+      {
+        "code": "BN",
+        "count": 1
+      },
+      {
+        "code": "NP",
+        "count": 1
+      },
+      {
+        "code": "MO",
+        "count": 1
+      },
+      {
+        "code": "CZ",
+        "count": 1
+      },
+      {
+        "code": "LK",
+        "count": 1
+      },
+      {
+        "code": "AZ",
         "count": 1
       }
     ]
