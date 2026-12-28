@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T06:38:49.438738+00:00",
+  "generated_at": "2026-12-28T22:30:08.923710+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-28T06:38:49.438738+00:00",
+      "last_success": "2026-12-28T22:30:08.923710+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-28T06:38:49.438738+00:00",
+      "last_success": "2026-12-28T22:30:08.923710+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-28T06:38:49.438738+00:00",
+      "last_success": "2026-12-28T22:30:08.923710+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-28T06:38:49.438738+00:00",
+      "last_success": "2026-12-28T22:30:08.923710+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-28T06:38:49.438738+00:00",
+      "last_success": "2026-12-28T22:30:08.923710+00:00",
       "error": null
     },
     "urlhaus": {
@@ -39,28 +39,28 @@
     }
   },
   "threat_score": {
-    "score": 8.2,
+    "score": 8.1,
     "level": "Well above normal",
     "inputs": [
       {
         "source": "cisa_kev",
-        "current": 59,
+        "current": 62,
         "baseline": 28.4,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 3988,
-        "baseline": 4950.5,
+        "current": 3781,
+        "baseline": 5021.5,
         "weight": 0.3,
-        "score": 4.0
+        "score": 3.8
       }
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1867,
-    "recent_30d_count": 59,
+    "total_catalog_count": 1870,
+    "recent_30d_count": 62,
     "windows_30d": [
       17,
       17,
@@ -74,7 +74,7 @@
       44,
       35,
       44,
-      59
+      62
     ],
     "baseline_30d": 28.4,
     "ransomware_30d_count": 1,
@@ -88,6 +88,11 @@
         "name": "Microsoft",
         "count": 5,
         "ransomware": 1
+      },
+      {
+        "name": "Six Apart",
+        "count": 3,
+        "ransomware": 0
       },
       {
         "name": "Apple",
@@ -115,11 +120,6 @@
         "ransomware": 0
       },
       {
-        "name": "Six Apart",
-        "count": 2,
-        "ransomware": 0
-      },
-      {
         "name": "Veeam",
         "count": 2,
         "ransomware": 0
@@ -131,6 +131,33 @@
       }
     ],
     "recent": [
+      {
+        "cve_id": "CVE-2026-152654",
+        "vendor": "SonicWall",
+        "product": "SMA1000 Appliances",
+        "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "date_added": "2026-12-28",
+        "due_date": "2026-12-31",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-139968",
+        "vendor": "Six Apart",
+        "product": "Movable Type",
+        "name": "Six Apart Movable Type Code Injection Vulnerability",
+        "date_added": "2026-12-28",
+        "due_date": "2026-12-31",
+        "ransomware_use": "Unknown"
+      },
+      {
+        "cve_id": "CVE-2026-155261",
+        "vendor": "Rocket Software",
+        "product": "Rocket Terminal Emulator",
+        "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+        "date_added": "2026-12-28",
+        "due_date": "2026-12-31",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-156442",
         "vendor": "Quantum",
@@ -665,36 +692,15 @@
     ]
   },
   "nvd": {
-    "total": 369,
+    "total": 559,
     "severity_counts": {
-      "CRITICAL": 28,
-      "HIGH": 117,
-      "MEDIUM": 169,
-      "LOW": 10
+      "CRITICAL": 41,
+      "HIGH": 143,
+      "MEDIUM": 222,
+      "LOW": 62
     },
-    "unrated_count": 45,
+    "unrated_count": 91,
     "cves": [
-      {
-        "cve_id": "CVE-2026-160176",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_set_hostname of the component aoni_ipc. Performing a manipulation results in os command injection. It is poss\u2026",
-        "published": "2026-12-27T13:18:01.753"
-      },
-      {
-        "cve_id": "CVE-2026-160180",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The\u2026",
-        "published": "2026-12-27T14:19:39.937"
-      },
-      {
-        "cve_id": "CVE-2026-160317",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A vulnerability was detected in Tektronix Series DPO up to 2.24.4/2.26.13/2.28.19. Affected is an unknown function of the component SetSFPAdapterInfo daemon. Performing a manipulation results in os c\u2026",
-        "published": "2026-12-27T22:19:00.697"
-      },
       {
         "cve_id": "CVE-2026-160651",
         "severity": "CRITICAL",
@@ -710,39 +716,18 @@
         "published": "2026-12-28T03:18:03.160"
       },
       {
-        "cve_id": "CVE-2026-160185",
+        "cve_id": "CVE-2026-160603",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A vulnerability was determined in HestiaCP up to 1.10.5. Affected by this issue is some unknown functionality of the file /bin/v-change-web-domain-ftp-path. This manipulation of the argument ftp_path\u2026",
-        "published": "2026-12-27T15:18:08.020"
+        "base_score": 10.0,
+        "description": "A vulnerability was detected in Mercury MAX1500G 1.0_1.0.3_Build_20240624_Rel.41062. This vulnerability affects unknown code of the file /bin/dms of the component dms. The manipulation of the argumen\u2026",
+        "published": "2026-12-28T07:18:29.130"
       },
       {
-        "cve_id": "CVE-2026-160307",
+        "cve_id": "CVE-2026-145722",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A flaw has been found in Easypanel up to 2.30.0. This affects an unknown part of the file /ws/containerShell of the component Container Shell. This manipulation causes missing authorization. The atta\u2026",
-        "published": "2026-12-27T20:19:40.080"
-      },
-      {
-        "cve_id": "CVE-2026-160308",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A vulnerability has been found in Easypanel up to 2.32.0. This vulnerability affects the function projects.getDockerContainers of the component tRPC Endpoint. Such manipulation leads to missing autho\u2026",
-        "published": "2026-12-27T20:19:40.333"
-      },
-      {
-        "cve_id": "CVE-2026-160309",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A vulnerability was found in Easypanel up to 2.32.0. This issue affects some unknown processing of the file /ws/serviceLogs of the component serviceLogs WebSocket Endpoint. Performing a manipulation\u2026",
-        "published": "2026-12-27T21:18:01.523"
-      },
-      {
-        "cve_id": "CVE-2026-160310",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A vulnerability was determined in Easypanel up to 2.32.0. Impacted is an unknown function of the file /api/upload-code of the component Source Code Upload API Endpoint. Executing a manipulation of th\u2026",
-        "published": "2026-12-27T21:18:01.777"
+        "base_score": 10.0,
+        "description": "Local file inclusion in Systancia CyberElements Gate (formerly IPdiva) through 8.9.1 and CyberElements Cleanroom through 4.6.1. A remote attacker could exploit it in order to execute arbitrary comman\u2026",
+        "published": "2026-12-28T15:18:11.833"
       },
       {
         "cve_id": "CVE-2026-160325",
@@ -759,18 +744,53 @@
         "published": "2026-12-28T00:19:08.253"
       },
       {
-        "cve_id": "CVE-2026-160551",
+        "cve_id": "CVE-2026-160913",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function/function.php that allows unauthenticated attackers to bypass authentication because execution continues\u2026",
-        "published": "2026-12-27T14:19:40.917"
+        "base_score": 9.9,
+        "description": "Improper link resolution before file access ('link following') in RdiffRepo.fstat() in rdiffweb/core/librdiff.py in ikus-soft rdiffweb 7.2.2 and earlier (since 2.4.0) allows an authenticated user to\u2026",
+        "published": "2026-12-28T17:25:07.710"
       },
       {
-        "cve_id": "CVE-2026-160555",
+        "cve_id": "CVE-2026-161178",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport. Attackers can inject shell met\u2026",
-        "published": "2026-12-27T14:19:41.713"
+        "base_score": 9.9,
+        "description": "Arkeep is a self-hosted backup management tool for multiple servers built on Restic and Rclone. Prior to 0.6.0, an authenticated user with the non-admin user role can execute arbitrary shell commands\u2026",
+        "published": "2026-12-28T18:19:53.853"
+      },
+      {
+        "cve_id": "CVE-2026-161180",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "Borg Backup Server is a GUI manager for multiple Borg endpoints. Prior to 2.94.1, an authenticated non-admin user with access to an agent and the agent-scoped manage_plans permission can execute oper\u2026",
+        "published": "2026-12-28T18:19:54.187"
+      },
+      {
+        "cve_id": "CVE-2026-161262",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.0 until 3.12.10, requests under /_admin/aardvark/ receive an internal superuser context before authorization\u2026",
+        "published": "2026-12-28T22:19:29.247"
+      },
+      {
+        "cve_id": "CVE-2026-161268",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.12, Foxx management actions under /_admin/foxx/ lack an authorization check for running service JavaScri\u2026",
+        "published": "2026-12-28T22:19:30.280"
+      },
+      {
+        "cve_id": "CVE-2026-161273",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.9, self-hosted deployments that do not explicitly configure JavaScript security allowlists permit server\u2026",
+        "published": "2026-12-28T22:19:30.977"
+      },
+      {
+        "cve_id": "CVE-2026-161281",
+        "severity": "CRITICAL",
+        "base_score": 9.9,
+        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.11, POST /_api/tasks accepts a client-controlled isSystem flag and uses it to select the unrestricted in\u2026",
+        "published": "2026-12-28T22:19:32.227"
       },
       {
         "cve_id": "CVE-2026-138599",
@@ -780,60 +800,11 @@
         "published": "2026-12-28T02:19:18.320"
       },
       {
-        "cve_id": "CVE-2026-152549",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in tychesoftwares Order Delivery Date for WooCommerce order-delivery-date-for-woocommerce allows Cross Site Request Forgery.This issue affects Order De\u2026",
-        "published": "2026-12-27T08:18:31.050"
-      },
-      {
-        "cve_id": "CVE-2023-54431",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Spug through 4.1.2 contains an OS command injection vulnerability in do_upload() that allows authenticated users to execute commands by supplying a crafted deploy_id field. Attackers holding the depl\u2026",
-        "published": "2026-12-27T14:19:37.897"
-      },
-      {
-        "cve_id": "CVE-2026-160560",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "iot-master 0.7.0 contains a missing authorization vulnerability in the userPassword handler that allows authenticated low-privilege users to reset any account's password via POST /api/password/:id. A\u2026",
-        "published": "2026-12-27T14:19:42.630"
-      },
-      {
-        "cve_id": "CVE-2026-160569",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "ESPnet before 202609.post2 contains an unsafe deserialization vulnerability in ParallelWaveGANPretrainedVocoder, which parses vocoder config.yml with yaml.load() and the full yaml.Loader. Attackers c\u2026",
-        "published": "2026-12-27T14:19:44.580"
-      },
-      {
-        "cve_id": "CVE-2026-160577",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Lektor through 3.3.14 and 3.4.0b15 contains a path traversal vulnerability that allows unauthenticated attackers to write files outside the output directory via '..' segments in child slugs. Attacker\u2026",
-        "published": "2026-12-27T14:19:50.847"
-      },
-      {
-        "cve_id": "CVE-2026-160581",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "LimeSurvey 4.4.0 before 7.16.0 contains an incorrect authorization vulnerability that allows authenticated users with survey settings permission to reassign a survey's group (gsid). Attackers who can\u2026",
-        "published": "2026-12-27T14:19:51.597"
-      },
-      {
-        "cve_id": "CVE-2026-160184",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A vulnerability was found in HestiaCP up to 1.10.5. Affected by this vulnerability is an unknown functionality of the file /bin/v-delete-user-ssh-key of the component SSH Key Deletion Handler. The ma\u2026",
-        "published": "2026-12-27T15:18:07.733"
-      },
-      {
-        "cve_id": "CVE-2026-160320",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A flaw has been found in QiYou iYouInstaller 7.2.0.187. Affected by this vulnerability is the function sub_140001754 in the library JYWinRing0.sys of the component Kernel-Mode Driver. Executing a man\u2026",
-        "published": "2026-12-27T22:19:00.970"
+        "cve_id": "CVE-2026-160657",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Papercut SMTP 8.0.0 before 8.1.1 contains a missing authentication vulnerability in the PUT /api/rules handler that allows unauthenticated attackers to store Invoke Process rules. Attackers can set P\u2026",
+        "published": "2026-12-28T02:19:20.943"
       },
       {
         "cve_id": "CVE-2026-160635",
@@ -885,6 +856,62 @@
         "published": "2026-12-28T05:19:40.560"
       },
       {
+        "cve_id": "CVE-2026-158931",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Joomla Extension - vcmb.fr - Missing authorization for direct storage access in ContentBuilder NG extension 6.1.8-6.1.22.5 - Frontend requests with a storage id resolved or created a published view f\u2026",
+        "published": "2026-12-28T13:18:10.850"
+      },
+      {
+        "cve_id": "CVE-2026-155828",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "ProxMenux Monitor from 1.2.9 prior to 1.3.1 contains an OS command injection vulnerability in the Borg backup destination settings, which store the SSH key path without validation and place it unquot\u2026",
+        "published": "2026-12-28T14:19:24.457"
+      },
+      {
+        "cve_id": "CVE-2026-160829",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "LuCI luci-app-firewall through 25.12.7 contains a stored cross-site scripting vulnerability in rule_src_txt() that places unescaped DHCP host names into a data-tooltip attribute rendered as HTML. Adj\u2026",
+        "published": "2026-12-28T16:19:50.263"
+      },
+      {
+        "cve_id": "CVE-2026-160836",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "pgwire 0.37.0 through 0.44.0 contains an improper authentication vulnerability in SimpleOidcValidator::validate() that matches database users against mutable preferred_username or unverified email cl\u2026",
+        "published": "2026-12-28T16:19:52.193"
+      },
+      {
+        "cve_id": "CVE-2026-160898",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Teable before 2026-12-27T12-44-51Z.4511 contains an authorization bypass vulnerability that allows authenticated users to control link field storage keys without base validation. Attackers can set fk\u2026",
+        "published": "2026-12-28T16:20:05.560"
+      },
+      {
+        "cve_id": "CVE-2026-160955",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Alinto SOGo 2.0.1 before 5.12.13 contains a path traversal vulnerability in draftFolderPath in SOGoDraftObject.m that appends unsanitized draft names to the mail spool path. Authenticated attackers c\u2026",
+        "published": "2026-12-28T17:25:12.257"
+      },
+      {
+        "cve_id": "CVE-2026-161175",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "python-arango-async is the official asynchronous Python driver for ArangoDB. From 0.0.1 until 1.2.4, StandardCollection._build_filter_conditions in arangoasync/collection.py inserts caller-controlled\u2026",
+        "published": "2026-12-28T18:19:53.283"
+      },
+      {
+        "cve_id": "CVE-2026-161190",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "python-arango is the official Python driver for ArangoDB. From 7.6.1 until 8.3.4, build_filter_conditions() in arango/utils.py inserts caller-controlled filter field names into AQL query text rather\u2026",
+        "published": "2026-12-28T19:18:42.530"
+      },
+      {
         "cve_id": "CVE-2026-103637",
         "severity": "MEDIUM",
         "base_score": 6.9,
@@ -899,520 +926,435 @@
         "published": "2026-12-28T05:19:38.643"
       },
       {
-        "cve_id": "CVE-2026-159403",
+        "cve_id": "CVE-2026-159705",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "Missing Authorization vulnerability in wappointment Wappointment wappointment allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Wappointment: from n/a before\u2026",
-        "published": "2026-12-27T07:17:20.347"
+        "base_score": 6.9,
+        "description": "Joomla Extension - web-tolk.ru - Incorrect authorization for unpublished projects and versions in SW JProjects extension 1.0.0-2.7.1 - The site models accepted a debug request parameter without any p\u2026",
+        "published": "2026-12-28T14:19:28.620"
       },
       {
-        "cve_id": "CVE-2026-159754",
+        "cve_id": "CVE-2026-159706",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid ShopBuilder \u2013 Elementor WooCommerce Builder Addons shopbuilder allows Stored XSS.T\u2026",
-        "published": "2026-12-27T08:18:32.010"
+        "base_score": 6.9,
+        "description": "Joomla Extension - astroidframe.work - Missing category access check in Dynamic Content and the Articles widget in Astroid Template Framework extension 2.0.0-4.0.1 - Dynamic Content and the Articles\u2026",
+        "published": "2026-12-28T17:25:03.593"
       },
       {
-        "cve_id": "CVE-2026-160557",
+        "cve_id": "CVE-2026-96528",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "PyScada through 0.8.3 contains a missing authorization vulnerability in the form_write_property2 view that allows authenticated low-privilege users to modify restricted VariableProperty values. Attac\u2026",
-        "published": "2026-12-27T14:19:42.077"
+        "base_score": 6.8,
+        "description": "The Optimole  WordPress plugin before 4.2.16 does not sanitize SVG files on every upload path while allowing SVG uploads, allowing users with the Author role and above to store files containing scrip\u2026",
+        "published": "2026-12-28T06:18:24.780"
       },
       {
-        "cve_id": "CVE-2026-160561",
+        "cve_id": "CVE-2026-161179",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "iot-master 0.7.0 contains a missing authentication vulnerability in the fileUpload handler in apis/file.go that allows unauthenticated attackers to upload files via POST /api/upload. Attackers can st\u2026",
-        "published": "2026-12-27T14:19:42.850"
+        "base_score": 6.8,
+        "description": "ssh in OpenSSH before 10.7, when -O proxy with session multiplexing is used, has a use-after-free triggered by a crafted server.",
+        "published": "2026-12-28T18:19:54.023"
       },
       {
-        "cve_id": "CVE-2026-160568",
+        "cve_id": "CVE-2026-160624",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "OpenProject before 17.9.7 contains an incorrect authorization vulnerability in SCM::GitAuthorizationPolicy#readonly_request? that misclassifies git-receive-pack requests with appended query strings a\u2026",
-        "published": "2026-12-27T14:19:44.380"
+        "description": "RabbitMQ Server 3.13.0 before 3.13.23, 4.1.0 before 4.1.19, 4.2.0 before 4.2.14, 4.3.0 before 4.3.9, and 4.4.0 before 4.4.2 contains a topic permission bypass vulnerability in check_topic_access/4, w\u2026",
+        "published": "2026-12-28T00:19:09.063"
       },
       {
-        "cve_id": "CVE-2026-160572",
+        "cve_id": "CVE-2026-160626",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Flask-CORS through 6.0.5 contains an incorrect regular expression vulnerability in try_match_pattern() that allows attackers to bypass origin restrictions because re.Pattern.match() anchors only the\u2026",
-        "published": "2026-12-27T14:19:46.600"
+        "description": "Nodemailer before 11.4.1 contains a cleartext transmission vulnerability in its well-known service presets, which omit requireTLS on STARTTLS submission ports for providers including Outlook365, Send\u2026",
+        "published": "2026-12-28T00:19:09.627"
       },
       {
-        "cve_id": "CVE-2026-160576",
+        "cve_id": "CVE-2026-160629",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Posta before v0.24.0 contains an insufficiently protected credentials vulnerability in SMTPHandler.Update() that allows workspace editors to change a saved SMTP server's host without re-entering its\u2026",
-        "published": "2026-12-27T14:19:50.650"
+        "description": "pH7Builder before 19.4.0 contains a missing authorization vulnerability in MailModel::search() that allows authenticated members to read other members' private messages via the where parameter. Attac\u2026",
+        "published": "2026-12-28T00:19:10.313"
       },
       {
-        "cve_id": "CVE-2026-109881",
+        "cve_id": "CVE-2026-160634",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Elementor Elementor Website Builder elementor allows Stored XSS.This issue affects Elementor Webs\u2026",
-        "published": "2026-12-27T18:19:10.820"
+        "description": "pH7Builder before 18.2.0 contains an improper signature verification vulnerability in TwoCheckOut::valid() that accepts payment callbacks whose computed MD5 signature does not match the key parameter\u2026",
+        "published": "2026-12-28T00:19:11.550"
       },
       {
-        "cve_id": "CVE-2026-148759",
+        "cve_id": "CVE-2026-160700",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Blocks qi-blocks allows Stored XSS.This issue affects Qi Blocks: from n/a bef\u2026",
-        "published": "2026-12-27T18:19:12.213"
+        "description": "David-Crty Databasement 1.0.0 before 1.7.8 passes Redis/Valkey passwords via the redis-cli -a command-line flag and persists the command string in backup job logs, which allows authenticated low-priv\u2026",
+        "published": "2026-12-28T05:19:41.543"
       },
       {
-        "cve_id": "CVE-2026-150844",
+        "cve_id": "CVE-2026-158491",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThimPress LearnPress learnpress allows Stored XSS.This issue affects LearnPress: from n/a before\u2026",
-        "published": "2026-12-27T18:19:12.970"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VillaTheme Vargal vargal-additional-variation-gallery-for-woo allows Stored XSS.This issue affect\u2026",
+        "published": "2026-12-28T08:18:01.503"
       },
       {
-        "cve_id": "CVE-2026-152485",
+        "cve_id": "CVE-2026-159719",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Blocks qi-blocks allows Stored XSS.This issue affects Qi Blocks: from n/a bef\u2026",
-        "published": "2026-12-27T18:19:14.937"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Ahmad WP Job Portal wp-job-portal allows Stored XSS.This issue affects WP Job Portal: from n/a be\u2026",
+        "published": "2026-12-28T09:18:03.080"
       },
       {
-        "cve_id": "CVE-2026-157004",
+        "cve_id": "CVE-2026-159744",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in David Lingren Media LIbrary Assistant media-library-assistant allows Stored XSS.This issue affect\u2026",
-        "published": "2026-12-27T18:19:17.043"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Epiphyt Embed Privacy embed-privacy allows Stored XSS.This issue affects Embed Privacy: from n/a\u2026",
+        "published": "2026-12-28T09:18:03.260"
       },
       {
-        "cve_id": "CVE-2026-157005",
+        "cve_id": "CVE-2026-159789",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in David Lingren Media LIbrary Assistant media-library-assistant allows Stored XSS.This issue affect\u2026",
-        "published": "2026-12-27T18:19:17.230"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in StylemixThemes Motors VIN Decoder motors-vin-decoder allows Stored XSS.This issue affects Motors\u2026",
+        "published": "2026-12-28T09:18:03.433"
       },
       {
-        "cve_id": "CVE-2026-160174",
+        "cve_id": "CVE-2026-160945",
+        "severity": "LOW",
+        "base_score": 3.8,
+        "description": "Zr.Admin.NET before 4.1.0 contains an sql injection protection bypass in SqlTaskGuard.IsSafe() that allows authenticated administrators to run multiple statements in scheduled SQL tasks. Attackers wi\u2026",
+        "published": "2026-12-28T17:25:09.510"
+      },
+      {
+        "cve_id": "CVE-2026-160823",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "A flaw has been found in D-Link DCS-1100 and DCS-1130L 1.08.8707. Affected by this vulnerability is an unknown functionality of the file /opt/signalc of the component mydlink Cloud Agent. This manipu\u2026",
-        "published": "2026-12-27T12:19:14.067"
+        "description": "Maloja before 3.2.13 contains a weak pseudo-random number generator vulnerability in Audioscrobbler.generate_key() that allows unauthenticated attackers to predict session keys by recovering Mersenne\u2026",
+        "published": "2026-12-28T16:19:48.830"
       },
       {
-        "cve_id": "CVE-2026-160193",
+        "cve_id": "CVE-2026-159084",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "A vulnerability was detected in Ylianst MeshCentral up to 1.3.1. The affected element is the function PerformWSSessionInnerAuth/PerformWSSessionAuth of the file webserver.js of the component 2FA/OTP.\u2026",
-        "published": "2026-12-27T17:17:59.340"
+        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. From 1.4.3 until 1.5.0, pki.verifyCertificateChain() does not apply rfc822Name name constraints to\u2026",
+        "published": "2026-12-28T17:24:42.137"
       },
       {
-        "cve_id": "CVE-2026-160195",
+        "cve_id": "CVE-2026-159085",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "A vulnerability has been found in matrix-org matrix-rust-sdk up to 0.19.x. This affects the function MatrixDriver::send of the file crates/matrix-sdk/src/widget/matrix.rs of the component Widget API.\u2026",
-        "published": "2026-12-27T17:17:59.863"
+        "base_score": 3.7,
+        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.5.0, pem.decode() can skip an earlier PEM message and return a later message with the s\u2026",
+        "published": "2026-12-28T17:24:42.323"
       },
       {
-        "cve_id": "CVE-2026-160197",
+        "cve_id": "CVE-2026-159115",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "A vulnerability was determined in gastownhall beads up to 1.3.4. Affected is the function Init of the file internal/gitlab/tracker.go of the component Tracker Integration. Executing a manipulation ca\u2026",
-        "published": "2026-12-27T18:19:23.273"
+        "base_score": 3.7,
+        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.5.0, cert.verify() and pki.verifyCertificateChain() hash a newly encoded TBSCertificate\u2026",
+        "published": "2026-12-28T17:24:42.503"
       },
       {
-        "cve_id": "CVE-2026-160498",
+        "cve_id": "CVE-2026-159118",
         "severity": "LOW",
-        "base_score": 3.5,
-        "description": "A flaw has been found in MasterKale SimpleWebAuthn up to 13.3.1. Impacted is the function validateCertificatePath of the file packages/server/src/helpers/validateCertificatePath.ts of the component C\u2026",
-        "published": "2026-12-28T05:19:40.040"
+        "base_score": 3.7,
+        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. From 1.4.3 until 1.4.6, pki.verifyCertificateChain() compares directoryName constraints as one fla\u2026",
+        "published": "2026-12-28T17:24:43.070"
       },
       {
-        "cve_id": "CVE-2026-160245",
+        "cve_id": "CVE-2026-161202",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "A vulnerability was found in e-m-b-a emba up to 2.0.5-ice-edt. This vulnerability affects the function generate_info_file of the file helpers/helpers_emba_html_generator.sh of the component HTML Web\u2026",
-        "published": "2026-12-27T19:18:11.573"
+        "base_score": 3.7,
+        "description": "sshd in OpenSSH before 10.7 facilitates user enumeration because of mishandling of reverse DNS queries for a domain with a trailing dot character.",
+        "published": "2026-12-28T19:18:44.527"
       },
       {
-        "cve_id": "CVE-2026-160497",
+        "cve_id": "CVE-2026-161209",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "A vulnerability was detected in humanwhocodes humanfs up to 0.16.7. This issue affects the function copy/copyAll of the file packages/node/src/node-hfs.js of the component humanfs-node. The manipulat\u2026",
-        "published": "2026-12-28T05:19:39.750"
+        "base_score": 3.7,
+        "description": "sshd in OpenSSH before 10.7, when PAM is not used and the password database is bcrypt-only, offers a username timing oracle because xcrypt fake-salt generation does not consider bcrypt hashes.",
+        "published": "2026-12-28T19:18:45.193"
       },
       {
-        "cve_id": "CVE-2026-160638",
+        "cve_id": "CVE-2026-161210",
         "severity": "LOW",
-        "base_score": 3.1,
-        "description": "oc through 0.5.10 contains a cookie disclosure vulnerability that allows subdomain-controlling attackers to receive session cookies because its cookie jar does not mark Domain-less cookies as host-on\u2026",
-        "published": "2026-12-28T00:19:12.520"
+        "base_score": 3.7,
+        "description": "sshd in OpenSSH before 10.7 offers a username-validity oracle via the PerSourcePenalties implementation.",
+        "published": "2026-12-28T19:18:45.363"
       },
       {
-        "cve_id": "CVE-2026-160326",
+        "cve_id": "CVE-2026-161217",
         "severity": "LOW",
-        "base_score": 2.3,
-        "description": "A security flaw has been discovered in Easypanel up to 2.32.2. Impacted is the function users.createUser/users.destroyUser/users.updateUser of the file backend.js of the component License Seat Enforc\u2026",
-        "published": "2026-12-28T00:19:07.673"
+        "base_score": 3.7,
+        "description": "ssh in OpenSSH before 10.7 mishandles SSHFP lookup when a key type lacks an SSHFP algorithm number.",
+        "published": "2026-12-28T19:18:46.220"
       },
       {
-        "cve_id": "CVE-2026-118872",
+        "cve_id": "CVE-2026-120024",
         "severity": "LOW",
-        "base_score": 2.0,
-        "description": "An improper access control vulnerability exists in the Third-Party Proxy Service Module of the ZTE Z80 Ultra App Center. Successful exploitation may compromise integrity.",
-        "published": "2026-12-28T03:18:02.453"
+        "base_score": 3.7,
+        "description": "net_calc_chksum_ipv4() in subsys/net/ip/utils.c computed the IPv4 header checksum with a flat calc_chksum() over pkt->buffer->data for net_pkt_ip_hdr_len() + net_pkt_ipv4_opts_len() bytes (up to 60,\u2026",
+        "published": "2026-12-28T20:19:08.250"
+      },
+      {
+        "cve_id": "CVE-2026-161236",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "OpenSSH before 10.7 can insert unexpected characters, for example newlines, into certain string data such as log entries.",
+        "published": "2026-12-28T20:19:47.263"
+      },
+      {
+        "cve_id": "CVE-2026-161241",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "scp in OpenSSH before 10.7 on the Cygwin platform mishandles a backslash character in a received filename.",
+        "published": "2026-12-28T20:19:48.170"
+      },
+      {
+        "cve_id": "CVE-2026-161244",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "In sftp in OpenSSH before 10.7, process_get is passed the server-expanded pathname instead of the client filename.",
+        "published": "2026-12-28T20:19:48.827"
+      },
+      {
+        "cve_id": "CVE-2026-161252",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "ssh-add in OpenSSH before 10.7 fails to consider revocation during loading of known_hosts entries for the destination constraints of an \"ssh-add -h\" action.",
+        "published": "2026-12-28T21:18:31.737"
       }
     ],
-    "last_7d_count": 3988,
-    "baseline_7d": 4950.5
+    "last_7d_count": 3781,
+    "baseline_7d": 5021.5
   },
   "isc": {
     "date": "2026-12-27",
     "ports": [
       {
         "port": 443,
-        "records": 23057,
-        "sources": 569
+        "records": 2145491,
+        "sources": 16089
       },
       {
         "port": 2222,
-        "records": 11517,
-        "sources": 952
+        "records": 863107,
+        "sources": 9913
       },
       {
         "port": 80,
-        "records": 11100,
-        "sources": 1379
+        "records": 833985,
+        "sources": 13102
       },
       {
         "port": 22,
-        "records": 7380,
-        "sources": 912
+        "records": 705023,
+        "sources": 14256
       },
       {
         "port": 23,
-        "records": 6364,
-        "sources": 474
+        "records": 627079,
+        "sources": 12524
       },
       {
-        "port": 51413,
-        "records": 2351,
-        "sources": 181
-      },
-      {
-        "port": 7680,
-        "records": 1959,
-        "sources": 277
-      },
-      {
-        "port": 6881,
-        "records": 1606,
-        "sources": 122
-      },
-      {
-        "port": 137,
-        "records": 1536,
-        "sources": 52
+        "port": 16767,
+        "records": 231153,
+        "sources": 5216
       },
       {
         "port": 8080,
-        "records": 1253,
-        "sources": 357
+        "records": 142898,
+        "sources": 7495
+      },
+      {
+        "port": 137,
+        "records": 127943,
+        "sources": 1170
+      },
+      {
+        "port": 51413,
+        "records": 119346,
+        "sources": 2909
+      },
+      {
+        "port": 7680,
+        "records": 98280,
+        "sources": 1933
       }
     ]
   },
   "origins": {
     "since": "2026-12-27",
-    "network_count": 3558,
+    "network_count": 1641,
     "unmatched_count": 0,
     "countries": [
       {
         "code": "US",
-        "count": 1339
-      },
-      {
-        "code": "CN",
-        "count": 335
-      },
-      {
-        "code": "DE",
-        "count": 181
-      },
-      {
-        "code": "SG",
-        "count": 164
+        "count": 870
       },
       {
         "code": "BE",
-        "count": 146
-      },
-      {
-        "code": "NL",
-        "count": 114
+        "count": 198
       },
       {
         "code": "HK",
-        "count": 101
+        "count": 86
       },
       {
-        "code": "IN",
-        "count": 99
+        "code": "DE",
+        "count": 63
       },
       {
-        "code": "KR",
-        "count": 96
-      },
-      {
-        "code": "JP",
-        "count": 93
+        "code": "NL",
+        "count": 61
       },
       {
         "code": "GB",
-        "count": 88
+        "count": 55
+      },
+      {
+        "code": "CN",
+        "count": 40
+      },
+      {
+        "code": "JP",
+        "count": 26
+      },
+      {
+        "code": "SG",
+        "count": 26
+      },
+      {
+        "code": "KR",
+        "count": 22
+      },
+      {
+        "code": "IN",
+        "count": 17
       },
       {
         "code": "BR",
-        "count": 87
-      },
-      {
-        "code": "MY",
-        "count": 77
-      },
-      {
-        "code": "RU",
-        "count": 59
-      },
-      {
-        "code": "ID",
-        "count": 51
-      },
-      {
-        "code": "VN",
-        "count": 50
+        "count": 15
       },
       {
         "code": "FR",
-        "count": 44
-      },
-      {
-        "code": "CA",
-        "count": 32
-      },
-      {
-        "code": "PK",
-        "count": 19
-      },
-      {
-        "code": "TW",
-        "count": 19
-      },
-      {
-        "code": "IR",
-        "count": 18
-      },
-      {
-        "code": "SE",
-        "count": 18
-      },
-      {
-        "code": "AU",
-        "count": 16
-      },
-      {
-        "code": "MX",
         "count": 14
-      },
-      {
-        "code": "BG",
-        "count": 14
-      },
-      {
-        "code": "CO",
-        "count": 13
-      },
-      {
-        "code": "BD",
-        "count": 13
-      },
-      {
-        "code": "PL",
-        "count": 12
-      },
-      {
-        "code": "UA",
-        "count": 11
       },
       {
         "code": "TH",
+        "count": 13
+      },
+      {
+        "code": "AU",
+        "count": 12
+      },
+      {
+        "code": "ID",
         "count": 11
       },
       {
-        "code": "NG",
-        "count": 9
+        "code": "BG",
+        "count": 11
       },
       {
-        "code": "CH",
-        "count": 9
-      },
-      {
-        "code": "KZ",
-        "count": 9
-      },
-      {
-        "code": "AR",
-        "count": 9
-      },
-      {
-        "code": "FI",
-        "count": 9
+        "code": "VN",
+        "count": 10
       },
       {
         "code": "PH",
         "count": 9
       },
       {
-        "code": "IT",
+        "code": "TW",
         "count": 9
       },
       {
-        "code": "TR",
+        "code": "CA",
         "count": 8
       },
       {
-        "code": "ZA",
+        "code": "RU",
         "count": 8
       },
       {
-        "code": "ES",
+        "code": "NG",
         "count": 7
       },
       {
-        "code": "LT",
-        "count": 7
-      },
-      {
-        "code": "KE",
-        "count": 6
-      },
-      {
-        "code": "EG",
-        "count": 6
-      },
-      {
-        "code": "IQ",
+        "code": "SE",
         "count": 5
       },
       {
-        "code": "AE",
+        "code": "BD",
         "count": 5
-      },
-      {
-        "code": "ET",
-        "count": 4
-      },
-      {
-        "code": "IE",
-        "count": 4
-      },
-      {
-        "code": "SC",
-        "count": 4
-      },
-      {
-        "code": "UZ",
-        "count": 4
-      },
-      {
-        "code": "AT",
-        "count": 4
-      },
-      {
-        "code": "CL",
-        "count": 4
-      },
-      {
-        "code": "RO",
-        "count": 4
-      },
-      {
-        "code": "BO",
-        "count": 4
       },
       {
         "code": "AD",
         "count": 4
       },
       {
-        "code": "PT",
+        "code": "AE",
         "count": 3
       },
       {
-        "code": "PE",
+        "code": "AT",
         "count": 3
       },
       {
-        "code": "ZM",
+        "code": "MY",
         "count": 3
       },
       {
-        "code": "SI",
+        "code": "SC",
         "count": 3
       },
       {
-        "code": "HU",
-        "count": 3
-      },
-      {
-        "code": "PY",
-        "count": 3
-      },
-      {
-        "code": "DO",
-        "count": 3
-      },
-      {
-        "code": "MM",
-        "count": 3
+        "code": "LT",
+        "count": 2
       },
       {
         "code": "LU",
         "count": 2
       },
       {
-        "code": "IL",
+        "code": "TR",
         "count": 2
       },
       {
-        "code": "PA",
+        "code": "KZ",
         "count": 2
       },
       {
-        "code": "TZ",
+        "code": "IR",
         "count": 2
       },
       {
-        "code": "NO",
-        "count": 2
-      },
-      {
-        "code": "UG",
-        "count": 2
-      },
-      {
-        "code": "VE",
-        "count": 2
-      },
-      {
-        "code": "CM",
-        "count": 2
-      },
-      {
-        "code": "AO",
+        "code": "IT",
         "count": 1
       },
       {
-        "code": "TM",
+        "code": "AM",
         "count": 1
       },
       {
         "code": "MD",
+        "count": 1
+      },
+      {
+        "code": "HU",
+        "count": 1
+      },
+      {
+        "code": "IQ",
+        "count": 1
+      },
+      {
+        "code": "UA",
+        "count": 1
+      },
+      {
+        "code": "CH",
+        "count": 1
+      },
+      {
+        "code": "RO",
         "count": 1
       },
       {
@@ -1424,115 +1366,19 @@
         "count": 1
       },
       {
-        "code": "MU",
+        "code": "NO",
         "count": 1
       },
       {
-        "code": "DZ",
+        "code": "CM",
         "count": 1
       },
       {
-        "code": "MA",
+        "code": "IL",
         "count": 1
       },
       {
-        "code": "LY",
-        "count": 1
-      },
-      {
-        "code": "AM",
-        "count": 1
-      },
-      {
-        "code": "GR",
-        "count": 1
-      },
-      {
-        "code": "TN",
-        "count": 1
-      },
-      {
-        "code": "MK",
-        "count": 1
-      },
-      {
-        "code": "XK",
-        "count": 1
-      },
-      {
-        "code": "GE",
-        "count": 1
-      },
-      {
-        "code": "SN",
-        "count": 1
-      },
-      {
-        "code": "MN",
-        "count": 1
-      },
-      {
-        "code": "ZW",
-        "count": 1
-      },
-      {
-        "code": "HN",
-        "count": 1
-      },
-      {
-        "code": "RW",
-        "count": 1
-      },
-      {
-        "code": "GT",
-        "count": 1
-      },
-      {
-        "code": "PR",
-        "count": 1
-      },
-      {
-        "code": "MR",
-        "count": 1
-      },
-      {
-        "code": "KN",
-        "count": 1
-      },
-      {
-        "code": "OM",
-        "count": 1
-      },
-      {
-        "code": "BW",
-        "count": 1
-      },
-      {
-        "code": "MZ",
-        "count": 1
-      },
-      {
-        "code": "BN",
-        "count": 1
-      },
-      {
-        "code": "NP",
-        "count": 1
-      },
-      {
-        "code": "MO",
-        "count": 1
-      },
-      {
-        "code": "CZ",
-        "count": 1
-      },
-      {
-        "code": "LK",
-        "count": 1
-      },
-      {
-        "code": "AZ",
+        "code": "CL",
         "count": 1
       }
     ]
