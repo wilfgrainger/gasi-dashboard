@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-29T19:58:52.868314+00:00",
+  "generated_at": "2026-12-30T06:32:31.564693+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-29T19:58:52.868314+00:00",
+      "last_success": "2026-12-30T06:32:31.564693+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-29T19:58:52.868314+00:00",
+      "last_success": "2026-12-30T06:32:31.564693+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-29T19:58:52.868314+00:00",
+      "last_success": "2026-12-30T06:32:31.564693+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-29T19:58:52.868314+00:00",
+      "last_success": "2026-12-30T06:32:31.564693+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-29T19:58:52.868314+00:00",
+      "last_success": "2026-12-30T06:32:31.564693+00:00",
       "error": null
     },
     "urlhaus": {
@@ -44,15 +44,15 @@
     "inputs": [
       {
         "source": "cisa_kev",
-        "current": 66,
-        "baseline": 28.4,
+        "current": 64,
+        "baseline": 28.5,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 3204,
-        "baseline": 5140.0,
+        "current": 3156,
+        "baseline": 5162.0,
         "weight": 0.3,
         "score": 3.1
       }
@@ -60,23 +60,23 @@
   },
   "cisa_kev": {
     "total_catalog_count": 1874,
-    "recent_30d_count": 66,
+    "recent_30d_count": 64,
     "windows_30d": [
-      17,
-      17,
-      30,
-      26,
-      30,
-      23,
+      16,
       21,
+      31,
+      21,
+      30,
+      24,
+      20,
       25,
       31,
-      43,
-      36,
-      42,
-      66
+      44,
+      35,
+      44,
+      64
     ],
-    "baseline_30d": 28.4,
+    "baseline_30d": 28.5,
     "ransomware_30d_count": 1,
     "vendors_30d": [
       {
@@ -706,64 +706,39 @@
         "date_added": "2026-12-03",
         "due_date": "2026-12-17",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-125160",
-        "vendor": "TYPO3",
-        "product": "TYPO3 CMS",
-        "name": "TYPO3 CMS Information Disclosure Vulnerability",
-        "date_added": "2026-11-30",
-        "due_date": "2026-12-14",
-        "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-61500",
-        "vendor": "Rejetto",
-        "product": "HTTP File Server (HFS)",
-        "name": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
-        "date_added": "2026-11-30",
-        "due_date": "2026-12-03",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 825,
+    "total": 877,
     "severity_counts": {
-      "CRITICAL": 34,
-      "HIGH": 137,
-      "MEDIUM": 233,
-      "LOW": 50
+      "CRITICAL": 36,
+      "HIGH": 142,
+      "MEDIUM": 257,
+      "LOW": 23
     },
-    "unrated_count": 371,
+    "unrated_count": 419,
     "cves": [
       {
-        "cve_id": "CVE-2026-161262",
+        "cve_id": "CVE-2026-161531",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.0 until 3.12.10, requests under /_admin/aardvark/ receive an internal superuser context before authorization\u2026",
-        "published": "2026-12-28T22:19:29.247"
+        "base_score": 10.0,
+        "description": "A vulnerability was determined in TRENDnet TEW-673GRU 1.00B40. The affected element is an unknown function of the component httpd HNAP handler. This manipulation causes missing authorization. Remote\u2026",
+        "published": "2026-12-29T23:18:09.977"
       },
       {
-        "cve_id": "CVE-2026-161268",
+        "cve_id": "CVE-2026-161538",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.12, Foxx management actions under /_admin/foxx/ lack an authorization check for running service JavaScri\u2026",
-        "published": "2026-12-28T22:19:30.280"
+        "base_score": 10.0,
+        "description": "A flaw has been found in Star Micronics TSP100 up to 20261202. Affected by this issue is some unknown functionality of the component Telnet Service/Web Management Interface. This manipulation causes\u2026",
+        "published": "2026-12-30T00:19:14.583"
       },
       {
-        "cve_id": "CVE-2026-161273",
+        "cve_id": "CVE-2026-161581",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.9, self-hosted deployments that do not explicitly configure JavaScript security allowlists permit server\u2026",
-        "published": "2026-12-28T22:19:30.977"
-      },
-      {
-        "cve_id": "CVE-2026-161281",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.11, POST /_api/tasks accepts a client-controlled isSystem flag and uses it to select the unrestricted in\u2026",
-        "published": "2026-12-28T22:19:32.227"
+        "base_score": 10.0,
+        "description": "A vulnerability was identified in Mercury B360G 1.0.5 Build 20241220 Rel.16619. Impacted is the function uhttpdSetPassword of the component Dms Web Management Daemon. The manipulation of the argument\u2026",
+        "published": "2026-12-30T00:19:15.360"
       },
       {
         "cve_id": "CVE-2026-161499",
@@ -773,46 +748,18 @@
         "published": "2026-12-29T18:19:19.600"
       },
       {
-        "cve_id": "CVE-2026-155619",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a quoted BLOCK name containing a newline.\n\nTemplate::Parser compiles template documents into Pe\u2026",
-        "published": "2026-12-28T22:19:26.513"
-      },
-      {
-        "cve_id": "CVE-2026-160777",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importt\u2026",
-        "published": "2026-12-28T22:19:27.153"
-      },
-      {
-        "cve_id": "CVE-2026-161211",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrus\u2026",
-        "published": "2026-12-28T22:19:27.943"
-      },
-      {
-        "cve_id": "CVE-2026-161269",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. From 3.12.8 until 3.12.11, ES256 JWT folder mode trusts the token's algorithm header and can use an EC public-key PEM\u2026",
-        "published": "2026-12-28T22:19:30.467"
-      },
-      {
-        "cve_id": "CVE-2026-161356",
-        "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /l\u2026",
-        "published": "2026-12-29T02:25:34.437"
-      },
-      {
         "cve_id": "CVE-2026-161469",
         "severity": "CRITICAL",
         "base_score": 9.8,
         "description": "The MeetingHub developed by HAMASTAR Technology has a Use of Hard-coded Cryptographic Key vulnerability. Unauthenticated remote attackers can use this hard-coded key to encrypt the username they inte\u2026",
         "published": "2026-12-29T09:18:04.570"
+      },
+      {
+        "cve_id": "CVE-2026-155693",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "In proxygen prior to v2026.12.28.00, a use-after-free vulnerability existed in the coroutine HTTP/3 stream-codec lifecycle. A remote HTTP/3 peer could trigger callback-driven removal of a stream code\u2026",
+        "published": "2026-12-29T12:19:04.793"
       },
       {
         "cve_id": "CVE-2026-161567",
@@ -843,53 +790,39 @@
         "published": "2026-12-29T17:19:44.927"
       },
       {
-        "cve_id": "CVE-2026-120029",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "The k_pipe_init() system call verifier z_vrfy_k_pipe_init() in kernel/pipe.c checks only that the calling thread can write the supplied buffer. It does not limit buffer_size to RING_BUFFER_MAX_SIZE.\u2026",
-        "published": "2026-12-28T20:19:09.310"
+        "cve_id": "CVE-2026-162051",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "NocoBase @nocobase/plugin-ai 2.1.0 before 2.2.66 contains a missing authorization vulnerability that allows logged-in users to escalate privileges via the aiWorkflowTasks resource. Attackers with the\u2026",
+        "published": "2026-12-29T19:25:50.030"
       },
       {
-        "cve_id": "CVE-2026-155623",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Template::Directive versions before 3.107 for Perl allow templates to write private object members and run Perl with EVAL_PERL disabled via compiled BLOCK subs that accept any object as their context\u2026",
-        "published": "2026-12-28T22:19:26.710"
+        "cve_id": "CVE-2026-162065",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "jiuwenswarm through 0.2.11 contains a missing authentication vulnerability in the JiuwenBox sandbox server, which listens on all interfaces and skips token checks when JIUWENBOX_API_TOKEN is unset. U\u2026",
+        "published": "2026-12-29T19:25:53.527"
       },
       {
-        "cve_id": "CVE-2026-155624",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Template::Plugin::Filter versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via an object passed to merge_config().\n\nTemplate::Plugin::Filter is the base class for plu\u2026",
-        "published": "2026-12-28T22:19:26.807"
+        "cve_id": "CVE-2026-162078",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated attackers to write files using unsanitized Micro\u2026",
+        "published": "2026-12-29T19:25:56.797"
       },
       {
-        "cve_id": "CVE-2026-147839",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "The GUI TLS listener requires a client certificate. It trusts Client.CaCertificate and also every CA in Client.Crypto.RootCerts. Go's TLS stack only checks proof of key possession and the chain for t\u2026",
-        "published": "2026-12-29T00:18:43.933"
+        "cve_id": "CVE-2026-61522",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based Python sandbox that allows attackers who can submit code for execution to run arbitrary code on the host. T\u2026",
+        "published": "2026-12-29T21:18:49.303"
       },
       {
-        "cve_id": "CVE-2026-161331",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Slidev through 53.5.2 contains a cross-site request forgery vulnerability that allows remote attackers to overwrite slide files by submitting POST requests to /__slidev/slides/<n>.json without Origin\u2026",
-        "published": "2026-12-29T02:25:28.837"
-      },
-      {
-        "cve_id": "CVE-2026-161340",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Twenty before 2.38.0 contains a privilege escalation vulnerability in ApiKeyResolver that allows workspace members to bind arbitrary roles to API keys via createApiKey and assignRoleToApiKey mutation\u2026",
-        "published": "2026-12-29T02:25:30.977"
-      },
-      {
-        "cve_id": "CVE-2026-161349",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cua before 0.36.3 contains a command injection vulnerability in rootfs::build_ext4() that allows attackers to inject debugfs commands through newline characters in OCI tar entry paths. Attackers can\u2026",
-        "published": "2026-12-29T02:25:32.943"
+        "cve_id": "CVE-2026-65691",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "Microweber CMS before 2.0.21 contains an unsafe reflection vulnerability in the /api/{all} route handled by ApiController::api() that allows unauthenticated attackers to invoke methods of arbitrary a\u2026",
+        "published": "2026-12-29T21:18:49.560"
       },
       {
         "cve_id": "CVE-2026-158640",
@@ -946,6 +879,55 @@
         "base_score": 8.8,
         "description": "PGYER CodeFever before commit 665d40d contains an OS command injection vulnerability in GitCommand::getCommitList() that allows authenticated users to execute commands via unquoted keyword and path p\u2026",
         "published": "2026-12-29T19:25:51.370"
+      },
+      {
+        "cve_id": "CVE-2026-162082",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "gh-dash through 4.28.1 contains an OS command injection vulnerability in runCustomIssueCommand() and runCustomCommand() that renders issue titles unescaped into shell commands. Attackers can open iss\u2026",
+        "published": "2026-12-29T19:25:57.760"
+      },
+      {
+        "cve_id": "CVE-2026-126504",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "The Omada Controller contains a missing authentication vulnerability in its internal cluster gRPC service. The affected service allows inter-node coordination functions to be invoked without verifyin\u2026",
+        "published": "2026-12-29T20:19:09.033"
+      },
+      {
+        "cve_id": "CVE-2026-160797",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Simple Client Dashboard (WordPress plugin webmaster-user-role) through 2.1.7.30 contains a privilege escalation vulnerability that allows authenticated users with the restricted webmaster role to re-\u2026",
+        "published": "2026-12-29T20:19:18.517"
+      },
+      {
+        "cve_id": "CVE-2026-54392",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "FirstWave NMIS before 9.7.0 contains an OS command injection vulnerability in the SMS notification module (lib/Notify/sms.pm) that allows authenticated users with Engineer, Manager, or Administrator\u2026",
+        "published": "2026-12-29T20:19:22.200"
+      },
+      {
+        "cve_id": "CVE-2026-56108",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "FirstWave NMIS before 9.7.0 contains an OS command injection vulnerability in the fping_loop() function of the nmisd daemon that allows authenticated users with Engineer, Manager, or Administrator pr\u2026",
+        "published": "2026-12-29T20:19:22.403"
+      },
+      {
+        "cve_id": "CVE-2026-56110",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "FirstWave NMIS before 9.7.0 contains an OS command injection vulnerability in the netsend escalation method of process_escalations() in lib/NMISNG.pm that allows authenticated users with Engineer, Ma\u2026",
+        "published": "2026-12-29T20:19:22.573"
+      },
+      {
+        "cve_id": "CVE-2026-58117",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "FirstWave NMIS before 9.7.0 contains an OS command injection vulnerability in port-based service monitoring in lib/NMISNG/Node.pm that allows authenticated users with Engineer, Manager, or Administra\u2026",
+        "published": "2026-12-29T20:19:22.773"
       },
       {
         "cve_id": "CVE-2026-160360",
@@ -1011,25 +993,25 @@
         "published": "2026-12-29T19:25:59.640"
       },
       {
-        "cve_id": "CVE-2026-161345",
+        "cve_id": "CVE-2026-126501",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Backuparr before 3.0.6 contains an origin validation error in webui/auth.py that serves unauthenticated /api/reset, /api/setup and /api/setup/restore routes without checking the Host header. Attacker\u2026",
-        "published": "2026-12-29T02:25:32.170"
+        "base_score": 6.9,
+        "description": "The Omada Controller contains a hardcoded cryptographic key vulnerability in its internal gRPC service when operating in cluster mode. The encryption key is derived from hardcoded constants, resultin\u2026",
+        "published": "2026-12-29T20:19:08.637"
       },
       {
-        "cve_id": "CVE-2026-161363",
+        "cve_id": "CVE-2026-162186",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Padloc before 4.4.0 contains an authorization bypass vulnerability in Controller.createOrg() and Controller.deleteOrg() that allows authenticated users to delete other accounts' vaults. Attackers can\u2026",
-        "published": "2026-12-29T02:25:35.890"
+        "base_score": 6.9,
+        "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to 1.48.0, the shared OTLP retry loop generated from internal/shared/otlp/retry/retry.go.tmpl can overflow when adding an elapsed dur\u2026",
+        "published": "2026-12-29T21:18:46.200"
       },
       {
-        "cve_id": "CVE-2026-156986",
+        "cve_id": "CVE-2026-162188",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "Velociraptor allows accessing files on the server's file store using the fs accessor. To prevent access to sensitive data\u00a0 (including other org's data), the fs accessor masks part of the filestore wi\u2026",
-        "published": "2026-12-29T04:18:10.880"
+        "base_score": 6.9,
+        "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-\u2026",
+        "published": "2026-12-29T21:18:46.353"
       },
       {
         "cve_id": "CVE-2026-161956",
@@ -1053,69 +1035,6 @@
         "published": "2026-12-29T18:19:23.563"
       },
       {
-        "cve_id": "CVE-2026-120024",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "net_calc_chksum_ipv4() in subsys/net/ip/utils.c computed the IPv4 header checksum with a flat calc_chksum() over pkt->buffer->data for net_pkt_ip_hdr_len() + net_pkt_ipv4_opts_len() bytes (up to 60,\u2026",
-        "published": "2026-12-28T20:19:08.250"
-      },
-      {
-        "cve_id": "CVE-2026-161236",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "OpenSSH before 10.7 can insert unexpected characters, for example newlines, into certain string data such as log entries.",
-        "published": "2026-12-28T20:19:47.263"
-      },
-      {
-        "cve_id": "CVE-2026-161241",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "scp in OpenSSH before 10.7 on the Cygwin platform mishandles a backslash character in a received filename.",
-        "published": "2026-12-28T20:19:48.170"
-      },
-      {
-        "cve_id": "CVE-2026-161244",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "In sftp in OpenSSH before 10.7, process_get is passed the server-expanded pathname instead of the client filename.",
-        "published": "2026-12-28T20:19:48.827"
-      },
-      {
-        "cve_id": "CVE-2026-161252",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "ssh-add in OpenSSH before 10.7 fails to consider revocation during loading of known_hosts entries for the destination constraints of an \"ssh-add -h\" action.",
-        "published": "2026-12-28T21:18:31.737"
-      },
-      {
-        "cve_id": "CVE-2026-161271",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "sshd in OpenSSH before 10.7 does not properly set a rate limit for potentially unwanted (aka \"spammy\") log data.",
-        "published": "2026-12-28T22:19:30.823"
-      },
-      {
-        "cve_id": "CVE-2026-161274",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "ArangoDB is a native multi-model database for documents, graphs, and key-values. Prior to 3.12.13, validation of an unauthenticated application/x-velocypack request body reads the length field of a B\u2026",
-        "published": "2026-12-28T22:19:31.163"
-      },
-      {
-        "cve_id": "CVE-2026-161305",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.4.5, asn1.oidToDer() parses OID arcs with parseInt() and accepts trailing text, signs,\u2026",
-        "published": "2026-12-28T23:18:35.053"
-      },
-      {
-        "cve_id": "CVE-2026-161308",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.4.5, forge.rc2 decryption accepts PKCS#7 padding with a zero count, a count larger than\u2026",
-        "published": "2026-12-28T23:18:35.443"
-      },
-      {
         "cve_id": "CVE-2026-161368",
         "severity": "LOW",
         "base_score": 3.7,
@@ -1130,115 +1049,178 @@
         "published": "2026-12-29T17:19:57.900"
       },
       {
-        "cve_id": "CVE-2026-120022",
+        "cve_id": "CVE-2026-161301",
         "severity": "LOW",
-        "base_score": 3.6,
-        "description": "With CONFIG_XTENSA_LAZY_HIFI_SHARING enabled, the Xtensa architecture port relies on clearing the HiFi (AudioEngineLX) bit in CPENABLE on every context switch, so that the next thread to use HiFi ins\u2026",
-        "published": "2026-12-28T20:19:07.863"
+        "base_score": 3.7,
+        "description": "Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) use a static, shared express-session secret. An attacker with this secret can sign an otherwise valid session co\u2026",
+        "published": "2026-12-29T21:18:44.373"
       },
       {
-        "cve_id": "CVE-2026-161251",
+        "cve_id": "CVE-2026-162166",
         "severity": "LOW",
-        "base_score": 3.6,
-        "description": "ssh-agent in OpenSSH before 10.7 does not have a check, before each request, for whether a key has expired or has been dropped.",
-        "published": "2026-12-28T21:18:31.547"
+        "base_score": 3.7,
+        "description": "MediaCMS 8.1.0 before 9.8.0 contains an incorrect authorization vulnerability in the X-Accel media file gate that fails to invalidate cached state and authorization decisions. Unauthenticated users o\u2026",
+        "published": "2026-12-29T22:19:37.063"
       },
       {
-        "cve_id": "CVE-2026-161255",
+        "cve_id": "CVE-2026-162211",
         "severity": "LOW",
-        "base_score": 3.6,
-        "description": "ssh-keygen in OpenSSH before 10.7 has a chmod race condition related to the -R and -H options.",
-        "published": "2026-12-28T21:18:32.103"
+        "base_score": 3.7,
+        "description": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.12, optionsKey() uses JSON.stringify() for some non-default options, cau\u2026",
+        "published": "2026-12-29T22:19:38.010"
       },
       {
-        "cve_id": "CVE-2026-161256",
+        "cve_id": "CVE-2026-162249",
         "severity": "LOW",
-        "base_score": 3.6,
-        "description": "ssh-keygen in OpenSSH before 10.7 has a chmod race condition related to the -R and -H options.",
-        "published": "2026-12-28T21:18:32.273"
+        "base_score": 3.7,
+        "description": "minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.6 until 11.0.11, minimatch.defaults() uses Object.assign() to merge attacker-controll\u2026",
+        "published": "2026-12-29T22:19:38.217"
+      },
+      {
+        "cve_id": "CVE-2026-162268",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "Glob matches files using patterns the shell uses. From 9.2.0 until 15.0.14, GlobWalker.#step() in src/walker.ts checks IgnoreLike.childrenIgnored() only for directories reached through the ordinary w\u2026",
+        "published": "2026-12-29T22:19:39.130"
+      },
+      {
+        "cve_id": "CVE-2026-149302",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "A cross-site request forgery (CSRF) vulnerability in Foxit PDF Editor for iOS Wi-Fi Transfer allows a remote attacker to cause the application to delete a file from its document store when a user vis\u2026",
+        "published": "2026-12-30T02:20:53.807"
+      },
+      {
+        "cve_id": "CVE-2026-161880",
+        "severity": "LOW",
+        "base_score": 3.5,
+        "description": "Paperclip @paperclipai/server through 2026.1221.0 contains an authorization bypass vulnerability that allows authenticated company members or agents to forge approval requesters by supplying arbitrar\u2026",
+        "published": "2026-12-29T14:19:56.577"
+      },
+      {
+        "cve_id": "CVE-2026-161852",
+        "severity": "LOW",
+        "base_score": 3.5,
+        "description": "A vulnerability has been found in JohnCMS 9.x. Affected is an unknown function of the file system/src/Comments.php of the component Comment Handler. The manipulation leads to cross site scripting. Re\u2026",
+        "published": "2026-12-30T05:19:36.907"
+      },
+      {
+        "cve_id": "CVE-2026-162037",
+        "severity": "LOW",
+        "base_score": 3.5,
+        "description": "A vulnerability has been found in JaguarJack catch-admin 5.4.1. Affected by this vulnerability is the function isAllowedExtension of the file modules/Common/Support/Upload/Uses/Upload.php of the comp\u2026",
+        "published": "2026-12-30T06:18:12.717"
+      },
+      {
+        "cve_id": "CVE-2026-161503",
+        "severity": "LOW",
+        "base_score": 3.3,
+        "description": "A vulnerability was determined in IDRIX VeraCrypt 1.26.29/1.26.30/1.26.31. This affects the function ProcessMainDeviceControlIrp of the file src/Driver/Ntdriver.c of the component Mount Request Handl\u2026",
+        "published": "2026-12-29T19:25:48.823"
+      },
+      {
+        "cve_id": "CVE-2026-162064",
+        "severity": "LOW",
+        "base_score": 3.1,
+        "description": "DeepWiki-Open through commit ae9300c contains a sensitive information exposure vulnerability that leaks private-repository access tokens by placing them in URL query strings. The repository entry for\u2026",
+        "published": "2026-12-29T19:25:53.283"
+      },
+      {
+        "cve_id": "CVE-2026-158703",
+        "severity": "LOW",
+        "base_score": 2.7,
+        "description": "coturn 4.4.1.1 before 4.20.0 contains a missing authorization vulnerability in https_cancel_session() in src/apps/relay/turn_admin_server.c that does not check whether the session ID supplied to the\u2026",
+        "published": "2026-12-29T13:18:06.527"
+      },
+      {
+        "cve_id": "CVE-2026-161966",
+        "severity": "LOW",
+        "base_score": 2.5,
+        "description": "node-tar is a tar archive manipulation library for Node.js. From 8.2.0 until 8.2.2, extract() and extractSync() on Windows can open a file entry through a symbolic link whose target does not yet exis\u2026",
+        "published": "2026-12-29T17:19:42.647"
       }
     ],
-    "last_7d_count": 3204,
-    "baseline_7d": 5140.0
+    "last_7d_count": 3156,
+    "baseline_7d": 5162.0
   },
   "isc": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "ports": [
       {
         "port": 443,
-        "records": 2862460,
-        "sources": 24018
+        "records": 480328,
+        "sources": 9744
       },
       {
         "port": 2222,
-        "records": 1396787,
-        "sources": 13752
-      },
-      {
-        "port": 22,
-        "records": 1187156,
-        "sources": 18141
+        "records": 230905,
+        "sources": 5883
       },
       {
         "port": 23,
-        "records": 854149,
-        "sources": 16511
+        "records": 205885,
+        "sources": 4296
+      },
+      {
+        "port": 22,
+        "records": 172538,
+        "sources": 6903
       },
       {
         "port": 80,
-        "records": 846755,
-        "sources": 13055
+        "records": 145245,
+        "sources": 5534
       },
       {
         "port": 16767,
-        "records": 274014,
-        "sources": 6040
+        "records": 58802,
+        "sources": 2573
       },
       {
-        "port": 16881,
-        "records": 249847,
-        "sources": 3257
+        "port": 53055,
+        "records": 54302,
+        "sources": 987
       },
       {
         "port": 8080,
-        "records": 214345,
-        "sources": 9407
+        "records": 37817,
+        "sources": 3587
       },
       {
         "port": 137,
-        "records": 156731,
-        "sources": 1515
+        "records": 35170,
+        "sources": 308
       },
       {
-        "port": 8443,
-        "records": 145353,
-        "sources": 6155
+        "port": 2323,
+        "records": 34274,
+        "sources": 845
       }
     ]
   },
   "origins": {
-    "since": "2026-12-28",
-    "network_count": 1640,
-    "unmatched_count": 0,
+    "since": "2026-12-29",
+    "network_count": 1642,
+    "unmatched_count": 3,
     "countries": [
       {
         "code": "US",
-        "count": 842
+        "count": 852
       },
       {
         "code": "BE",
-        "count": 239
+        "count": 228
       },
       {
         "code": "HK",
-        "count": 85
-      },
-      {
-        "code": "NL",
-        "count": 60
+        "count": 84
       },
       {
         "code": "DE",
+        "count": 61
+      },
+      {
+        "code": "NL",
         "count": 59
       },
       {
@@ -1247,15 +1229,15 @@
       },
       {
         "code": "CN",
-        "count": 38
+        "count": 42
+      },
+      {
+        "code": "SG",
+        "count": 26
       },
       {
         "code": "JP",
         "count": 26
-      },
-      {
-        "code": "SG",
-        "count": 25
       },
       {
         "code": "KR",
@@ -1266,28 +1248,28 @@
         "count": 17
       },
       {
-        "code": "BR",
-        "count": 14
-      },
-      {
-        "code": "FR",
-        "count": 14
-      },
-      {
         "code": "TH",
         "count": 13
       },
       {
-        "code": "BG",
-        "count": 11
+        "code": "BR",
+        "count": 13
+      },
+      {
+        "code": "FR",
+        "count": 12
       },
       {
         "code": "AU",
         "count": 11
       },
       {
+        "code": "BG",
+        "count": 11
+      },
+      {
         "code": "ID",
-        "count": 10
+        "count": 11
       },
       {
         "code": "VN",
@@ -1295,18 +1277,18 @@
       },
       {
         "code": "RU",
-        "count": 10
+        "count": 9
       },
       {
         "code": "TW",
         "count": 9
       },
       {
-        "code": "CA",
+        "code": "PH",
         "count": 8
       },
       {
-        "code": "PH",
+        "code": "CA",
         "count": 8
       },
       {
@@ -1315,26 +1297,14 @@
       },
       {
         "code": "BD",
-        "count": 5
-      },
-      {
-        "code": "SE",
-        "count": 4
+        "count": 6
       },
       {
         "code": "AD",
         "count": 4
       },
       {
-        "code": "SC",
-        "count": 3
-      },
-      {
         "code": "AE",
-        "count": 3
-      },
-      {
-        "code": "AT",
         "count": 3
       },
       {
@@ -1342,11 +1312,11 @@
         "count": 3
       },
       {
-        "code": "KZ",
-        "count": 2
+        "code": "SC",
+        "count": 3
       },
       {
-        "code": "CL",
+        "code": "KZ",
         "count": 2
       },
       {
@@ -1354,23 +1324,19 @@
         "count": 2
       },
       {
-        "code": "CM",
-        "count": 1
+        "code": "CH",
+        "count": 2
+      },
+      {
+        "code": "IR",
+        "count": 2
       },
       {
         "code": "MU",
         "count": 1
       },
       {
-        "code": "IR",
-        "count": 1
-      },
-      {
-        "code": "UA",
-        "count": 1
-      },
-      {
-        "code": "HU",
+        "code": "SE",
         "count": 1
       },
       {
@@ -1378,19 +1344,19 @@
         "count": 1
       },
       {
-        "code": "GH",
+        "code": "HU",
         "count": 1
       },
       {
-        "code": "IQ",
-        "count": 1
-      },
-      {
-        "code": "NO",
+        "code": "CM",
         "count": 1
       },
       {
         "code": "IT",
+        "count": 1
+      },
+      {
+        "code": "AT",
         "count": 1
       },
       {
@@ -1402,11 +1368,31 @@
         "count": 1
       },
       {
-        "code": "TR",
+        "code": "RO",
         "count": 1
       },
       {
-        "code": "RO",
+        "code": "NO",
+        "count": 1
+      },
+      {
+        "code": "CL",
+        "count": 1
+      },
+      {
+        "code": "UA",
+        "count": 1
+      },
+      {
+        "code": "IQ",
+        "count": 1
+      },
+      {
+        "code": "LT",
+        "count": 1
+      },
+      {
+        "code": "GH",
         "count": 1
       }
     ]
