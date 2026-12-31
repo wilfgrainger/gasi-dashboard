@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-31T06:25:08.066840+00:00",
+  "generated_at": "2026-12-31T19:52:14.936373+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2026-12-31T06:25:08.066840+00:00",
+      "last_success": "2026-12-31T19:52:14.936373+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2026-12-31T06:25:08.066840+00:00",
+      "last_success": "2026-12-31T19:52:14.936373+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2026-12-31T06:25:08.066840+00:00",
+      "last_success": "2026-12-31T19:52:14.936373+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2026-12-31T06:25:08.066840+00:00",
+      "last_success": "2026-12-31T19:52:14.936373+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2026-12-31T06:25:08.066840+00:00",
+      "last_success": "2026-12-31T19:52:14.936373+00:00",
       "error": null
     },
     "urlhaus": {
@@ -44,23 +44,23 @@
     "inputs": [
       {
         "source": "cisa_kev",
-        "current": 72,
+        "current": 73,
         "baseline": 28.5,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 3012,
-        "baseline": 5165.8,
+        "current": 3184,
+        "baseline": 5109.8,
         "weight": 0.3,
-        "score": 2.9
+        "score": 3.1
       }
     ]
   },
   "cisa_kev": {
-    "total_catalog_count": 1882,
-    "recent_30d_count": 72,
+    "total_catalog_count": 1883,
+    "recent_30d_count": 73,
     "windows_30d": [
       16,
       21,
@@ -74,7 +74,7 @@
       39,
       33,
       44,
-      72
+      73
     ],
     "baseline_30d": 28.5,
     "ransomware_30d_count": 1,
@@ -131,6 +131,15 @@
       }
     ],
     "recent": [
+      {
+        "cve_id": "CVE-2026-160777",
+        "vendor": "Halo Service Solutions",
+        "product": "HaloPSA",
+        "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "date_added": "2026-12-31",
+        "due_date": "2027-01-03",
+        "ransomware_use": "Unknown"
+      },
       {
         "cve_id": "CVE-2026-107105",
         "vendor": "Trellix",
@@ -782,43 +791,15 @@
     ]
   },
   "nvd": {
-    "total": 473,
+    "total": 516,
     "severity_counts": {
-      "CRITICAL": 59,
-      "HIGH": 167,
-      "MEDIUM": 221,
-      "LOW": 25
+      "CRITICAL": 42,
+      "HIGH": 147,
+      "MEDIUM": 284,
+      "LOW": 27
     },
-    "unrated_count": 1,
+    "unrated_count": 16,
     "cves": [
-      {
-        "cve_id": "CVE-2026-162121",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A weakness has been identified in Mercury MAC1200R 2.0_150228/2.0_161124. The impacted element is an unknown function of the file /bin/ated. This manipulation causes os command injection. The attack\u2026",
-        "published": "2026-12-30T10:18:09.207"
-      },
-      {
-        "cve_id": "CVE-2026-162122",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A security vulnerability has been detected in Universidad de Chile SUCHAI Flight Software up to 3.0.0.rc-2. This affects the function obc_system of the file src/system/cmdOBC.c of the component OBC C\u2026",
-        "published": "2026-12-30T10:18:09.480"
-      },
-      {
-        "cve_id": "CVE-2026-162124",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A flaw has been found in Universidad de Chile SUCHAI Flight Software up to 3.0.0.rc-2. Affected is the function tm_merge_file of the file src/system/cmdTM.c. Executing a manipulation of the argument\u2026",
-        "published": "2026-12-30T11:18:02.397"
-      },
-      {
-        "cve_id": "CVE-2026-162129",
-        "severity": "CRITICAL",
-        "base_score": 10.0,
-        "description": "A security flaw has been discovered in Vantiva SBG10 9.1.103AA72. This issue affects the function cmWEB_ValidCredential in the library libarris_web.so of the component CM Web UI credential handler. P\u2026",
-        "published": "2026-12-30T12:19:21.480"
-      },
       {
         "cve_id": "CVE-2026-162635",
         "severity": "CRITICAL",
@@ -827,179 +808,207 @@
         "published": "2026-12-31T06:18:18.030"
       },
       {
-        "cve_id": "CVE-2026-159389",
+        "cve_id": "CVE-2026-128801",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in ShortPixel ShortPixel Image Optimizer shortpixel-image-optimiser allows Remote Code Inclusion.This issue affects ShortPixel\u2026",
-        "published": "2026-12-30T10:18:07.717"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the Tools API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:37.997"
       },
       {
-        "cve_id": "CVE-2026-162177",
+        "cve_id": "CVE-2026-128802",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A vulnerability was detected in Mercury MNVR816 3.0.1.0.6. This vulnerability affects unknown code of the file /usr/bin/dsd. The manipulation of the argument timezone results in stack-based buffer ov\u2026",
-        "published": "2026-12-30T15:18:10.977"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the Ping function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.130"
       },
       {
-        "cve_id": "CVE-2026-162178",
+        "cve_id": "CVE-2026-128803",
         "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A flaw has been found in TOTOLINK A3700R 9.1.2u.6322_20220609. This issue affects the function getVpnAccountCfg of the file /www/cgi-bin/cstecgi.cgi of the component VPN Lease Parser. This manipulati\u2026",
-        "published": "2026-12-30T16:19:16.393"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the SetHostname function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.267"
       },
       {
-        "cve_id": "CVE-2026-160458",
+        "cve_id": "CVE-2026-128804",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "oc-id, the account-management web service in Cinc Server 14.14.1 through 15.x before 15.10.136, signs the password-reset links it emails with a fixed default key that ships in its public source code,\u2026",
-        "published": "2026-12-30T07:18:09.990"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the SetTime function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.390"
       },
       {
-        "cve_id": "CVE-2026-159722",
+        "cve_id": "CVE-2026-128805",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Deserialization of Untrusted Data vulnerability in Viszt P\u00e9ter Csomagpontok \u00e9s sz\u00e1ll\u00edt\u00e1si c\u00edmk\u00e9k WooCommerce-hez hungarian-pickup-points-for-woocommerce allows Object Injection.This issue affects Cso\u2026",
-        "published": "2026-12-30T08:19:35.650"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the TestEmail function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.533"
       },
       {
-        "cve_id": "CVE-2026-157155",
+        "cve_id": "CVE-2026-128806",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Deserialization of Untrusted Data vulnerability in KaizenCoders Update URLs & Quick and Easy way to search old links and replace them with new links in WordPress update-urls allows Object Injection.T\u2026",
-        "published": "2026-12-30T10:18:06.480"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the TestTelegram function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.670"
       },
       {
-        "cve_id": "CVE-2026-158502",
+        "cve_id": "CVE-2026-128807",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Deserialization of Untrusted Data vulnerability in Pepro Dev. Group PeproDev Ultimate Invoice pepro-ultimate-invoice allows Object Injection.This issue affects PeproDev Ultimate Invoice: from n/a thr\u2026",
-        "published": "2026-12-30T10:18:06.663"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the SetAIEnable function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.817"
       },
       {
-        "cve_id": "CVE-2026-158972",
+        "cve_id": "CVE-2026-128808",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Incorrect Privilege Assignment vulnerability in WordLift Srl WordLift wordlift allows Privilege Escalation.This issue affects WordLift: from n/a through 3.54.20.",
-        "published": "2026-12-30T10:18:06.847"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the VariableInformation API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:38.960"
       },
       {
-        "cve_id": "CVE-2026-162399",
+        "cve_id": "CVE-2026-128809",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "A flaw was found in the redis resource agent in resource-agents, which is used to manage Redis or Valkey servers in Pacemaker clusters. The agent processes the managed server's INFO response in an un\u2026",
-        "published": "2026-12-30T10:18:10.000"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the file operation function API endpoints of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:39.100"
       },
       {
-        "cve_id": "CVE-2026-162484",
+        "cve_id": "CVE-2026-128810",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "In COPA-DATA zenon, STRATONRT.EXE, which listens on TCP port 1200, does not properly validate file names supplied in file operation requests. An unauthenticated remote attacker can use directory trav\u2026",
-        "published": "2026-12-30T12:19:37.740"
+        "base_score": 10.0,
+        "description": "OS Command Injection in the archive operation function API endpoints of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:39.243"
       },
       {
-        "cve_id": "CVE-2026-159298",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Rymera Web Co Product Feed PRO for WooCommerce woo-product-feed-pro allows Cross Site Request Forgery.This issue affects Product Feed PRO for WooCom\u2026",
-        "published": "2026-12-30T08:19:34.860"
+        "cve_id": "CVE-2026-128811",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "OS Command Injection in the Curl function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:39.370"
       },
       {
-        "cve_id": "CVE-2026-162369",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "In Mage AI, any authenticated user can execute operating system commands through the version control API, regardless of their assigned role. VersionControlFilePolicy defines override_permission_condi\u2026",
-        "published": "2026-12-30T09:18:23.433"
+        "cve_id": "CVE-2026-128812",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "OS Command Injection in the MqttConnectionTest function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privileges.",
+        "published": "2026-12-31T07:18:39.547"
       },
       {
-        "cve_id": "CVE-2026-152317",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Deserialization of Untrusted Data vulnerability in InspiryThemes RealHomes realhomes allows Object Injection.This issue affects RealHomes: from n/a before 5.1.0.",
-        "published": "2026-12-30T10:18:06.240"
+        "cve_id": "CVE-2026-128813",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "OS Command Injection in the GenerateHttpsCertificate function API endpoint of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands with root privi\u2026",
+        "published": "2026-12-31T07:18:39.733"
       },
       {
-        "cve_id": "CVE-2026-162131",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "A security vulnerability has been detected in Achal Dhir Open DHCP Server 2.01. The affected element is the function openSection of the file OpenDHCPServer.cpp. The manipulation leads to out-of-bound\u2026",
-        "published": "2026-12-30T12:19:22.177"
+        "cve_id": "CVE-2026-128814",
+        "severity": "CRITICAL",
+        "base_score": 10.0,
+        "description": "OS Command Injection in the ReadRuntimeData and WriteRuntimeData function API endpoints of ICP DAS U-7526M firmware version before 16.0.3.0 allows remote attackers to execute arbitrary OS commands wi\u2026",
+        "published": "2026-12-31T07:18:39.880"
       },
       {
-        "cve_id": "CVE-2026-162433",
+        "cve_id": "CVE-2026-162899",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Refitter before 2.4.1 contains a code injection vulnerability that allows attackers to inject C# code by supplying unescaped OpenAPI schema property names, discriminator values, defaults, or enum ent\u2026",
-        "published": "2026-12-30T12:19:27.857"
+        "description": "Streama 1.6.0 before 1.11.5 contains an authorization bypass vulnerability in ProfileController that allows authenticated users to modify other users' profiles by supplying arbitrary profile ids. Att\u2026",
+        "published": "2026-12-31T03:18:12.967"
       },
       {
-        "cve_id": "CVE-2026-162437",
+        "cve_id": "CVE-2027-21409",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "xsdata before 26.11.1 contains a code injection vulnerability in its code generator that fails to escape QName namespace text and WSDL service constants in generated Python string literals. Attackers\u2026",
-        "published": "2026-12-30T12:19:29.247"
+        "description": "CyberPanel before 3.0.9 contains an OS command injection vulnerability in submitDomainCreation() that allows authenticated website owners to execute commands by injecting shell metacharacters. Attack\u2026",
+        "published": "2026-12-31T04:18:05.207"
       },
       {
-        "cve_id": "CVE-2026-162444",
+        "cve_id": "CVE-2027-21410",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "GL.iNet glkvm-cloud 2.0.0 before 3.3.0 contains a cross-site request forgery vulnerability that allows remote attackers to perform API actions as signed-in administrators. The sid cookie lacks a Same\u2026",
-        "published": "2026-12-30T12:19:31.437"
+        "description": "CyberPanel before 3.0.9 contains an OS command injection vulnerability in submitWebsiteCreation() that allows authenticated users to execute commands as root via unquoted mailDomain and openBasedir v\u2026",
+        "published": "2026-12-31T04:18:05.427"
       },
       {
-        "cve_id": "CVE-2026-113637",
+        "cve_id": "CVE-2026-159843",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Unsafe Java deserialization in the legacy XML project format of Convertigo Server 6.0.0 through 8.4.3 (8.3.13 and earlier on the 8.3 branch) allows a remote authenticated user to execute arbitrary co\u2026",
-        "published": "2026-12-30T13:18:05.337"
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in codepeople Calculated Fields Form calculated-fields-form allows Cross Site Request Forgery.This issue affects Calculated Fields Form: from n/a befor\u2026",
+        "published": "2026-12-31T07:18:40.747"
       },
       {
-        "cve_id": "CVE-2026-158489",
+        "cve_id": "CVE-2026-159880",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Deserialization of Untrusted Data vulnerability in VillaTheme 9Map 9map-map-multi-locations allows Object Injection.This issue affects 9Map: from n/a before 1.0.8.",
-        "published": "2026-12-30T13:18:09.937"
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in WS Form WS Form LITE ws-form allows Cross Site Request Forgery.This issue affects WS Form LITE: from n/a before 1.12.28.",
+        "published": "2026-12-31T07:18:41.477"
       },
       {
-        "cve_id": "CVE-2026-159720",
+        "cve_id": "CVE-2026-159892",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Cusmin Absolutely Glamorous Custom Admin ag-custom-admin allows Cross Site Request Forgery.This issue affects Absolutely Glamorous Custom Admin: fro\u2026",
-        "published": "2026-12-30T13:18:10.123"
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in MantraBrain Yatra yatra allows Cross Site Request Forgery.This issue affects Yatra: from n/a before 3.3.7.",
+        "published": "2026-12-31T08:19:15.237"
       },
       {
-        "cve_id": "CVE-2026-159729",
+        "cve_id": "CVE-2026-162643",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Deserialization of Untrusted Data vulnerability in Ruben Garcia GamiPress gamipress allows Object Injection.This issue affects GamiPress: from n/a through 8.2.8.",
-        "published": "2026-12-30T13:18:10.510"
+        "description": "A flaw has been found in DVDFab Passkey 8.0.3.10. The affected element is an unknown function in the library DVDFAB.SYS. This manipulation causes exposed ioctl with insufficient access control. The a\u2026",
+        "published": "2026-12-31T08:19:17.320"
       },
       {
-        "cve_id": "CVE-2026-162492",
+        "cve_id": "CVE-2026-159092",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Jpom before 2.11.17 contains an incorrect authorization vulnerability that allows authenticated users with script EDIT permission to execute server scripts without EXECUTE permission. Attackers can s\u2026",
-        "published": "2026-12-30T14:21:03.717"
+        "description": "Deserialization of Untrusted Data vulnerability in Fullworks Plugins Quick Paypal Payments quick-paypal-payments allows Object Injection.This issue affects Quick Paypal Payments: from n/a before 6.1.\u2026",
+        "published": "2026-12-31T10:18:03.710"
       },
       {
-        "cve_id": "CVE-2026-162530",
+        "cve_id": "CVE-2026-159819",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "FeatBit 5.3.1 before 6.1.6 contains an improper privilege management vulnerability that allows authenticated Developer users to mint over-privileged service tokens through CreateAccessTokenHandler an\u2026",
-        "published": "2026-12-30T14:21:05.400"
+        "description": "Deserialization of Untrusted Data vulnerability in StylemixThemes Cost Calculator Builder cost-calculator-builder allows Object Injection.This issue affects Cost Calculator Builder: from n/a before 4\u2026",
+        "published": "2026-12-31T10:18:05.940"
       },
       {
-        "cve_id": "CVE-2026-162531",
+        "cve_id": "CVE-2026-159823",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "OpenGRC before 1.1.0 contains an unsafe reflection and missing authorization vulnerability in BaseApiController::show() and AuditController::show() that passes the user-supplied with parameter to Elo\u2026",
-        "published": "2026-12-30T14:21:05.593"
+        "description": "Deserialization of Untrusted Data vulnerability in StylemixThemes MasterStudy LMS masterstudy-lms-learning-management-system allows Object Injection.This issue affects MasterStudy LMS: from n/a befor\u2026",
+        "published": "2026-12-31T10:18:06.293"
       },
       {
-        "cve_id": "CVE-2026-162586",
+        "cve_id": "CVE-2026-146619",
         "severity": "HIGH",
         "base_score": 8.8,
-        "description": "Pika before 0.3.1 contains an OS command injection vulnerability in GetInstallScript() that allows unauthenticated attackers to inject shell commands through the unescaped token query parameter. Atta\u2026",
-        "published": "2026-12-30T16:19:26.323"
+        "description": "A flaw was found in Red Hat Ansible Automation Platform's Automation Hub. When a collection is imported, the documentation-generation step loads plugin files as Python modules, causing their module-l\u2026",
+        "published": "2026-12-31T13:17:49.020"
+      },
+      {
+        "cve_id": "CVE-2026-163459",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Ionize CMS through 1.0.8.1 contains a mass assignment vulnerability in TagManager_User::process_data() that allows authenticated users to modify their role by submitting unfiltered POST fields. Attac\u2026",
+        "published": "2026-12-31T13:17:52.610"
+      },
+      {
+        "cve_id": "CVE-2026-163466",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Chartbrew before 6.0.1 contains an authorization bypass vulnerability in checkPermissions() of DataRequestRoute.js that allows team owners or admins to access other teams' datasets by supplying an un\u2026",
+        "published": "2026-12-31T13:17:54.143"
+      },
+      {
+        "cve_id": "CVE-2026-163487",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "LUYA luya-module-admin 3.0.0 before 5.0.9 and 6.0.0 before 6.0.4 contains an information disclosure vulnerability in User::fields() that exposes password_verification_token, login_2fa_secret and logi\u2026",
+        "published": "2026-12-31T13:17:59.333"
+      },
+      {
+        "cve_id": "CVE-2026-163513",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Zillion before 0.16.0 contains an eval injection vulnerability in Report._apply_row_filters() that allows attackers controlling row_filters values to execute Python code by injecting unescaped single\u2026",
+        "published": "2026-12-31T13:18:04.790"
       },
       {
         "cve_id": "CVE-2026-162778",
@@ -1037,130 +1046,74 @@
         "published": "2026-12-30T23:21:07.840"
       },
       {
-        "cve_id": "CVE-2026-162393",
+        "cve_id": "CVE-2026-163565",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "dpkg-www-installer in the Debian dpkg-www package 2.64 through 2.66 passes the Install-host value of an application/dpkg-www-installer file to ssh without preventing it from being read as an option.\u2026",
-        "published": "2026-12-30T09:18:24.093"
+        "base_score": 6.9,
+        "description": "The unoserver_launcher.py component in pandora-analysis/pandora (version 1.14.1 per supplied context) fails to recover when the LibreOffice subprocess terminates unexpectedly. The _to_run_forever met\u2026",
+        "published": "2026-12-31T15:18:10.180"
       },
       {
-        "cve_id": "CVE-2026-162448",
+        "cve_id": "CVE-2026-160907",
         "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "hostapd 2.7 through 2.12.2 with Fast BSS Transition and FT-SAE contains an authentication bypass vulnerability because (Re)Association processing in src/ap/ieee802_11.c checks only the WLAN_STA_AUTH\u2026",
-        "published": "2026-12-30T12:19:32.677"
+        "base_score": 6.9,
+        "description": "Joomla Extension - joomboost.com - Disclosure of hidden and restricted videos, channels, playlists and categories in JoomVideos extension 1.0.0-6.2.0 - Videos that are hidden, scheduled, expired or r\u2026",
+        "published": "2026-12-31T17:18:06.150"
       },
       {
-        "cve_id": "CVE-2026-162362",
-        "severity": "MEDIUM",
-        "base_score": 6.7,
-        "description": "A malicious actor with local access and high privileges could exploit an Incomplete Cleanup vulnerability found in certain devices running UniFi OS to retain privileged access to the device after a f\u2026",
-        "published": "2026-12-30T09:18:22.710"
-      },
-      {
-        "cve_id": "CVE-2026-162430",
+        "cve_id": "CVE-2026-154486",
         "severity": "MEDIUM",
         "base_score": 6.7,
-        "description": "U-Boot 2013.07 through 2026.10 contains an improper signature verification vulnerability in fit_image_verify_sig() that ignores the required key offset when checking image signatures. Attackers holdi\u2026",
-        "published": "2026-12-30T12:19:26.930"
+        "description": "wolfBoot 2.10.0 does not verify that certain image-header TLVs are within the signature-covered part of the header before trusting them. The image signature covers the header only up to the image has\u2026",
+        "published": "2026-12-31T17:18:04.473"
       },
       {
-        "cve_id": "CVE-2026-159733",
+        "cve_id": "CVE-2026-156607",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Designinvento DirectoryPress directorypress allows Stored XSS.This issue affects DirectoryPress:\u2026",
-        "published": "2026-12-30T07:18:08.613"
+        "description": "Improper authorization in the Document-Level Security enforcement in the OpenSearch Security Plugin before 2.19.8.0 and 3.x before 3.10.0.0, and in Amazon OpenSearch Service before service software r\u2026",
+        "published": "2026-12-30T21:18:24.373"
       },
       {
-        "cve_id": "CVE-2026-159766",
+        "cve_id": "CVE-2026-162737",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Missing Authorization vulnerability in Very Good Plugins WP Fusion Lite wp-fusion-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Fusion Lite: from\u2026",
-        "published": "2026-12-30T07:18:09.517"
+        "description": "A flaw was found in Cryostat. An authenticated remote attacker with discovery plugin registration permissions can exploit an authorization check failure when registering a new plugin callback. By sup\u2026",
+        "published": "2026-12-30T21:19:08.810"
       },
       {
-        "cve_id": "CVE-2026-162040",
+        "cve_id": "CVE-2026-162410",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "A vulnerability was identified in Ruckus Unleashed AP T750SE 200.19.7.112.291. This vulnerability affects unknown code of the file client.cgi. The manipulation leads to missing authentication. It is\u2026",
-        "published": "2026-12-30T07:18:11.173"
+        "description": "A vulnerability was detected in SourceCodester Comment System 1.0. This vulnerability affects unknown code of the file endpoint/delete-comment.php of the component Comment Deletion Endpoint. Performi\u2026",
+        "published": "2026-12-30T22:19:15.470"
       },
       {
-        "cve_id": "CVE-2026-157177",
+        "cve_id": "CVE-2026-162413",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill BlockArt Blocks blockart-blocks allows Stored XSS.This issue affects BlockArt Blocks:\u2026",
-        "published": "2026-12-30T08:19:33.090"
+        "description": "A vulnerability was found in SourceCodester Comment System Using PHP 1.0. The affected element is an unknown function of the file endpoint/delete-reply.php. The manipulation of the argument reply res\u2026",
+        "published": "2026-12-30T23:21:05.090"
       },
       {
-        "cve_id": "CVE-2026-158479",
+        "cve_id": "CVE-2026-162817",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Magepeople inc. Booking and Rental Manager booking-and-rental-manager-for-woocommerce allows Stor\u2026",
-        "published": "2026-12-30T08:19:33.273"
+        "description": "BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter.\u2026",
+        "published": "2026-12-31T01:18:20.687"
       },
       {
-        "cve_id": "CVE-2026-158482",
+        "cve_id": "CVE-2026-162818",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Magepeople inc. WpTravelly tour-booking-manager allows Stored XSS.This issue affects WpTravelly:\u2026",
-        "published": "2026-12-30T08:19:33.453"
+        "description": "BaaRai ARTEX before 0.7.3 contains a missing authorization vulnerability in delegateToTask that allows the built-in reporter agent to read other tasks' findings, evidence and worker traces using a mo\u2026",
+        "published": "2026-12-31T01:18:20.883"
       },
       {
-        "cve_id": "CVE-2026-162666",
-        "severity": "LOW",
-        "base_score": 3.8,
-        "description": "GeoLibre server API 3.3.0 before 3.17.0 contains an incorrect authorization vulnerability because can_manage_project() and can_transfer_project() skip the organization adminIpAllowlist check. Attacke\u2026",
-        "published": "2026-12-30T19:18:45.740"
-      },
-      {
-        "cve_id": "CVE-2026-162459",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "Plane before 1.5.3 contains an incorrect authorization vulnerability in IssueCommentPublicViewSet and CommentReactionPublicViewSet that allows unauthenticated attackers to read comments on hidden wor\u2026",
-        "published": "2026-12-30T12:19:36.787"
-      },
-      {
-        "cve_id": "CVE-2026-21798",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by an Information Disclosure vulnerability involving exposed internal IP patterns in parameter values and directly accessible unlinked directories, which cou\u2026",
-        "published": "2026-12-30T16:19:27.470"
-      },
-      {
-        "cve_id": "CVE-2026-21799",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by a Security Misconfiguration vulnerability involving duplicate or unnecessary HTTP response headers configured at both the NGINX and Keycloak layers, which\u2026",
-        "published": "2026-12-30T16:19:27.637"
-      },
-      {
-        "cve_id": "CVE-2026-21817",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by an Improper Input Validation vulnerability across its UI and API, which could allow an attacker to submit unrestricted special characters or excessively l\u2026",
-        "published": "2026-12-30T16:19:27.950"
-      },
-      {
-        "cve_id": "CVE-2026-21818",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by an Information Disclosure vulnerability via verbose error pages generated when the NGINX API server crashes under high-load conditions, which could allow\u2026",
-        "published": "2026-12-30T16:19:28.123"
-      },
-      {
-        "cve_id": "CVE-2026-21819",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by an Improper Input Validation vulnerability across its UI and API, which could allow an attacker to submit unrestricted special characters or excessively l\u2026",
-        "published": "2026-12-30T16:19:28.340"
-      },
-      {
-        "cve_id": "CVE-2026-56598",
-        "severity": "LOW",
-        "base_score": 3.7,
-        "description": "HCL BigFix Service Management is affected by a Vulnerable and Outdated Components vulnerability due to its use of outdated third-party libraries (DOMPurify 3.4.8, Quill 1.3.7, Axios 1.20.0, jQuery 3.\u2026",
-        "published": "2026-12-30T16:19:30.433"
+        "cve_id": "CVE-2026-162827",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "BaaRai ARTEX before 0.7.3 contains an uncontrolled resource consumption vulnerability that allows remote in-scope targets to exhaust server memory by holding Server-Sent-Events responses open during\u2026",
+        "published": "2026-12-31T01:18:22.740"
       },
       {
         "cve_id": "CVE-2026-162865",
@@ -1182,6 +1135,13 @@
         "base_score": 3.7,
         "description": "rustypaste before 0.18.2 allows directory traversal. A flaw in util::safe_path_join (src/util.rs) and a sibling path traversal issue in Paste::store_url (src/paste.rs) allow attackers to write expiri\u2026",
         "published": "2026-12-31T05:19:38.220"
+      },
+      {
+        "cve_id": "CVE-2026-163541",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "Yamtrack before 0.27.0 contains an incorrect authorization vulnerability because download_calendar() embeds the same per-user token that the Jellyfin, Plex and Emby webhook handlers accept as their o\u2026",
+        "published": "2026-12-31T13:18:10.720"
       },
       {
         "cve_id": "CVE-2026-162406",
@@ -1210,10 +1170,59 @@
         "base_score": 3.5,
         "description": "A weakness has been identified in doramart DoraCMS up to 1.1.1. This affects the function AdsItems of the file /requestAds/ads/item of the component Ads Route. Executing a manipulation of the argumen\u2026",
         "published": "2026-12-31T03:18:08.360"
+      },
+      {
+        "cve_id": "CVE-2026-162640",
+        "severity": "LOW",
+        "base_score": 3.5,
+        "description": "A weakness has been identified in prasathmani TinyFileManager 2.6. This vulnerability affects unknown code of the file tinyfilemanager.php of the component Archive Viewer. Executing a manipulation ca\u2026",
+        "published": "2026-12-31T07:18:42.693"
+      },
+      {
+        "cve_id": "CVE-2026-134944",
+        "severity": "LOW",
+        "base_score": 3.4,
+        "description": "Improper link resolution vulnerability in the Qt NTFS junction detection of the QFileInfo::isJunction and QFileInfo::isSymLink",
+        "published": "2026-12-31T11:18:07.450"
+      },
+      {
+        "cve_id": "CVE-2026-163624",
+        "severity": "LOW",
+        "base_score": 3.4,
+        "description": "OpenHarness 0.1.7 through 0.1.9 contains a server-side request forgery protection bypass caused by a time-of-check time-of-use race in network_guard.py's fetch_public_http_response() and ensure_publi\u2026",
+        "published": "2026-12-31T19:18:37.097"
+      },
+      {
+        "cve_id": "CVE-2026-162747",
+        "severity": "LOW",
+        "base_score": 3.3,
+        "description": "A vulnerability was found in Aula Star Technology AULA F87 up to 20261209. This impacts an unknown function of the component Keymap Write Path. The manipulation results in missing authentication. The\u2026",
+        "published": "2026-12-31T10:18:07.340"
+      },
+      {
+        "cve_id": "CVE-2026-162749",
+        "severity": "LOW",
+        "base_score": 3.3,
+        "description": "A vulnerability was identified in Aula Star Technology AULA F87. Affected by this vulnerability is an unknown functionality of the file AULA_F87_Base_Update.exe of the component Firmware Updater. Suc\u2026",
+        "published": "2026-12-31T10:18:07.863"
+      },
+      {
+        "cve_id": "CVE-2026-163488",
+        "severity": "LOW",
+        "base_score": 3.3,
+        "description": "matio through 1.6.0 contains an improper link resolution vulnerability in the MAT 7.3 (HDF5) reader in src/mat73.c that follows External Links stored as structure fields. Attackers can supply a craft\u2026",
+        "published": "2026-12-31T13:17:59.560"
+      },
+      {
+        "cve_id": "CVE-2026-162802",
+        "severity": "LOW",
+        "base_score": 3.1,
+        "description": "A flaw was found in Keycloak's Declarative User Profile component. Under specific realm configurations where unmanaged attributes are permitted, administrator-restricted user profile attributes with\u2026",
+        "published": "2026-12-31T00:21:57.773"
       }
     ],
-    "last_7d_count": 3012,
-    "baseline_7d": 5165.8
+    "last_7d_count": 3184,
+    "baseline_7d": 5109.8
   },
   "isc": {
     "date": "2026-12-30",
@@ -1272,12 +1281,12 @@
   },
   "origins": {
     "since": "2026-12-30",
-    "network_count": 1625,
+    "network_count": 1633,
     "unmatched_count": 2,
     "countries": [
       {
         "code": "US",
-        "count": 836
+        "count": 840
       },
       {
         "code": "BE",
@@ -1285,15 +1294,15 @@
       },
       {
         "code": "HK",
-        "count": 85
+        "count": 86
       },
       {
         "code": "DE",
-        "count": 60
+        "count": 59
       },
       {
         "code": "NL",
-        "count": 58
+        "count": 59
       },
       {
         "code": "GB",
@@ -1301,14 +1310,14 @@
       },
       {
         "code": "CN",
-        "count": 39
-      },
-      {
-        "code": "JP",
-        "count": 24
+        "count": 40
       },
       {
         "code": "SG",
+        "count": 25
+      },
+      {
+        "code": "JP",
         "count": 24
       },
       {
@@ -1321,11 +1330,15 @@
       },
       {
         "code": "BR",
-        "count": 15
+        "count": 14
       },
       {
         "code": "TH",
         "count": 13
+      },
+      {
+        "code": "AU",
+        "count": 11
       },
       {
         "code": "FR",
@@ -1333,10 +1346,6 @@
       },
       {
         "code": "ID",
-        "count": 11
-      },
-      {
-        "code": "AU",
         "count": 11
       },
       {
@@ -1392,11 +1401,11 @@
         "count": 3
       },
       {
-        "code": "PL",
+        "code": "IR",
         "count": 2
       },
       {
-        "code": "IR",
+        "code": "PL",
         "count": 2
       },
       {
@@ -1408,7 +1417,15 @@
         "count": 2
       },
       {
-        "code": "AT",
+        "code": "UA",
+        "count": 1
+      },
+      {
+        "code": "HU",
+        "count": 1
+      },
+      {
+        "code": "CM",
         "count": 1
       },
       {
@@ -1416,23 +1433,7 @@
         "count": 1
       },
       {
-        "code": "IQ",
-        "count": 1
-      },
-      {
-        "code": "CL",
-        "count": 1
-      },
-      {
-        "code": "UA",
-        "count": 1
-      },
-      {
-        "code": "AM",
-        "count": 1
-      },
-      {
-        "code": "HU",
+        "code": "GH",
         "count": 1
       },
       {
@@ -1444,7 +1445,11 @@
         "count": 1
       },
       {
-        "code": "GH",
+        "code": "AT",
+        "count": 1
+      },
+      {
+        "code": "CL",
         "count": 1
       },
       {
@@ -1460,7 +1465,15 @@
         "count": 1
       },
       {
+        "code": "IQ",
+        "count": 1
+      },
+      {
         "code": "MU",
+        "count": 1
+      },
+      {
+        "code": "RO",
         "count": 1
       },
       {
@@ -1468,7 +1481,11 @@
         "count": 1
       },
       {
-        "code": "RO",
+        "code": "LT",
+        "count": 1
+      },
+      {
+        "code": "AM",
         "count": 1
       }
     ]
