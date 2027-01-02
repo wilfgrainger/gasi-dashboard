@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 import fetch_intel as gasi
 
 NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
-KEV = {"recent_30d_count": 30, "baseline_30d": 30.0}
+KEV = {"recent_30d_count": 30, "baseline_30d": 30.0, "recent": []}
 NVD = {"last_7d_count": 5000, "baseline_7d": 5000.0}
 
 
@@ -74,7 +74,10 @@ class Status(unittest.TestCase):
     def test_one_failure_does_not_discard_the_rest(self):
         kev = mock.Mock(return_value=KEV)
         nvd = mock.Mock(side_effect=KeyError("totalResults"))
-        with mock.patch.dict(gasi.SOURCES, {"cisa_kev": (kev, None, False), "nvd": (nvd, None, False)}), \
+        epss = mock.Mock(return_value={"scores": {}})
+        fakes = {"cisa_kev": (kev, None, False), "nvd": (nvd, None, False), "epss": (epss, None, False)}
+        # Only the fakes run, so the test never touches the network.
+        with mock.patch.dict(gasi.SOURCES, fakes, clear=True), \
                 mock.patch.dict("os.environ", {}, clear=True):
             output = gasi.build(NOW, {})
         self.assertEqual(output["cisa_kev"], KEV)
