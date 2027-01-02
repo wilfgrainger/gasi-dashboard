@@ -65,6 +65,7 @@ h2 { font-size: 1rem; font-weight: 500; }
 .hero h2 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 400; }
 .hero .headline { max-width: 48ch; min-height: 2.5em; margin-bottom: 1.5rem; }
 .answer { font-size: clamp(3rem, 9vw, 7.5rem); font-weight: 300; line-height: 1; letter-spacing: -.04em; margin-top: .75rem; min-height: 1em; }
+#fix { margin-top: 1rem; }
 .credit { margin-top: 1rem; }
 .built { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .built .headline { margin-bottom: 0; max-width: 48ch; }
@@ -73,7 +74,7 @@ h2 { font-size: 1rem; font-weight: 500; }
 .headline.small { font-size: 1.25rem; margin-bottom: 1.25rem; min-height: 0; max-width: 34ch; }
 .chart { display: flex; align-items: flex-end; gap: clamp(3px, .6vw, 10px); min-height: 11rem; flex: 1; border-bottom: 1px solid #777; }
 .chart li { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-self: stretch; text-align: center; font: .75rem var(--mono); color: var(--dim); }
-.chart i { display: block; background: #5c5c5c; margin-top: .375rem; }
+.chart i { display: block; height: calc(var(--share) * var(--tallest, 9rem)); background: #5c5c5c; margin-top: .375rem; }
 .chart li:last-child { color: #fff; }
 .chart li:last-child i { background: linear-gradient(#fff, #cfcfcf); }
 .chart li:hover { color: #fff; }
@@ -236,6 +237,9 @@ footer p:last-child a { margin-right: 1rem; }
   .w4 { grid-column: span 4; }
 }
 @media (min-width: 960px) {
+  .chart { --tallest: 17rem; }
+  .w12 > #fix > li { grid-template-columns: 10.5rem 1fr 13rem; align-items: baseline; }
+  .w12 > #fix .end { text-align: right; }
   .w5 { grid-column: span 5; }
   .w6 { grid-column: span 6; }
   .w7 { grid-column: span 7; }

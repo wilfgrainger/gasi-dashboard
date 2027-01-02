@@ -114,9 +114,9 @@ function renderAnswer(kev, source) {
 
 function renderFix(list, kev, sources) {
   if (!list?.length) return fill('fix', el('li', '', why(['cisa_kev', 'epss'].map(n => sources[n]).find(s => s.status !== 'ok') ?? {})));
-  $('fix-note').textContent = `If you use any of these, update them now. All are already being attacked. Picked from the ${num(kev.recent_30d_count)} added in 30 days: known ransomware use first, then the highest chance of attack in the next 30 days. ${staleNote(sources.epss)}`;
+  $('fix-note').textContent = `If you use any of these, update them now. All are already being attacked. Picked from the ${num(kev.recent_30d_count)} added in 30 days: known ransomware use first, then the highest chance of attacks somewhere in the world in the next 30 days. ${staleNote(sources.epss)}`;
   fill('fix', ...list.map(v => {
-    const name = el('div', '', `${v.vendor} ${v.product}`);
+    const name = el('div', '', v.product.startsWith(v.vendor) ? v.product : `${v.vendor} ${v.product}`);
     if (v.ransomware_use === 'Known') name.append(el('span', 'tag', 'Ransomware'));
     name.append(el('div', 'meta', v.name));
     return el('li', '', cveLink(v.cve_id), name,
@@ -162,7 +162,7 @@ function renderScore({ threat_score: score, sources, cisa_kev: kev }) {
   const max = Math.max(...windows, 1);
   fill('chart', ...windows.map((n, i) => {
     const bar = el('i');
-    bar.style.height = (n / max) * 9 + 'rem';
+    bar.style.setProperty('--share', n / max);
     bar.style.animationDelay = i * 35 + 'ms';
     const ago = (windows.length - 1 - i) * 30;
     const item = el('li', '', num(n), bar);
