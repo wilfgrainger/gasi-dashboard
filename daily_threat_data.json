@@ -1,30 +1,30 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-01T19:54:05.630007+00:00",
+  "generated_at": "2027-01-02T06:20:46.608069+00:00",
   "sources": {
     "cisa_kev": {
       "status": "ok",
-      "last_success": "2027-01-01T19:54:05.630007+00:00",
+      "last_success": "2027-01-02T06:20:46.608069+00:00",
       "error": null
     },
     "nvd": {
       "status": "ok",
-      "last_success": "2027-01-01T19:54:05.630007+00:00",
+      "last_success": "2027-01-02T06:20:46.608069+00:00",
       "error": null
     },
     "isc": {
       "status": "ok",
-      "last_success": "2027-01-01T19:54:05.630007+00:00",
+      "last_success": "2027-01-02T06:20:46.608069+00:00",
       "error": null
     },
     "origins": {
       "status": "ok",
-      "last_success": "2027-01-01T19:54:05.630007+00:00",
+      "last_success": "2027-01-02T06:20:46.608069+00:00",
       "error": null
     },
     "feodo": {
       "status": "ok",
-      "last_success": "2027-01-01T19:54:05.630007+00:00",
+      "last_success": "2027-01-02T06:20:46.608069+00:00",
       "error": null
     },
     "urlhaus": {
@@ -44,15 +44,15 @@
     "inputs": [
       {
         "source": "cisa_kev",
-        "current": 73,
-        "baseline": 28.5,
+        "current": 72,
+        "baseline": 28.4,
         "weight": 0.7,
         "score": 10
       },
       {
         "source": "nvd",
-        "current": 3229,
-        "baseline": 5086.5,
+        "current": 3216,
+        "baseline": 5101.2,
         "weight": 0.3,
         "score": 3.2
       }
@@ -60,23 +60,23 @@
   },
   "cisa_kev": {
     "total_catalog_count": 1883,
-    "recent_30d_count": 73,
+    "recent_30d_count": 72,
     "windows_30d": [
       16,
-      23,
+      21,
       29,
       22,
-      30,
-      24,
+      31,
+      23,
       19,
-      29,
+      30,
       34,
       39,
       33,
       44,
-      73
+      72
     ],
-    "baseline_30d": 28.5,
+    "baseline_30d": 28.4,
     "ransomware_30d_count": 1,
     "vendors_30d": [
       {
@@ -110,11 +110,6 @@
         "ransomware": 0
       },
       {
-        "name": "Acronis",
-        "count": 3,
-        "ransomware": 0
-      },
-      {
         "name": "F5",
         "count": 3,
         "ransomware": 0
@@ -126,6 +121,11 @@
       },
       {
         "name": "Broadcom",
+        "count": 2,
+        "ransomware": 0
+      },
+      {
+        "name": "Quantum",
         "count": 2,
         "ransomware": 0
       }
@@ -778,41 +778,25 @@
         "date_added": "2026-12-04",
         "due_date": "2026-12-07",
         "ransomware_use": "Unknown"
-      },
-      {
-        "cve_id": "CVE-2026-87887",
-        "vendor": "Acronis",
-        "product": "Acronis Backup",
-        "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
-        "date_added": "2026-12-03",
-        "due_date": "2026-12-17",
-        "ransomware_use": "Unknown"
       }
     ]
   },
   "nvd": {
-    "total": 308,
+    "total": 248,
     "severity_counts": {
-      "CRITICAL": 18,
-      "HIGH": 104,
-      "MEDIUM": 131,
-      "LOW": 32
+      "CRITICAL": 15,
+      "HIGH": 80,
+      "MEDIUM": 133,
+      "LOW": 19
     },
-    "unrated_count": 23,
+    "unrated_count": 1,
     "cves": [
       {
-        "cve_id": "CVE-2026-162960",
+        "cve_id": "CVE-2026-163802",
         "severity": "CRITICAL",
         "base_score": 10.0,
-        "description": "A security vulnerability has been detected in Linksys RE6700 1.2.07.001. Affected is the function systemCommand/pingstart in the library mod_form.so. The manipulation of the argument command/ping_tim\u2026",
-        "published": "2026-12-31T23:18:16.320"
-      },
-      {
-        "cve_id": "CVE-2026-162950",
-        "severity": "CRITICAL",
-        "base_score": 9.9,
-        "description": "A weakness has been identified in Tenda AC15 15.03.05.19. Affected by this vulnerability is the function fromSetWirelessRepeat of the file /goform/WifiExtraSet. This manipulation of the argument wpap\u2026",
-        "published": "2026-12-31T21:18:02.043"
+        "description": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function websKernalParameter of the file /bin/alphapd. Such manipulation of the argument Currenttime leads to os command in\u2026",
+        "published": "2027-01-01T22:19:47.653"
       },
       {
         "cve_id": "CVE-2026-160013",
@@ -822,18 +806,18 @@
         "published": "2027-01-01T14:18:42.440"
       },
       {
-        "cve_id": "CVE-2026-163672",
+        "cve_id": "CVE-2026-163799",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in eanygo SadernT.\n\nThis issue affects SadernT: 4.2.27.25 and earlier.",
-        "published": "2026-12-31T20:19:16.047"
+        "base_score": 9.9,
+        "description": "A security vulnerability has been detected in D-Link DAP-1360 6.08b01/6.15E.UB01. The affected element is the function UPGCGI_WebShell of the file /cgi-bin/webupg. The manipulation of the argument cm\u2026",
+        "published": "2027-01-01T21:18:03.117"
       },
       {
-        "cve_id": "CVE-2026-163740",
+        "cve_id": "CVE-2026-163814",
         "severity": "CRITICAL",
-        "base_score": 9.8,
-        "description": "Dolibarr ERP CRM 8.0.0 through 24.0.4 contains an authentication bypass vulnerability in check_user_password_ldap() that allows unauthenticated attackers to log in by submitting an empty password. At\u2026",
-        "published": "2027-01-01T03:17:37.237"
+        "base_score": 9.9,
+        "description": "A weakness has been identified in TRENDnet TEW-752DRU 1.03B01. Affected by this issue is some unknown functionality of the file /htdocs/cgibin of the component SEAMA Firmware Upload Handler. Executin\u2026",
+        "published": "2027-01-02T06:18:04.670"
       },
       {
         "cve_id": "CVE-2026-156884",
@@ -878,6 +862,13 @@
         "published": "2027-01-01T18:19:24.063"
       },
       {
+        "cve_id": "CVE-2026-156503",
+        "severity": "CRITICAL",
+        "base_score": 9.8,
+        "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'languag\u2026",
+        "published": "2027-01-01T20:18:34.843"
+      },
+      {
         "cve_id": "CVE-2026-149358",
         "severity": "CRITICAL",
         "base_score": 9.3,
@@ -885,81 +876,25 @@
         "published": "2027-01-01T12:19:17.843"
       },
       {
-        "cve_id": "CVE-2026-162952",
+        "cve_id": "CVE-2026-163919",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "A vulnerability was detected in D-Link DIR-868L 2.03b01/2.05WWB02. This affects the function SetSysEmailSettings of the file /etc/events/SENDMAIL.php of the component HNAP1. Performing a manipulation\u2026",
-        "published": "2026-12-31T21:18:02.707"
+        "description": "jmal-cloud-server before 2.16.11 contains a path traversal vulnerability in MultipartUpload that allows attackers holding a folder share link to manipulate files via unvalidated chunked upload identi\u2026",
+        "published": "2027-01-01T17:17:37.730"
       },
       {
-        "cve_id": "CVE-2026-163741",
+        "cve_id": "CVE-2026-163951",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "OpenGRC before 1.1.0 contains a missing authentication vulnerability in the vendor portal survey access page that allows unauthenticated attackers to overwrite vendor user passwords via the setPasswo\u2026",
-        "published": "2027-01-01T03:17:37.440"
+        "description": "HomeTube before 2.16.0 contains a path traversal vulnerability in app/main.py that allows unauthenticated remote attackers to control file paths by supplying unvalidated Video name input used as base\u2026",
+        "published": "2027-01-01T18:19:17.400"
       },
       {
-        "cve_id": "CVE-2026-163768",
+        "cve_id": "CVE-2026-163975",
         "severity": "CRITICAL",
         "base_score": 9.1,
-        "description": "WGDashboard 4.3.0 before 4.3.5 contains an improper restriction of excessive authentication attempts vulnerability that allows unauthenticated attackers to take over client accounts by brute-forcing\u2026",
-        "published": "2027-01-01T03:17:42.807"
-      },
-      {
-        "cve_id": "CVE-2026-109880",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Elementor Elementor Website Builder elementor allows Cross Site Request Forgery.This issue affects Elementor Website Builder: from n/a through 4.4.3.",
-        "published": "2026-12-31T20:19:11.690"
-      },
-      {
-        "cve_id": "CVE-2026-163674",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Authorization bypass through User-Controlled key vulnerability in eanygo SadernT.\n\nThis issue affects SadernT: 4.2.27.25.",
-        "published": "2026-12-31T21:18:03.223"
-      },
-      {
-        "cve_id": "CVE-2026-163680",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Blood before 0.0.27 contains an incorrect authorization vulnerability in @deriver capability ceiling enforcement that ignores non-stdlib packages in the deriver's transitive execution cone. Attackers\u2026",
-        "published": "2026-12-31T22:19:17.400"
-      },
-      {
-        "cve_id": "CVE-2026-163684",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "AgentBox before 0.39.0 contains an argument injection vulnerability in the relay's handleGitRpc() function that allows code inside a box to execute host commands via unsanitized git remote values. At\u2026",
-        "published": "2026-12-31T22:19:18.117"
-      },
-      {
-        "cve_id": "CVE-2026-163694",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "Kilo CLI before 7.4.1 contains a hard-coded credentials vulnerability that allows attackers to authenticate to the background daemon's agent API using the public kilo:kilo HTTP Basic credential on lo\u2026",
-        "published": "2026-12-31T22:19:18.690"
-      },
-      {
-        "cve_id": "CVE-2026-163700",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "LabyMod 4 4.0.0 before 4.4.12 on Windows contains a remote code execution vulnerability that allows malicious Minecraft servers to run code by sending unvalidated OPEN_BROWSER URLs via the Neo protoc\u2026",
-        "published": "2026-12-31T23:18:16.583"
-      },
-      {
-        "cve_id": "CVE-2026-163725",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "FILE_GetDirectoryInodeList() in library/fileManagement.c (invoked via writeListDataInfoToSocket() in ftpData.c) in uFTP before 4.2.0 declares a fixed stack buffer 'char thePathToCheck[PATH_MAX]' and\u2026",
-        "published": "2027-01-01T00:19:43.053"
-      },
-      {
-        "cve_id": "CVE-2026-163733",
-        "severity": "HIGH",
-        "base_score": 8.8,
-        "description": "The burn-ndarray crate before 0.22.0-pre.3 for Rust (of the Burn deep learning framework) constructs tensors from serialized weight data using the unsafe ArrayD::from_shape_vec_unchecked(shape, vec),\u2026",
-        "published": "2027-01-01T00:19:44.673"
+        "description": "OpenLearnX before 3.0.1 contains an authentication bypass vulnerability in the wallet_login() handler for POST /api/auth/wallet-login because verify_wallet_signature() is a stub returning True. Unaut\u2026",
+        "published": "2027-01-01T18:19:22.123"
       },
       {
         "cve_id": "CVE-2026-159995",
@@ -1011,25 +946,67 @@
         "published": "2027-01-01T17:17:38.463"
       },
       {
+        "cve_id": "CVE-2026-163935",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "@cloudcmd/fileop before 9.1.3 contains a path traversal vulnerability in socket.io copy, move, remove, pack and extract operations because server/operate.js does not confine resolved paths to the con\u2026",
+        "published": "2027-01-01T17:17:40.620"
+      },
+      {
+        "cve_id": "CVE-2027-1983",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Craft CMS let request params set an asset's stored\u00a0filename\u00a0when saving it through\u00a0ElementsController::actionSave()(/actions/elements/save) or inline editing (/actions/element-indexes/save-elements).\u2026",
+        "published": "2027-01-01T17:17:41.650"
+      },
+      {
+        "cve_id": "CVE-2026-163955",
+        "severity": "HIGH",
+        "base_score": 8.8,
+        "description": "Sozoro Bridge before 1.162.2 contains a missing authentication vulnerability in GET /api/gallery that allows network peers to retrieve stored gallery entries, including symlinked files. Attackers con\u2026",
+        "published": "2027-01-01T18:19:18.173"
+      },
+      {
+        "cve_id": "CVE-2026-138584",
+        "severity": "HIGH",
+        "base_score": 8.6,
+        "description": "Pexip Infinity before 42.2 is affected by improper input validation that allows a remote attacker to cause a denial of service of a Pexip Infinity Conferencing Node through excessive resource consump\u2026",
+        "published": "2027-01-01T07:18:08.270"
+      },
+      {
+        "cve_id": "CVE-2026-97727",
+        "severity": "HIGH",
+        "base_score": 8.6,
+        "description": "ONLYOFFICE Document Server before 10.0.0 allows path traversal via insufficient validation of a user-controlled file path for the complete-save format path. An unauthenticated remote attacker may exp\u2026",
+        "published": "2027-01-01T23:18:11.703"
+      },
+      {
+        "cve_id": "CVE-2026-82373",
+        "severity": "HIGH",
+        "base_score": 8.6,
+        "description": "There is a Use After Free vulnerability in ZNC before 1.10.3 when unloading modules, triggered by unprivileged users.",
+        "published": "2027-01-02T04:18:17.697"
+      },
+      {
+        "cve_id": "CVE-2027-26722",
+        "severity": "HIGH",
+        "base_score": 8.5,
+        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WebberZone Top 10 top-10 allows Blind SQL Injection.This issue affects Top 10: from n/a before 4.\u2026",
+        "published": "2027-01-01T13:17:23.050"
+      },
+      {
+        "cve_id": "CVE-2026-82374",
+        "severity": "HIGH",
+        "base_score": 8.5,
+        "description": "ZNC 1.7.0 before 1.10.3 has a NULL Pointer Dereference vulnerability in the crypt module, triggered by an IRC server.",
+        "published": "2027-01-02T04:18:17.880"
+      },
+      {
         "cve_id": "CVE-2026-161593",
         "severity": "MEDIUM",
         "base_score": 6.9,
         "description": "Joomla Extension - lyzerslab.com - Unauthenticated bypass of the Shield protection in MuRu Guard Security Scanner extension 4.5.0-4.8.0 - The Shield system plugin decided from the GET and POST parame\u2026",
         "published": "2027-01-01T17:17:36.693"
-      },
-      {
-        "cve_id": "CVE-2026-163682",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "MCP Registry 0.0.1 before 1.8.44 contains an incorrect authorization vulnerability that allows attackers to take over namespaces by registering released GitHub user or organization logins. ExchangeTo\u2026",
-        "published": "2026-12-31T22:19:17.760"
-      },
-      {
-        "cve_id": "CVE-2026-163752",
-        "severity": "MEDIUM",
-        "base_score": 6.8,
-        "description": "AnQiCMS before 3.9.1 contains a path traversal (Zip Slip) vulnerability in TransferWebsite.transferStatics() that allows writing files outside the public directory via crafted zip entry names. Attack\u2026",
-        "published": "2027-01-01T03:17:39.487"
       },
       {
         "cve_id": "CVE-2027-1977",
@@ -1046,74 +1023,88 @@
         "published": "2027-01-01T18:19:16.643"
       },
       {
-        "cve_id": "CVE-2026-163697",
+        "cve_id": "CVE-2026-163994",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "QuantumNous New API 0.10.8-alpha.1 before 1.0.0-rc.53 contains a quota bypass vulnerability in PostConsumeUserSubscriptionDelta that rejects overrunning settlement deltas while requests still succeed\u2026",
-        "published": "2026-12-31T22:19:19.250"
+        "base_score": 6.8,
+        "description": "action_policy 0.7.7 before 0.7.10 contains an incorrect authorization vulnerability because policy_cache_key uses Ruby object_id values in rule cache keys stored in a shared ActionPolicy.cache_store.\u2026",
+        "published": "2027-01-02T04:18:13.990"
       },
       {
-        "cve_id": "CVE-2026-163699",
+        "cve_id": "CVE-2026-164007",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "Krayin CRM before 2.2.9 contains a privilege escalation vulnerability that allows non-administrator users to create accounts exceeding their own data scope via Settings UserController store(). Attack\u2026",
-        "published": "2026-12-31T22:19:19.660"
+        "base_score": 6.8,
+        "description": "EGroupware before 23.1.20261021 and 26.0.20251208 before 26.10.20261012 contains an improper restriction of authentication attempts in Saml::checkJoin() that lets attackers bypass brute-force protect\u2026",
+        "published": "2027-01-02T04:18:16.683"
       },
       {
-        "cve_id": "CVE-2026-163716",
+        "cve_id": "CVE-2027-26796",
         "severity": "MEDIUM",
-        "base_score": 6.5,
-        "description": "DroneBridge for ESP32 versions 2.2.0RC1, 2.2.0, 2.2.1, and 2.3.0 before 2.4.0 contain a stack-based buffer overflow in db_param_print_values_to_buffer() in main/db_parameters.c. An unauthenticated ad\u2026",
-        "published": "2026-12-31T23:18:18.323"
+        "base_score": 6.8,
+        "description": "Warden in Overwatch through 2.26.0.1.156318 on Windows has a heap-based buffer overflow in fnAcReceiveWmpContainer. This occurs before RSA-2048 signature validation is performed.",
+        "published": "2027-01-02T06:18:05.130"
       },
       {
-        "cve_id": "CVE-2026-163717",
+        "cve_id": "CVE-2027-26665",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "parseCommandAuth() in ftpCommandElaborate.c in uFTP before 4.2.0 sometimes transmits cleartext data. It clears only login.userLoggedIn = 0 upon accepting AUTH TLS, without calling cleanLoginData() or\u2026",
-        "published": "2027-01-01T00:19:41.440"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in bPlugins Stepped Content \u2013 Seamlessly organize your information into interactive steps stepped-co\u2026",
+        "published": "2027-01-01T08:18:01.777"
       },
       {
-        "cve_id": "CVE-2026-163724",
+        "cve_id": "CVE-2027-26671",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "socketPrintf() and socketWorkerPrintf() in library/connection.c in uFTP before 4.2.0 format '%s' string arguments into a 2049-byte stack buffer (char theBuffer[SOCKET_PRINTF_BUFFER + 1], where SOCKET\u2026",
-        "published": "2027-01-01T00:19:42.887"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elemento\u2026",
+        "published": "2027-01-01T08:18:02.693"
       },
       {
-        "cve_id": "CVE-2026-163728",
+        "cve_id": "CVE-2027-1973",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "processListNlst() in dataChannel/dataChannel.c, writeListDataInfoToSocket() in ftpData.c, and workerCleanup() / resetWorkerData() (ftpData.c) in uFTP before 4.2.0 allocate the entire directory entry\u2026",
-        "published": "2027-01-01T00:19:43.557"
+        "description": "Postiz offers an AI chat assistant. The library behind it validates the request body with a schema and keeps an error for every invalid array item. Postiz limited the size of the request body to 50 M\u2026",
+        "published": "2027-01-01T10:17:24.930"
       },
       {
-        "cve_id": "CVE-2026-163736",
+        "cve_id": "CVE-2026-159978",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Krayin CRM 2.1.0 before 2.2.9 contains an authorization bypass vulnerability in LeadRepository::create() and LeadRepository::update() that resolves person[id] without scoping it to the user's data sc\u2026",
-        "published": "2027-01-01T03:17:36.400"
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kodezen LLC Academy LMS academy allows Stored XSS.This issue affects Academy LMS: from n/a before\u2026",
+        "published": "2027-01-01T11:17:43.117"
       },
       {
-        "cve_id": "CVE-2026-163748",
+        "cve_id": "CVE-2026-163895",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Mailjet mailjet-apiv3-php before 1.6.9 contains an injection vulnerability in Client::buildURL() that allows attackers to alter API request URLs by supplying unencoded id or actionid values. Attacker\u2026",
-        "published": "2027-01-01T03:17:38.730"
+        "description": "DeskcommCRM before 1.180.0 contains an incorrect authorization vulnerability in the Supabase idempotency_keys table that allows authenticated organization members to read other members' stored respon\u2026",
+        "published": "2027-01-01T15:17:30.063"
       },
       {
-        "cve_id": "CVE-2026-163749",
+        "cve_id": "CVE-2026-163901",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "CortenDesk before 1.24.3 and 2.0.0-beta.1 before 2.0.0-beta.7 contains an authentication bypass in SyncController::uuidMatches() that treats an empty uuid as matching a device's pinned uuid. Unauthen\u2026",
-        "published": "2027-01-01T03:17:38.913"
+        "description": "FooocusPlus before 1.1.9.02 contains a path traversal vulnerability in load_file_from_url() in modules/loader.py that allows attackers to write files outside the model folder. Attackers can supply an\u2026",
+        "published": "2027-01-01T15:17:31.157"
       },
       {
-        "cve_id": "CVE-2026-163769",
+        "cve_id": "CVE-2026-163925",
         "severity": "MEDIUM",
         "base_score": 6.5,
-        "description": "Scrapy before 2.20.0 contains a server-side request forgery vulnerability that allows attackers controlling a crawled website to trigger non-HTTP requests via SitemapSpider._parse_sitemap() and LinkE\u2026",
-        "published": "2027-01-01T03:17:43.020"
+        "description": "Jamebal jmal-cloud-server before 2.16.11 contains an authorization bypass vulnerability in VideoController that allows authenticated attackers to access other users' videos by supplying arbitrary use\u2026",
+        "published": "2027-01-01T17:17:38.820"
+      },
+      {
+        "cve_id": "CVE-2026-163936",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "Cloud Commander 19.20.2 before 19.25.2 contains a path traversal vulnerability in onPUT() that allows authenticated attackers to escape the configured root via unvalidated pack names. Attackers can s\u2026",
+        "published": "2027-01-01T17:17:40.800"
+      },
+      {
+        "cve_id": "CVE-2026-163948",
+        "severity": "MEDIUM",
+        "base_score": 6.5,
+        "description": "hostapd 2.10 through 2.12.2 built with PASN and FILS support contains a use-after-free vulnerability in ieee802_1x_receive_auth() that allows unauthenticated stations to crash the daemon. Attackers w\u2026",
+        "published": "2027-01-01T18:19:16.850"
       },
       {
         "cve_id": "CVE-2026-163908",
@@ -1123,32 +1114,39 @@
         "published": "2027-01-01T15:17:32.633"
       },
       {
-        "cve_id": "CVE-2026-163683",
+        "cve_id": "CVE-2026-163807",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "aioquic before 1.11.0 contains an insufficient verification of data authenticity vulnerability in QuicConnection._handle_crypto_frame() that passes CRYPTO frame data to TLS without checking encryptio\u2026",
-        "published": "2026-12-31T22:19:17.937"
+        "description": "A vulnerability was detected in code-projects Concert Hall 1.0. Impacted is an unknown function of the component Buy Ticket Handler. Performing a manipulation results in race condition. It is possibl\u2026",
+        "published": "2027-01-01T23:18:11.247"
       },
       {
-        "cve_id": "CVE-2026-163707",
+        "cve_id": "CVE-2026-52059",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "The ammonia crate 4.2.0 before 4.2.9 for Rust allows a panic via deeply nested Cascading Style Sheets (CSS) style rules, because a CSS parser was adopted without considering lack of handling of a new\u2026",
-        "published": "2026-12-31T23:18:16.770"
+        "description": "Cesanta Mongoose before 7.22 has incomplete RSA-PSS signature verification in the builtin TLS stack. The mg_tls_client_recv_cert_verify() function checks only that the last byte of the RSA-decrypted\u2026",
+        "published": "2027-01-02T02:19:16.497"
       },
       {
-        "cve_id": "CVE-2026-163715",
+        "cve_id": "CVE-2026-52060",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "In agno before 2.6.21, when LocalFileSystemTools is included, write_file in libs/agno/agno/tools/local_file_system.py does not resolve the final path and check that it remains inside the configured t\u2026",
-        "published": "2026-12-31T23:18:18.133"
+        "description": "Cesanta Mongoose before 7.22 does not check the return value of mg_der_next() when parsing TLS certificate validity fields in mg_tls_parse_cert_der(). A certificate with a truncated or empty validity\u2026",
+        "published": "2027-01-02T02:19:16.680"
       },
       {
-        "cve_id": "CVE-2026-163765",
+        "cve_id": "CVE-2026-164001",
         "severity": "LOW",
         "base_score": 3.7,
-        "description": "TickerQ.Dashboard before 8.6.1, 9.6.1, 10.6.1 and 11.6.1 contains a race condition in TickerQNotificationHub.OnConnectedAsync() that lets unauthenticated attackers receive dashboard broadcasts before\u2026",
-        "published": "2027-01-01T03:17:42.123"
+        "description": "EGroupware before 23.1.20261021 and 26.0.20251208 before 26.10.20261012 contains an improper restriction of authentication attempts vulnerability in Sharing::check_token() that lets unauthenticated a\u2026",
+        "published": "2027-01-02T04:18:15.357"
+      },
+      {
+        "cve_id": "CVE-2026-164005",
+        "severity": "LOW",
+        "base_score": 3.7,
+        "description": "EGroupware before 23.1.20261021 and 26.0.20251208 before 26.10.20261012 contains a CSV formula injection vulnerability in importexport_export_csv::fputcsv() that fails to neutralize formula-leading c\u2026",
+        "published": "2027-01-02T04:18:16.247"
       },
       {
         "cve_id": "CVE-2026-111859",
@@ -1158,151 +1156,144 @@
         "published": "2027-01-01T07:18:07.623"
       },
       {
-        "cve_id": "CVE-2026-163766",
-        "severity": "LOW",
-        "base_score": 3.4,
-        "description": "Duende IdentityServer 8.0.0 before 8.0.11 contains an improper signature verification vulnerability in Saml2RedirectBinding.CheckSignature() that mishandles '=' characters in query parameters. Attack\u2026",
-        "published": "2027-01-01T03:17:42.347"
-      },
-      {
-        "cve_id": "CVE-2026-163772",
+        "cve_id": "CVE-2026-163882",
         "severity": "LOW",
         "base_score": 3.3,
-        "description": "Cram for Windows 1.0.0 before 2.0.2 contains a protection mechanism failure that allows attackers to bypass Mark-of-the-Web by not propagating Zone.Identifier streams to extracted files. Attackers ca\u2026",
-        "published": "2027-01-01T03:17:44.097"
+        "description": "Rufus through 4.16 contains an out-of-bounds read vulnerability in efi_image_parse() that allows attackers to crash the application by supplying unvalidated PE header section offsets and sizes. Attac\u2026",
+        "published": "2027-01-01T15:17:27.650"
       },
       {
-        "cve_id": "CVE-2026-163773",
+        "cve_id": "CVE-2026-163883",
         "severity": "LOW",
         "base_score": 3.3,
-        "description": "Cram for macOS 1.0.0 before 2.0.0 contains a protection mechanism failure that fails to propagate the com.apple.quarantine extended attribute from downloaded archives to extracted files. Attackers ca\u2026",
-        "published": "2027-01-01T03:17:44.290"
+        "description": "Rufus through 4.16 contains an uncontrolled recursion vulnerability in FindResourceRva() that allows attackers to crash the application by supplying self-referencing PE resource directory entries. At\u2026",
+        "published": "2027-01-01T15:17:27.843"
       },
       {
-        "cve_id": "CVE-2026-163774",
+        "cve_id": "CVE-2026-163903",
         "severity": "LOW",
         "base_score": 3.3,
-        "description": "Files through 4.4 contains a protection mechanism failure that fails to propagate the Zone.Identifier stream from downloaded archives to extracted files in StorageArchiveService.cs and ZipStorageFile\u2026",
-        "published": "2027-01-01T03:17:44.510"
+        "description": "7-Zip before 26.07 contains a use of uninitialized resource vulnerability in XzUnpacker_CodeFull() that allows attackers to leak heap memory by supplying multi-block XZ streams. Attackers can craft a\u2026",
+        "published": "2027-01-01T15:17:31.523"
       },
       {
-        "cve_id": "CVE-2026-163775",
+        "cve_id": "CVE-2026-61914",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "ExtractNow for Windows through 4.8.3.0 contains a protection mechanism failure that fails to propagate the Zone.Identifier alternate data stream from downloaded archives to extracted files. Attackers\u2026",
-        "published": "2027-01-01T03:17:44.690"
+        "base_score": 3.1,
+        "description": "An issue was discovered in Cyrus IMAP before 3.12.5. There is a CalendarEvent/set ACL bypass. An authenticated user with mayWriteOwn access on another user's calendar could patch owner-controlled fie\u2026",
+        "published": "2027-01-01T07:18:10.500"
       },
       {
-        "cve_id": "CVE-2026-163776",
+        "cve_id": "CVE-2026-52061",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "TUGZip for Windows through 3.5.0.0 contains a protection mechanism failure that allows attackers to bypass Mark-of-the-Web by not propagating the Zone.Identifier stream to extracted files. Attackers\u2026",
-        "published": "2027-01-01T03:17:44.883"
+        "base_score": 3.1,
+        "description": "Cesanta Mongoose before 7.22 does not validate the certificate chain length field against the actual TLS record length in mg_tls_client_recv_cert(). A remote attacker can send a crafted TLS Certifica\u2026",
+        "published": "2027-01-02T02:19:16.863"
       },
       {
-        "cve_id": "CVE-2026-163777",
+        "cve_id": "CVE-2026-52065",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "360 Zip for Windows through 1.0.0.1041 contains a protection mechanism failure that fails to propagate the Zone.Identifier alternate data stream to extracted files. Attackers can persuade users to ex\u2026",
-        "published": "2027-01-01T03:17:45.070"
+        "base_score": 3.1,
+        "description": "Cesanta Mongoose before 7.22 has an out-of-bounds read in the TLS key_share extension parser in mg_tls_client_recv_hello(). The parser validates the extension body length but not whether it contains\u2026",
+        "published": "2027-01-02T02:19:17.587"
       },
       {
-        "cve_id": "CVE-2026-163778",
+        "cve_id": "CVE-2026-52070",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "Mholt archiver (arc) through 3.5.1 on Windows contains a protection mechanism failure that allows attackers to bypass Mark-of-the-Web by omitting Zone.Identifier streams on extracted files. Attackers\u2026",
-        "published": "2027-01-01T03:17:45.247"
+        "base_score": 3.1,
+        "description": "Cesanta Mongoose before 7.22 has an insufficient minimum length check in rx_ndp_ns() when processing ICMPv6 Neighbor Solicitations. The function requires 20 bytes (4-byte offset + 16-byte target addr\u2026",
+        "published": "2027-01-02T02:19:18.537"
       },
       {
-        "cve_id": "CVE-2026-163779",
+        "cve_id": "CVE-2026-52072",
         "severity": "LOW",
-        "base_score": 3.3,
-        "description": "Ouch through 0.8.3 on Windows contains a protection mechanism failure that allows attackers to bypass Mark-of-the-Web by omitting Zone.Identifier streams on extracted files. Attackers can deliver exe\u2026",
-        "published": "2027-01-01T03:17:45.423"
+        "base_score": 3.1,
+        "description": "Cesanta Mongoose before 7.22 has insufficient length validation in mg_tls_client_recv_hello() in the builtin TLS client. The parser reads the ServerHello extensions length at a fixed offset without f\u2026",
+        "published": "2027-01-02T03:18:31.790"
       }
     ],
-    "last_7d_count": 3229,
-    "baseline_7d": 5086.5
+    "last_7d_count": 3216,
+    "baseline_7d": 5101.2
   },
   "isc": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "ports": [
       {
         "port": 443,
-        "records": 1791541,
-        "sources": 19451
+        "records": 741444,
+        "sources": 19302
       },
       {
         "port": 2222,
-        "records": 1008660,
-        "sources": 14870
-      },
-      {
-        "port": 22,
-        "records": 730671,
-        "sources": 16706
+        "records": 410310,
+        "sources": 8492
       },
       {
         "port": 23,
-        "records": 665999,
-        "sources": 13994
+        "records": 353661,
+        "sources": 6688
+      },
+      {
+        "port": 22,
+        "records": 309054,
+        "sources": 8055
       },
       {
         "port": 80,
-        "records": 540031,
-        "sources": 13651
+        "records": 229300,
+        "sources": 8729
       },
       {
-        "port": 16881,
-        "records": 275864,
-        "sources": 3505
+        "port": 6881,
+        "records": 87962,
+        "sources": 2920
       },
       {
         "port": 8080,
-        "records": 216549,
-        "sources": 8222
+        "records": 79622,
+        "sources": 4762
       },
       {
         "port": 16767,
-        "records": 212108,
-        "sources": 5492
+        "records": 77717,
+        "sources": 3324
       },
       {
-        "port": 49431,
-        "records": 150358,
-        "sources": 1458
+        "port": 9000,
+        "records": 76214,
+        "sources": 2936
       },
       {
-        "port": 137,
-        "records": 143021,
-        "sources": 1461
+        "port": 8000,
+        "records": 72432,
+        "sources": 3595
       }
     ]
   },
   "origins": {
-    "since": "2026-12-31",
-    "network_count": 1628,
+    "since": "2027-01-01",
+    "network_count": 1649,
     "unmatched_count": 0,
     "countries": [
       {
         "code": "US",
-        "count": 877
+        "count": 861
       },
       {
         "code": "BE",
-        "count": 195
+        "count": 218
       },
       {
         "code": "HK",
-        "count": 85
+        "count": 87
       },
       {
         "code": "DE",
-        "count": 57
+        "count": 60
       },
       {
         "code": "NL",
-        "count": 53
+        "count": 59
       },
       {
         "code": "GB",
@@ -1310,15 +1301,15 @@
       },
       {
         "code": "CN",
-        "count": 43
+        "count": 38
       },
       {
         "code": "KR",
-        "count": 29
+        "count": 30
       },
       {
         "code": "SG",
-        "count": 28
+        "count": 25
       },
       {
         "code": "JP",
@@ -1326,22 +1317,34 @@
       },
       {
         "code": "IN",
-        "count": 20
-      },
-      {
-        "code": "BR",
-        "count": 14
+        "count": 19
       },
       {
         "code": "TH",
+        "count": 14
+      },
+      {
+        "code": "BR",
         "count": 13
+      },
+      {
+        "code": "RU",
+        "count": 11
       },
       {
         "code": "FR",
         "count": 11
       },
       {
-        "code": "RU",
+        "code": "AU",
+        "count": 10
+      },
+      {
+        "code": "VN",
+        "count": 10
+      },
+      {
+        "code": "ID",
         "count": 10
       },
       {
@@ -1349,19 +1352,7 @@
         "count": 9
       },
       {
-        "code": "VN",
-        "count": 9
-      },
-      {
         "code": "TW",
-        "count": 9
-      },
-      {
-        "code": "ID",
-        "count": 9
-      },
-      {
-        "code": "AU",
         "count": 9
       },
       {
@@ -1370,22 +1361,26 @@
       },
       {
         "code": "CA",
-        "count": 8
+        "count": 7
       },
       {
         "code": "NG",
         "count": 7
       },
       {
-        "code": "BD",
-        "count": 5
+        "code": "SE",
+        "count": 6
       },
       {
         "code": "AD",
         "count": 4
       },
       {
-        "code": "AE",
+        "code": "BD",
+        "count": 4
+      },
+      {
+        "code": "AT",
         "count": 3
       },
       {
@@ -1397,11 +1392,15 @@
         "count": 3
       },
       {
-        "code": "IR",
-        "count": 2
+        "code": "LT",
+        "count": 3
       },
       {
-        "code": "KZ",
+        "code": "AE",
+        "count": 3
+      },
+      {
+        "code": "CH",
         "count": 2
       },
       {
@@ -1409,27 +1408,15 @@
         "count": 2
       },
       {
-        "code": "LT",
-        "count": 2
-      },
-      {
         "code": "FI",
         "count": 2
       },
       {
-        "code": "SE",
+        "code": "KZ",
         "count": 2
       },
       {
-        "code": "NO",
-        "count": 1
-      },
-      {
-        "code": "PL",
-        "count": 1
-      },
-      {
-        "code": "RO",
+        "code": "TR",
         "count": 1
       },
       {
@@ -1437,35 +1424,7 @@
         "count": 1
       },
       {
-        "code": "AM",
-        "count": 1
-      },
-      {
-        "code": "CH",
-        "count": 1
-      },
-      {
-        "code": "CL",
-        "count": 1
-      },
-      {
-        "code": "DK",
-        "count": 1
-      },
-      {
-        "code": "CM",
-        "count": 1
-      },
-      {
-        "code": "UA",
-        "count": 1
-      },
-      {
-        "code": "IT",
-        "count": 1
-      },
-      {
-        "code": "MD",
+        "code": "RO",
         "count": 1
       },
       {
@@ -1473,19 +1432,59 @@
         "count": 1
       },
       {
+        "code": "PL",
+        "count": 1
+      },
+      {
+        "code": "DK",
+        "count": 1
+      },
+      {
         "code": "HU",
         "count": 1
       },
       {
-        "code": "GH",
-        "count": 1
-      },
-      {
-        "code": "AT",
+        "code": "MD",
         "count": 1
       },
       {
         "code": "SI",
+        "count": 1
+      },
+      {
+        "code": "MX",
+        "count": 1
+      },
+      {
+        "code": "MU",
+        "count": 1
+      },
+      {
+        "code": "IT",
+        "count": 1
+      },
+      {
+        "code": "AM",
+        "count": 1
+      },
+      {
+        "code": "CL",
+        "count": 1
+      },
+      {
+        "code": "NO",
+        "count": 1
+      },
+      {
+        "code": "UA",
+        "count": 1
+      },
+      {
+        "code": "IR",
+        "count": 1
+      },
+      {
+        "code": "GH",
         "count": 1
       }
     ]
