@@ -313,21 +313,6 @@ def count_origins(ips, ranges, since):
     }
 
 
-def fetch_feodo(_now, _key):
-    return summarise_botnets(get_json("https://feodotracker.abuse.ch/downloads/ipblocklist.json"))
-
-
-def summarise_botnets(servers):
-    if not isinstance(servers, list):
-        raise ValueError("not a list")
-    return {
-        "server_count": len(servers),
-        "online_count": sum(s["status"] == "online" for s in servers),
-        "countries": [{"code": c, "count": n} for c, n in Counter(s["country"] for s in servers).most_common(10)],
-        "malware": [{"name": clip(m, 40), "count": n} for m, n in Counter(s["malware"] for s in servers).most_common(5)],
-    }
-
-
 def fetch_epss(now, _key):
     """Get the exploit prediction score of each vulnerability added to KEV in the last 30 days."""
     try:
@@ -356,7 +341,6 @@ SOURCES = {
     "nvd": (fetch_nvd, "NVD_API_KEY", False),
     "isc": (fetch_isc, None, False),
     "origins": (fetch_origins, None, False),
-    "feodo": (fetch_feodo, None, False),
     "urlhaus": (fetch_urlhaus, "URLHAUS_AUTH_KEY", True),
     "otx": (fetch_otx, "OTX_API_KEY", True),
     "epss": (fetch_epss, None, False),
