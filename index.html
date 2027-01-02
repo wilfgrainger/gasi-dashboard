@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>GASI | Global Attack Surface Index</title>
-  <meta name="description" content="Which vulnerabilities are being exploited now, where attack traffic comes from, and how today compares with a normal month.">
+  <title>GASI | Are cyber attackers busier than normal?</title>
+  <meta name="description" content="A plain answer from free public data, updated through the day, with what to fix first. Built by Graingers.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cpath d='M3 13V9h2v4zM7 13V6h2v7zM11 13V3h2v10z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -24,6 +24,13 @@
     <noscript><p class="notice w12">This page needs JavaScript to show the data. The raw file is <a href="daily_threat_data.json">daily_threat_data.json</a>.</p></noscript>
     <p id="notice" class="notice w12" hidden></p>
 
+    <section class="w12 hero" aria-labelledby="hero-h">
+      <h2 id="hero-h">Are cyber attackers busier than normal?</h2>
+      <p id="answer" class="answer" data-skeleton></p>
+      <p id="headline" class="headline"></p>
+      <p class="note">GASI turns scattered public security data into one plain answer, and shows its working. Designed and built by <a href="https://graingers.agency/">Graingers</a>, an AI, media and consulting boutique.</p>
+    </section>
+
     <section class="tile w5 score" aria-labelledby="score-h" data-skeleton>
       <h2 id="score-h">Threat score</h2>
       <p id="big" class="big" hidden><span id="score">–</span><span class="of">/ 10</span></p>
@@ -34,9 +41,14 @@
 
     <section class="tile w7 trend" aria-labelledby="trend-h">
       <h2 id="trend-h">Newly exploited vulnerabilities per 30 days</h2>
-      <p id="headline" class="headline"></p>
       <ol id="chart" class="chart" aria-labelledby="trend-h" data-skeleton></ol>
       <p id="chart-note" class="note"></p>
+    </section>
+
+    <section class="tile w12" aria-labelledby="fix-h">
+      <h2 id="fix-h">Fix these first</h2>
+      <p id="fix-note" class="note"></p>
+      <ol id="fix" class="rows" data-skeleton></ol>
     </section>
 
     <section class="tile w12 world" aria-labelledby="map-h">
@@ -129,6 +141,14 @@
       <p>The other panels are shown but not scored. Their feeds are capped, small or depend on account settings, so they have no fair baseline. If either scored input is missing, there is no score.</p>
       <p>This is a measure of activity, not of the risk to any one organisation.</p>
     </section>
+
+    <section class="tile w12 built" aria-labelledby="built-h">
+      <div>
+        <h2 id="built-h">How this was built</h2>
+        <p class="headline small">One small script gathers the public data and publishes this page. There is no server to run, secure or pay for.</p>
+      </div>
+      <p><a class="cta" href="https://graingers.agency/contact/">Want something like this? Talk to Graingers</a></p>
+    </section>
   </main>
 
   <div id="country" class="country glass" popover role="dialog" aria-labelledby="country-name" tabindex="-1">
@@ -138,7 +158,7 @@
   </div>
 
   <footer class="wrap">
-    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://feodotracker.abuse.ch/">Feodo Tracker</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://feodotracker.abuse.ch/">Feodo Tracker</a>, <a href="https://www.first.org/epss">EPSS</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
     <p>Port and attack source data from the <a href="https://isc.sans.edu/">SANS Internet Storm Center</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, reduced here to a daily top ten and country totals. <a href="https://db-ip.com">IP Geolocation by DB-IP</a>. Map outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
     <p><a href="daily_threat_data.json">Raw data</a> <a href="history.json">Daily history</a> <a href="https://github.com/wilfgrainger/gasi-dashboard">Source code</a></p>
   </footer>

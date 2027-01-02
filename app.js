@@ -11,6 +11,7 @@ const SOURCES = {
   feodo: 'Feodo Tracker',
   urlhaus: 'URLhaus',
   otx: 'AlienVault OTX',
+  epss: 'FIRST EPSS',
 };
 const STATUS = { ok: 'OK', stale: 'Stale', failed: 'Failed', no_key: 'No key', unknown: 'Not yet fetched' };
 // What normally uses each port. The probes themselves may be after something else.
@@ -98,6 +99,32 @@ const why = s => ({
 
 const staleNote = s => (s.status === 'stale' ? `Stale: last good data from ${time(s.last_success)}.` : '');
 
+// Answers from proven exploitation alone. The score also counts new CVEs, which are not attacks.
+function renderAnswer(kev, source) {
+  if (!kev?.baseline_30d) {
+    fill('answer', 'Not known right now.');
+    $('headline').textContent = why(source);
+    return;
+  }
+  const ratio = kev.recent_30d_count / kev.baseline_30d;
+  fill('answer', ratio >= 1.5 ? 'Yes, far busier.' : ratio >= 1.2 ? 'Yes, busier.' : ratio >= 0.8 ? 'No, about normal.' : 'No, quieter.');
+  $('headline').textContent = `${num(kev.recent_30d_count)} software flaws joined the US government’s list of flaws under attack in the last 30 days. The usual number is ${num(Math.round(kev.baseline_30d))}. ${staleNote(source)}`;
+}
+
+function renderFix(list, kev, sources) {
+  if (!list?.length) return fill('fix', el('li', '', why(['cisa_kev', 'epss'].map(n => sources[n]).find(s => s.status !== 'ok') ?? {})));
+  $('fix-note').textContent = `If you use any of these, update them now. All are already being attacked. Picked from the ${num(kev.recent_30d_count)} added in 30 days: known ransomware use first, then the highest chance of attacks somewhere in the world in the next 30 days. ${staleNote(sources.epss)}`;
+  fill('fix', ...list.map(v => {
+    const name = el('div', '', v.product.startsWith(v.vendor) ? v.product : `${v.vendor} ${v.product}`);
+    if (v.ransomware_use === 'Known') name.append(el('span', 'tag', 'Ransomware'));
+    name.append(el('div', 'meta', v.name));
+    return el('li', '', cveLink(v.cve_id), name,
+      el('div', 'meta end', typeof v.epss === 'number' ? `${percent(v.epss)} chance of attack` : 'Too new for a prediction'));
+  }));
+}
+
+const percent = p => (p < 0.01 ? 'Under 1%' : p > 0.99 ? 'Over 99%' : `${Math.round(p * 100)}%`);
+
 function renderScore({ threat_score: score, sources, cisa_kev: kev }) {
   if (typeof score?.score === 'number') {
     $('score').replaceChildren(counted(score.score, n => n.toFixed(1)));
@@ -112,17 +139,17 @@ function renderScore({ threat_score: score, sources, cisa_kev: kev }) {
     el('dt', '', i.source === 'cisa_kev' ? 'Exploited, last 30 days' : 'CVEs published, last 7 days'),
     el('dd', '', `${num(i.current)} vs average ${num(i.baseline)} = ${num(i.score)} / 10`))));
 
+  renderAnswer(kev, sources.cisa_kev);
   $('chart').hidden = !kev;
   if (!kev) {
-    $('headline').textContent = why(sources.cisa_kev);
+    $('chart-note').textContent = why(sources.cisa_kev);
     return;
   }
   const windows = kev.windows_30d;
-  $('headline').textContent = `${num(kev.recent_30d_count)} vulnerabilities joined the exploited list in the last 30 days. The average is ${num(Math.round(kev.baseline_30d))}.`;
   const max = Math.max(...windows, 1);
   fill('chart', ...windows.map((n, i) => {
     const bar = el('i');
-    bar.style.height = (n / max) * 9 + 'rem';
+    bar.style.setProperty('--share', n / max);
     bar.style.animationDelay = i * 35 + 'ms';
     const ago = (windows.length - 1 - i) * 30;
     const item = el('li', '', num(n), bar);
@@ -465,6 +492,7 @@ function render([data, history, world]) {
 
   renderScore({ ...data, sources });
   renderOrigins(data.origins, sources.origins, world, history);
+  renderFix(data.fix_first, data.cisa_kev, sources);
   renderTrends(history);
   renderPorts(data.isc, sources.isc, history);
   renderVendors(data.cisa_kev, sources.cisa_kev);

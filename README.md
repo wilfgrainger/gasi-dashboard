@@ -1,6 +1,8 @@
 # GASI: Global Attack Surface Index
 
-A one-page view of which vulnerabilities are being exploited now, and how current activity compares with normal. Static page, one Python script, no dependencies, free tiers only.
+Are cyber attackers busier than normal? GASI gives one plain answer from free public data, shows its working, and lists what to fix first. Static page, one Python script, no dependencies, free tiers only.
+
+Built by [Graingers](https://graingers.agency/) as a showcase.
 
 Live: https://wilfgrainger.github.io/gasi-dashboard/
 
@@ -17,6 +19,7 @@ GitHub Actions runs `fetch_intel.py` every 6 hours. It reads the public sources 
 | [Feodo Tracker](https://feodotracker.abuse.ch/) | Botnet control servers by hosting country | None |
 | [URLhaus](https://urlhaus-api.abuse.ch/) | Malware URLs added in the last 24 hours | `URLHAUS_AUTH_KEY`, required, free from [auth.abuse.ch](https://auth.abuse.ch/) |
 | [AlienVault OTX](https://otx.alienvault.com/) | Threat reports from authors the account follows | `OTX_API_KEY`, required, free |
+| [FIRST EPSS](https://www.first.org/epss) | Chance that each recently exploited vulnerability is attacked in the next 30 days | None |
 
 Add secrets under **Settings → Secrets and variables → Actions**. The page works without them and says which sources have no key.
 
@@ -26,6 +29,7 @@ Terms to know before adding a key or reusing the data:
 - **SANS ISC:** licensed CC BY-NC-SA 4.0. Its API page also says commercial use is fine but reselling is not. It asks callers to put contact details in the User-Agent, which this script does not do.
 - **DB-IP Lite:** CC BY 4.0. The page must keep its link to db-ip.com.
 - **Feodo Tracker:** CC0.
+- **EPSS:** free; attribution requested.
 - **Natural Earth:** public domain.
 
 ## Source status
@@ -52,6 +56,10 @@ DB-IP Lite is downloaded on each run (about 4.5 MB) and not committed. DB-IP del
 ## Daily history
 
 `history.json` keeps one record per UTC day for up to 90 days: score, KEV 30-day count, CVE counts, the top ten ports and attack origins by country. The last good reading of the day wins. Failed and stale sources are not recorded, so gaps are real gaps. The page draws a trend line once a measure has 7 days.
+
+## Fix these first
+
+Five of the vulnerabilities added to KEV in the last 30 days. All are proven to be exploited. Known ransomware use comes first, then the EPSS chance of exploitation in the next 30 days. Any too new for an EPSS score go last.
 
 ## Threat score
 

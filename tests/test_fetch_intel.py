@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 import fetch_intel as gasi
 
 NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
-KEV = {"recent_30d_count": 30, "baseline_30d": 30.0}
+KEV = {"recent_30d_count": 30, "baseline_30d": 30.0, "recent": []}
 NVD = {"last_7d_count": 5000, "baseline_7d": 5000.0}
 
 
@@ -74,7 +74,10 @@ class Status(unittest.TestCase):
     def test_one_failure_does_not_discard_the_rest(self):
         kev = mock.Mock(return_value=KEV)
         nvd = mock.Mock(side_effect=KeyError("totalResults"))
-        with mock.patch.dict(gasi.SOURCES, {"cisa_kev": (kev, None, False), "nvd": (nvd, None, False)}), \
+        epss = mock.Mock(return_value={"scores": {}})
+        fakes = {"cisa_kev": (kev, None, False), "nvd": (nvd, None, False), "epss": (epss, None, False)}
+        # Only the fakes run, so the test never touches the network.
+        with mock.patch.dict(gasi.SOURCES, fakes, clear=True), \
                 mock.patch.dict("os.environ", {}, clear=True):
             output = gasi.build(NOW, {})
         self.assertEqual(output["cisa_kev"], KEV)
@@ -150,6 +153,37 @@ class Summaries(unittest.TestCase):
         self.assertEqual(result["countries"], [{"code": "US", "count": 2}])
         with self.assertRaises(ValueError):
             gasi.summarise_botnets({"error": "no"})
+
+
+class FixFirst(unittest.TestCase):
+    def test_epss_asks_in_batches_and_reads_text_scores(self):
+        recent = [{"cve_id": f"CVE-2026-{1000 + i}"} for i in range(70)]
+        asked = []
+
+        def get(_url, params):
+            ids = params["cve"].split(",")
+            asked.append(len(ids))
+            return {"data": [{"cve": c, "epss": "0.250000000", "date": "2026-12-23"} for c in ids]}
+
+        with mock.patch.object(gasi, "kev_catalogue", return_value=[]), \
+                mock.patch.object(gasi, "summarise_kev", return_value={"recent": recent}), \
+                mock.patch.object(gasi, "get_json", side_effect=get):
+            result = gasi.fetch_epss(NOW, "")
+        self.assertEqual(asked, [50, 20])
+        self.assertEqual((len(result["scores"]), result["scores"]["CVE-2026-1000"]), (70, 0.25))
+
+    def test_bad_scores_fail(self):
+        for rows in ([], [{"cve": "CVE-2026-1", "epss": "7", "date": "2026-12-23"}]):
+            with self.assertRaises(ValueError):
+                gasi.summarise_epss(rows, ["CVE-2026-1"])
+
+    def test_ransomware_then_chance_then_unscored(self):
+        recent = [{"cve_id": c, "ransomware_use": r} for c, r in
+                  (("new", "Unknown"), ("zero", "Unknown"), ("high", "Unknown"), ("gang", "Known"))]
+        scores = {"zero": 0.0, "high": 0.9, "gang": 0.1}
+        self.assertEqual([v["cve_id"] for v in gasi.fix_first({"recent": recent}, {"scores": scores})],
+                         ["gang", "high", "zero", "new"])
+        self.assertIsNone(gasi.fix_first({"recent": recent}, None))
 
 
 class Origins(unittest.TestCase):
