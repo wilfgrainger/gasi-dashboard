@@ -116,15 +116,11 @@
       </section>
     </div>
 
-    <section class="tile w4" aria-labelledby="bots-h">
-      <h2 id="bots-h">Botnet control servers</h2>
-      <div id="bots" data-skeleton></div>
-    </section>
-    <section class="tile w4" aria-labelledby="urls-h">
+    <section class="tile w6" aria-labelledby="urls-h">
       <h2 id="urls-h">Malware URLs, last 24 hours</h2>
       <div id="urls" data-skeleton></div>
     </section>
-    <section class="tile w4" aria-labelledby="otx-h">
+    <section class="tile w6" aria-labelledby="otx-h">
       <h2 id="otx-h">Threat reports, last 24 hours</h2>
       <div id="otx" data-skeleton></div>
     </section>
@@ -138,7 +134,7 @@
       <p>The score compares current activity with its own recent average. 5 is normal. 10 is double the average or more. 0 is no activity.</p>
       <dl id="inputs" class="inputs"></dl>
       <p>70% is exploitation: vulnerabilities added to the CISA KEV catalogue in the last 30 days, against the average of the previous twelve 30-day periods. 30% is disclosure: CVEs published in the last 7 days, against the weekly average of the 4 weeks before. The weights are a judgement: proven exploitation matters more than volume.</p>
-      <p>The other panels are shown but not scored. Their feeds are capped, small or depend on account settings, so they have no fair baseline. If either scored input is missing, there is no score.</p>
+      <p>The other panels are shown but not scored. Their feeds are capped or depend on account settings, so they have no fair baseline. If either scored input is missing, there is no score.</p>
       <p>This is a measure of activity, not of the risk to any one organisation.</p>
     </section>
 
@@ -158,7 +154,7 @@
   </div>
 
   <footer class="wrap">
-    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://feodotracker.abuse.ch/">Feodo Tracker</a>, <a href="https://www.first.org/epss">EPSS</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+    <p>Data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, <a href="https://nvd.nist.gov/">NIST NVD</a>, <a href="https://urlhaus.abuse.ch/">URLhaus</a>, <a href="https://www.first.org/epss">EPSS</a> and <a href="https://otx.alienvault.com/">AlienVault OTX</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
     <p>Port and attack source data from the <a href="https://isc.sans.edu/">SANS Internet Storm Center</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, reduced here to a daily top ten and country totals. <a href="https://db-ip.com">IP Geolocation by DB-IP</a>. Map outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
     <p><a href="daily_threat_data.json">Raw data</a> <a href="history.json">Daily history</a> <a href="https://github.com/wilfgrainger/gasi-dashboard">Source code</a></p>
   </footer>

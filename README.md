@@ -16,7 +16,6 @@ GitHub Actions runs `fetch_intel.py` every 6 hours. It reads the public sources 
 | [NIST NVD](https://nvd.nist.gov/developers/vulnerabilities) | CVEs published in the last 24 hours | `NVD_API_KEY`, optional (higher rate limit) |
 | [SANS ISC](https://isc.sans.edu/api/) | Most probed ports, last full day; the most active attacking addresses | None |
 | [DB-IP Lite](https://db-ip.com/db/download/ip-to-country-lite) | The country of each attacking address | None |
-| [Feodo Tracker](https://feodotracker.abuse.ch/) | Botnet control servers by hosting country | None |
 | [URLhaus](https://urlhaus-api.abuse.ch/) | Malware URLs added in the last 24 hours | `URLHAUS_AUTH_KEY`, required, free from [auth.abuse.ch](https://auth.abuse.ch/) |
 | [AlienVault OTX](https://otx.alienvault.com/) | Threat reports from authors the account follows | `OTX_API_KEY`, required, free |
 | [FIRST EPSS](https://www.first.org/epss) | Chance that each recently exploited vulnerability is attacked in the next 30 days | None |
@@ -28,7 +27,6 @@ Terms to know before adding a key or reusing the data:
 - **URLhaus:** free under fair use. Commercial use may need a paid plan.
 - **SANS ISC:** licensed CC BY-NC-SA 4.0. Its API page also says commercial use is fine but reselling is not. It asks callers to put contact details in the User-Agent, which this script does not do.
 - **DB-IP Lite:** CC BY 4.0. The page must keep its link to db-ip.com.
-- **Feodo Tracker:** CC0.
 - **EPSS:** free; attribution requested.
 - **Natural Earth:** public domain.
 

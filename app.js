@@ -8,7 +8,6 @@ const SOURCES = {
   nvd: 'NIST NVD',
   isc: 'SANS ISC ports',
   origins: 'SANS ISC attack sources, DB-IP',
-  feodo: 'Feodo Tracker',
   urlhaus: 'URLhaus',
   otx: 'AlienVault OTX',
   epss: 'FIRST EPSS',
@@ -509,11 +508,6 @@ function render([data, history, world]) {
     count: d.pulse_count_24h,
     note: 'Reports updated by the authors this account follows. Right: indicators.',
     items: d.pulses.map(p => [defang(p.name), num(p.indicator_count)]),
-  }));
-  renderPanel('bots', data.feodo, sources.feodo, d => ({
-    count: d.server_count,
-    note: `The whole Feodo Tracker list, ${num(d.online_count)} online now. Too few to rank countries. The country is where the server is hosted, not who runs it.`,
-    items: d.countries.map(c => [countryName(c.code), num(c.count)]),
   }));
 }
 

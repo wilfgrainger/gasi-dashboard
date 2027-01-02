@@ -145,15 +145,6 @@ class Summaries(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gasi.summarise_ports(bad, "2026-12-22")
 
-    def test_botnets_allow_a_real_zero_but_not_an_error_page(self):
-        self.assertEqual(gasi.summarise_botnets([])["server_count"], 0)
-        server = {"status": "online", "country": "US", "malware": "QakBot"}
-        result = gasi.summarise_botnets([server, {**server, "status": "offline"}])
-        self.assertEqual((result["server_count"], result["online_count"]), (2, 1))
-        self.assertEqual(result["countries"], [{"code": "US", "count": 2}])
-        with self.assertRaises(ValueError):
-            gasi.summarise_botnets({"error": "no"})
-
 
 class FixFirst(unittest.TestCase):
     def test_epss_asks_in_batches_and_reads_text_scores(self):
