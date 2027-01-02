@@ -152,6 +152,61 @@ class Summaries(unittest.TestCase):
             gasi.summarise_botnets({"error": "no"})
 
 
+class FixFirst(unittest.TestCase):
+    def test_epss_asks_in_batches_and_reads_text_scores(self):
+        recent = [{"cve_id": f"CVE-2026-{1000 + i}"} for i in range(70)]
+        asked = []
+
+        def get(_url, params):
+            ids = params["cve"].split(",")
+            asked.append(len(ids))
+            return {"data": [{"cve": c, "epss": "0.250000000", "date": "2026-12-23"} for c in ids]}
+
+        with mock.patch.object(gasi, "kev_catalogue", return_value=[]), \
+                mock.patch.object(gasi, "summarise_kev", return_value={"recent": recent}), \
+                mock.patch.object(gasi, "get_json", side_effect=get):
+            result = gasi.fetch_epss(NOW, "")
+        self.assertEqual(asked, [50, 20])
+        self.assertEqual((len(result["scores"]), result["scores"]["CVE-2026-1000"]), (70, 0.25))
+
+    def test_bad_scores_fail(self):
+        for rows in ([], [{"cve": "CVE-2026-1", "epss": "7", "date": "2026-12-23"}]):
+            with self.assertRaises(ValueError):
+                gasi.summarise_epss(rows, ["CVE-2026-1"])
+
+    def test_ransomware_then_chance_then_unscored(self):
+        recent = [{"cve_id": c, "ransomware_use": r} for c, r in
+                  (("new", "Unknown"), ("zero", "Unknown"), ("high", "Unknown"), ("gang", "Known"))]
+        scores = {"zero": 0.0, "high": 0.9, "gang": 0.1}
+        self.assertEqual([v["cve_id"] for v in gasi.fix_first({"recent": recent}, {"scores": scores})],
+                         ["gang", "high", "zero", "new"])
+        self.assertIsNone(gasi.fix_first({"recent": recent}, None))
+
+
+class Ransomware(unittest.TestCase):
+    def victim(self, name, country, day="2026-12-20", group="g"):
+        return {"victim": name, "group": group, "country": country, "discovered": day + " 10:00:00.000000"}
+
+    def test_counts_by_country_without_names(self):
+        rows = [self.victim("Secret Ltd", "GB"), self.victim("Secret Ltd", "GB"), self.victim("B", "uk"),
+                self.victim("C", "US", group="h"), self.victim("D", ""), self.victim("Old", "US", "2026-11-23")]
+        result = gasi.summarise_victims(rows, date(2026, 11, 24), date(2026, 12, 23))
+        self.assertEqual((result["victim_count"], result["uk_count"], result["unknown_country_count"],
+                          result["group_count"]), (4, 2, 1, 2))
+        self.assertNotIn("Secret", str(result))
+
+    def test_asks_for_every_month_in_the_window(self):
+        asked = []
+
+        def get(_url, params, _headers):
+            asked.append((params["year"], params["month"]))
+            return {"victims": [self.victim("A", "US", "2026-03-01")]}
+
+        with mock.patch.object(gasi, "get_json", side_effect=get):
+            gasi.fetch_ransomware(datetime(2026, 3, 1, tzinfo=timezone.utc), "k")
+        self.assertEqual(asked, [(2026, "01"), (2026, "02"), (2026, "03")])
+
+
 class Origins(unittest.TestCase):
     CSV = "1.0.0.0,1.0.0.255,AU\n1.0.1.0,1.0.3.255,CN\n9.0.0.0,9.0.0.255,ZZ\n2001::,2001::1,US\n"
 
