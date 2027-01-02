@@ -350,39 +350,6 @@ def summarise_epss(rows, ids):
     return {"date": max((row["date"] for row in rows), default=None), "scores": scores}
 
 
-def fetch_ransomware(now, key):
-    """Count ransomware victims by country over the last 30 days. Names are never stored or published."""
-    since = now.date() - timedelta(days=29)
-    month, victims = since.replace(day=1), []
-    while month <= now.date():
-        feed = get_json(
-            "https://api-pro.ransomware.live/victims/",
-            {"year": month.year, "month": f"{month:%m}"},
-            {"X-API-KEY": key, "Accept": "application/json"},
-        )
-        victims += feed["victims"]
-        month = (month + timedelta(days=31)).replace(day=1)
-    return summarise_victims(victims, since, now.date())
-
-
-def summarise_victims(victims, since, today):
-    # These are claims on the gangs' own leak sites. The same claim can be listed twice.
-    unique = {(v["victim"], v["group"]): v for v in victims
-              if since <= date.fromisoformat(v["discovered"][:10]) <= today}
-    if not unique:
-        raise ValueError("no victims in 30 days")
-    codes = [str(v.get("country") or "").strip().upper() for v in unique.values()]
-    counts = Counter("GB" if c == "UK" else c for c in codes if re.fullmatch("[A-Z]{2}", c))
-    return {
-        "since": since.isoformat(),
-        "victim_count": len(unique),
-        "unknown_country_count": len(unique) - sum(counts.values()),
-        "uk_count": counts["GB"],
-        "group_count": len({v["group"] for v in unique.values()}),
-        "countries": [{"code": c, "count": n} for c, n in counts.most_common(10)],
-    }
-
-
 # name -> (fetcher, key variable, whether the key is required)
 SOURCES = {
     "cisa_kev": (fetch_cisa_kev, None, False),
@@ -393,10 +360,7 @@ SOURCES = {
     "urlhaus": (fetch_urlhaus, "URLHAUS_AUTH_KEY", True),
     "otx": (fetch_otx, "OTX_API_KEY", True),
     "epss": (fetch_epss, None, False),
-    # Off until the key is set. Its terms need the owner's written approval for commercial use.
-    "ransomware": (fetch_ransomware, "RANSOMWARE_LIVE_KEY", True),
 }
-OPTIONAL = {"ransomware"}  # no warning, and not shown on the page, while there is no key
 
 
 # ── Status and fallback ──
@@ -527,8 +491,7 @@ def report(output):
     for name, s in output["sources"].items():
         print(f"{name}: {s['status']} {s['error'] or ''}")
         lines.append(f"| {name} | {s['status']} | {s['last_success'] or 'never'} | {s['error'] or ''} |")
-        waiting = name in OPTIONAL and s["status"] == "no_key"
-        if os.getenv("GITHUB_ACTIONS") and s["status"] != "ok" and not waiting:
+        if os.getenv("GITHUB_ACTIONS") and s["status"] != "ok":
             print(f"::{'warning' if s['status'] == 'no_key' else 'error'}::{name}: {s['status']}, {s['error']}")
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:

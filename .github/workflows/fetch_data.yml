@@ -29,7 +29,6 @@ jobs:
           OTX_API_KEY: ${{ secrets.OTX_API_KEY }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
-          RANSOMWARE_LIVE_KEY: ${{ secrets.RANSOMWARE_LIVE_KEY }}
         run: python3 fetch_intel.py
 
       - name: Commit updated threat data

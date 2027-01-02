@@ -186,30 +186,6 @@ class FixFirst(unittest.TestCase):
         self.assertIsNone(gasi.fix_first({"recent": recent}, None))
 
 
-class Ransomware(unittest.TestCase):
-    def victim(self, name, country, day="2026-12-20", group="g"):
-        return {"victim": name, "group": group, "country": country, "discovered": day + " 10:00:00.000000"}
-
-    def test_counts_by_country_without_names(self):
-        rows = [self.victim("Secret Ltd", "GB"), self.victim("Secret Ltd", "GB"), self.victim("B", "uk"),
-                self.victim("C", "US", group="h"), self.victim("D", ""), self.victim("Old", "US", "2026-11-23")]
-        result = gasi.summarise_victims(rows, date(2026, 11, 24), date(2026, 12, 23))
-        self.assertEqual((result["victim_count"], result["uk_count"], result["unknown_country_count"],
-                          result["group_count"]), (4, 2, 1, 2))
-        self.assertNotIn("Secret", str(result))
-
-    def test_asks_for_every_month_in_the_window(self):
-        asked = []
-
-        def get(_url, params, _headers):
-            asked.append((params["year"], params["month"]))
-            return {"victims": [self.victim("A", "US", "2026-03-01")]}
-
-        with mock.patch.object(gasi, "get_json", side_effect=get):
-            gasi.fetch_ransomware(datetime(2026, 3, 1, tzinfo=timezone.utc), "k")
-        self.assertEqual(asked, [(2026, "01"), (2026, "02"), (2026, "03")])
-
-
 class Origins(unittest.TestCase):
     CSV = "1.0.0.0,1.0.0.255,AU\n1.0.1.0,1.0.3.255,CN\n9.0.0.0,9.0.0.255,ZZ\n2001::,2001::1,US\n"
 

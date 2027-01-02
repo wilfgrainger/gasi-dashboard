@@ -20,7 +20,6 @@ GitHub Actions runs `fetch_intel.py` every 6 hours. It reads the public sources 
 | [URLhaus](https://urlhaus-api.abuse.ch/) | Malware URLs added in the last 24 hours | `URLHAUS_AUTH_KEY`, required, free from [auth.abuse.ch](https://auth.abuse.ch/) |
 | [AlienVault OTX](https://otx.alienvault.com/) | Threat reports from authors the account follows | `OTX_API_KEY`, required, free |
 | [FIRST EPSS](https://www.first.org/epss) | Chance that each recently exploited vulnerability is attacked in the next 30 days | None |
-| [Ransomware.live](https://ransomware.live) | Claimed ransomware victims by country, last 30 days | `RANSOMWARE_LIVE_KEY`, free from [my.ransomware.live](https://my.ransomware.live). Panel hidden until set |
 
 Add secrets under **Settings → Secrets and variables → Actions**. The page works without them and says which sources have no key.
 
@@ -31,7 +30,6 @@ Terms to know before adding a key or reusing the data:
 - **DB-IP Lite:** CC BY 4.0. The page must keep its link to db-ip.com.
 - **Feodo Tracker:** CC0.
 - **EPSS:** free; attribution requested.
-- **Ransomware.live:** commercial use needs the owner's written approval ([terms](https://www.ransomware.live/t&c), section 5.2). Get it before setting the key. Attribution with a link is required. Only country totals are published, never victim names.
 - **Natural Earth:** public domain.
 
 ## Source status

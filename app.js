@@ -12,7 +12,6 @@ const SOURCES = {
   urlhaus: 'URLhaus',
   otx: 'AlienVault OTX',
   epss: 'FIRST EPSS',
-  ransomware: 'Ransomware.live',
 };
 const STATUS = { ok: 'OK', stale: 'Stale', failed: 'Failed', no_key: 'No key', unknown: 'Not yet fetched' };
 // What normally uses each port. The probes themselves may be after something else.
@@ -125,18 +124,6 @@ function renderFix(list, kev, sources) {
 }
 
 const percent = p => (p < 0.01 ? 'Under 1%' : p > 0.99 ? 'Over 99%' : `${Math.round(p * 100)}%`);
-
-// Hidden until the source has a key, so the page never advertises an empty panel.
-function renderRansomware(data, source) {
-  if (!source) return;
-  $('ransomware-tile').hidden = false;
-  $('fix-tile').classList.replace('w12', 'w7');
-  renderPanel('ransomware', data, source, d => ({
-    count: d.victim_count,
-    note: `Claimed by ${num(d.group_count)} gangs on their own leak sites, so not all are confirmed. ${num(d.uk_count)} in the UK. Most affected:`,
-    items: d.countries.slice(0, 8).map(c => [countryName(c.code), num(c.count)]),
-  }));
-}
 
 function renderScore({ threat_score: score, sources, cisa_kev: kev }) {
   if (typeof score?.score === 'number') {
@@ -409,7 +396,7 @@ function renderVendors(kev, source) {
 }
 
 function renderSources(sources) {
-  fill('sources', ...Object.entries(SOURCES).filter(([key]) => sources[key]).map(([key, name]) => {
+  fill('sources', ...Object.entries(SOURCES).map(([key, name]) => {
     const s = sources[key];
     return el('li', '', el('b', '', name), el('span', 'state ' + s.status, STATUS[s.status]),
       el('p', 'note', s.status === 'unknown' ? 'Arrives with the next data update' : s.status === 'no_key' ? '' : `Last success: ${time(s.last_success)}`),
@@ -496,7 +483,6 @@ function render([data, history, world]) {
     // The updater itself can stop, so age is also checked here.
     if (s.status === 'ok' && !(now - Date.parse(s.last_success) < DAY)) s.status = 'stale';
   }
-  if (['no_key', 'unknown'].includes(sources.ransomware.status)) delete sources.ransomware;
   $('updated').textContent = `Updated ${time(data.generated_at)}`;
   if (!(now - Date.parse(data.generated_at) < DAY)) notify('This data is more than 24 hours old. The updater may have stopped.');
 
@@ -507,7 +493,6 @@ function render([data, history, world]) {
   renderScore({ ...data, sources });
   renderOrigins(data.origins, sources.origins, world, history);
   renderFix(data.fix_first, data.cisa_kev, sources);
-  renderRansomware(data.ransomware, sources.ransomware);
   renderTrends(history);
   renderPorts(data.isc, sources.isc, history);
   renderVendors(data.cisa_kev, sources.cisa_kev);
